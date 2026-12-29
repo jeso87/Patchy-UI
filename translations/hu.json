@@ -482,5 +482,19 @@
   "Update Total CMS": "Total CMS frissítése",
   "Updating Total CMS and its plugins": "A Total CMS és bővítményeinek frissítése",
   "Updating packages": "A csomagok frissítése",
-  "Whole site": "A teljes webhely"
+  "Whole site": "A teljes webhely",
+  "Couldn’t set up faster images": "Nem sikerült beállítani a gyorsabb képeket",
+  "Fast image processing": "Gyors képfeldolgozás",
+  "Faster images are on. Total CMS now uses libvips.": "A gyorsabb képek be vannak kapcsolva. A Total CMS mostantól a libvips könyvtárat használja.",
+  "Images": "Képek",
+  "Installing libvips": "A libvips telepítése",
+  "Patchy UI couldn’t save the PHP setting. Show Details has the exact message.": "A Patchy UI nem tudta menteni a PHP-beállítást. A pontos üzenet a „Részletek megjelenítése” alatt látható.",
+  "Set Up Faster Images": "Gyorsabb képek beállítása",
+  "Standard image processing": "Normál képfeldolgozás",
+  "The setup finished, but PHP still can’t use libvips. Show Details has what PHP reports.": "A beállítás befejeződött, de a PHP továbbra sem tudja használni a libvips könyvtárat. Hogy a PHP mit jelez, az a „Részletek megjelenítése” alatt látható.",
+  "This PHP can’t load libvips, so Total CMS uses its standard image tools.": "Ez a PHP nem tudja betölteni a libvips könyvtárat, ezért a Total CMS a szokásos képeszközeit használja.",
+  "Total CMS resizes photos with libvips and can make JPEG XL images.": "A Total CMS a libvips segítségével méretezi át a fotókat, és JPEG XL képeket is tud készíteni.",
+  "Turning on libvips for PHP %@": "A libvips bekapcsolása a PHP %@ verzióhoz",
+  "With libvips, Total CMS resizes photos several times faster and can make JPEG XL images. Setting it up takes a minute and restarts the server.": "A libvips segítségével a Total CMS többszörösen gyorsabban méretezi át a fotókat, és JPEG XL képeket is tud készíteni. A beállítás egy percig tart, és újraindítja a szervert.",
+  "libvips couldn’t be installed, so nothing was changed. Show Details has the exact message from Homebrew.": "Nem sikerült telepíteni a libvips könyvtárat, ezért semmi sem változott. A Homebrew pontos üzenete a „Részletek megjelenítése” alatt látható."
 }

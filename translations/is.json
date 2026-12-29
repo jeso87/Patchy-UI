@@ -482,5 +482,19 @@
   "Update Total CMS": "Uppfæra Total CMS",
   "Updating Total CMS and its plugins": "Uppfæri Total CMS og viðbætur þess",
   "Updating packages": "Uppfæri pakka",
-  "Whole site": "Allur vefurinn"
+  "Whole site": "Allur vefurinn",
+  "Couldn’t set up faster images": "Ekki tókst að setja upp hraðari myndir",
+  "Fast image processing": "Hröð myndvinnsla",
+  "Faster images are on. Total CMS now uses libvips.": "Hraðari myndir eru virkar. Total CMS notar nú libvips.",
+  "Images": "Myndir",
+  "Installing libvips": "Set upp libvips",
+  "Patchy UI couldn’t save the PHP setting. Show Details has the exact message.": "Patchy UI tókst ekki að vista PHP-stillinguna. Undir „Sýna upplýsingar“ eru nákvæm skilaboð.",
+  "Set Up Faster Images": "Setja upp hraðari myndir",
+  "Standard image processing": "Venjuleg myndvinnsla",
+  "The setup finished, but PHP still can’t use libvips. Show Details has what PHP reports.": "Uppsetningunni lauk, en PHP getur enn ekki notað libvips. Undir „Sýna upplýsingar“ sést hvað PHP segir.",
+  "This PHP can’t load libvips, so Total CMS uses its standard image tools.": "Þetta PHP getur ekki hlaðið libvips, svo Total CMS notar venjuleg myndverkfæri sín.",
+  "Total CMS resizes photos with libvips and can make JPEG XL images.": "Total CMS breytir stærð mynda með libvips og getur búið til JPEG XL-myndir.",
+  "Turning on libvips for PHP %@": "Kveiki á libvips fyrir PHP %@",
+  "With libvips, Total CMS resizes photos several times faster and can make JPEG XL images. Setting it up takes a minute and restarts the server.": "Með libvips breytir Total CMS stærð mynda margfalt hraðar og getur búið til JPEG XL-myndir. Uppsetningin tekur um mínútu og endurræsir vefþjóninn.",
+  "libvips couldn’t be installed, so nothing was changed. Show Details has the exact message from Homebrew.": "Ekki tókst að setja upp libvips, svo engu var breytt. Undir „Sýna upplýsingar“ eru nákvæm skilaboð frá Homebrew."
 }

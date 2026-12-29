@@ -499,5 +499,19 @@
   "Finish Setup": "Dokončiť nastavenie",
   "Finishing Patchy’s setup": "Dokončuje sa nastavenie Patchy",
   "Patchy hasn’t finished setting up on this Mac, so nothing was added. Finish Setup completes it, then adds the site.": "Patchy ešte na tomto Macu nie je nastavené, takže sa nič nepridalo. „Dokončiť nastavenie“ ho dokončí a potom web pridá.",
-  "Patchy’s setup didn’t finish, so the site wasn’t added. Your other sites are fine; Show Details has the exact message from Patchy.": "Nastavenie Patchy sa nedokončilo, takže web nebol pridaný. Vaše ostatné weby sú v poriadku; presné hlásenie od Patchy nájdete v časti „Zobraziť podrobnosti“."
+  "Patchy’s setup didn’t finish, so the site wasn’t added. Your other sites are fine; Show Details has the exact message from Patchy.": "Nastavenie Patchy sa nedokončilo, takže web nebol pridaný. Vaše ostatné weby sú v poriadku; presné hlásenie od Patchy nájdete v časti „Zobraziť podrobnosti“.",
+  "Couldn’t set up faster images": "Rýchlejšie obrázky sa nepodarilo nastaviť",
+  "Fast image processing": "Rýchle spracovanie obrázkov",
+  "Faster images are on. Total CMS now uses libvips.": "Rýchlejšie obrázky sú zapnuté. Total CMS teraz používa libvips.",
+  "Images": "Obrázky",
+  "Installing libvips": "Inštaluje sa libvips",
+  "Patchy UI couldn’t save the PHP setting. Show Details has the exact message.": "Aplikácii Patchy UI sa nepodarilo uložiť nastavenie PHP. Presné hlásenie nájdete v časti „Zobraziť podrobnosti“.",
+  "Set Up Faster Images": "Nastaviť rýchlejšie obrázky",
+  "Standard image processing": "Štandardné spracovanie obrázkov",
+  "The setup finished, but PHP still can’t use libvips. Show Details has what PHP reports.": "Nastavenie sa dokončilo, ale PHP stále nemôže používať libvips. Čo hlási PHP, nájdete v časti „Zobraziť podrobnosti“.",
+  "This PHP can’t load libvips, so Total CMS uses its standard image tools.": "Toto PHP nedokáže načítať libvips, takže Total CMS používa svoje štandardné nástroje na obrázky.",
+  "Total CMS resizes photos with libvips and can make JPEG XL images.": "Total CMS mení veľkosť fotiek pomocou libvips a dokáže vytvárať obrázky JPEG XL.",
+  "Turning on libvips for PHP %@": "Zapína sa libvips pre PHP %@",
+  "With libvips, Total CMS resizes photos several times faster and can make JPEG XL images. Setting it up takes a minute and restarts the server.": "S libvips mení Total CMS veľkosť fotiek niekoľkonásobne rýchlejšie a dokáže vytvárať obrázky JPEG XL. Nastavenie trvá asi minútu a reštartuje server.",
+  "libvips couldn’t be installed, so nothing was changed. Show Details has the exact message from Homebrew.": "libvips sa nepodarilo nainštalovať, preto sa nič nezmenilo. Presné hlásenie od Homebrew nájdete v časti „Zobraziť podrobnosti“."
 }

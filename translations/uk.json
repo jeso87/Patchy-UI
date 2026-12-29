@@ -516,5 +516,19 @@
   "Update Total CMS": "Оновити Total CMS",
   "Updating Total CMS and its plugins": "Оновлення Total CMS і його плагінів",
   "Updating packages": "Оновлення пакетів",
-  "Whole site": "Увесь сайт"
+  "Whole site": "Увесь сайт",
+  "Couldn’t set up faster images": "Не вдалося налаштувати швидку обробку зображень",
+  "Fast image processing": "Швидка обробка зображень",
+  "Faster images are on. Total CMS now uses libvips.": "Швидку обробку зображень увімкнено. Total CMS тепер використовує libvips.",
+  "Images": "Зображення",
+  "Installing libvips": "Встановлення libvips",
+  "Patchy UI couldn’t save the PHP setting. Show Details has the exact message.": "Patchy UI не вдалося зберегти налаштування PHP. Натисніть «Показати деталі», щоб побачити точне повідомлення.",
+  "Set Up Faster Images": "Налаштувати швидку обробку зображень",
+  "Standard image processing": "Звичайна обробка зображень",
+  "The setup finished, but PHP still can’t use libvips. Show Details has what PHP reports.": "Налаштування завершено, але PHP досі не може використовувати libvips. Натисніть «Показати деталі», щоб побачити, що повідомляє PHP.",
+  "This PHP can’t load libvips, so Total CMS uses its standard image tools.": "Цей PHP не може завантажити libvips, тому Total CMS використовує звичайні засоби обробки зображень.",
+  "Total CMS resizes photos with libvips and can make JPEG XL images.": "Total CMS змінює розмір фотографій за допомогою libvips і вміє створювати зображення JPEG XL.",
+  "Turning on libvips for PHP %@": "Увімкнення libvips для PHP %@",
+  "With libvips, Total CMS resizes photos several times faster and can make JPEG XL images. Setting it up takes a minute and restarts the server.": "З libvips Total CMS змінює розмір фотографій у кілька разів швидше й уміє створювати зображення JPEG XL. Налаштування триває близько хвилини й перезапускає сервер.",
+  "libvips couldn’t be installed, so nothing was changed. Show Details has the exact message from Homebrew.": "Не вдалося встановити libvips, тому нічого не змінено. Натисніть «Показати деталі», щоб побачити точне повідомлення Homebrew."
 }

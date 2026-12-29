@@ -58,6 +58,15 @@ commands for you. It is free, open source, and not affiliated with Joe Workman.
   the folder above it) has a `composer.json` gets an Update button that runs
   `composer update`: "Update Total CMS" for Total CMS projects, "Update
   Packages" otherwise. Composer runs with the PHP version the server uses.
+- **Faster images for Total CMS.** Total CMS releases that include libvips
+  resize images several times faster, and can make JPEG XL images, when PHP
+  can load it. For those sites the overview shows an Images row, and Set Up
+  Faster Images installs `vips` with Homebrew, turns on `ffi.enable` for the
+  server's PHP version, and restarts the server. The setting is one file of
+  its own, `conf.d/patchy-ui-imageworks.ini` in that PHP version's settings
+  folder (for example `/opt/homebrew/etc/php/8.5/conf.d`); `php.ini` isn't
+  edited. Delete the file and restart the server to undo it. Each PHP version
+  has its own settings, so after switching PHP the row offers it again.
 - **Group related sites,** such as one customer's domain and subdomains. Groups
   show in the sidebar and as headings in the menu bar panel. The app suggests groups
   for sites that look related, and never groups anything by itself. Groups
@@ -191,9 +200,11 @@ is distributed here and not on the Mac App Store.
 
 **Not included:** installing Homebrew, Patchy, PHP versions or PHP extensions
 (the exceptions are `cloudflared`, installed with Homebrew when you ask to
-share a site, and Composer, installed with Homebrew when you install Total CMS
-or update a Composer site);
-editing `httpd.conf` or `php.ini`; turning password-free mode off (use
+share a site, Composer, installed with Homebrew when you install Total CMS
+or update a Composer site, and `vips`, installed when you set up faster
+images);
+editing `httpd.conf` or `php.ini` (setting up faster images adds the one
+`ffi.enable` file described above, beside `php.ini`); turning password-free mode off (use
 `patchy untrust`).
 
 ## Building from source

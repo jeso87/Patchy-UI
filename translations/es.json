@@ -482,5 +482,19 @@
   "Update Total CMS": "Actualizar Total CMS",
   "Updating Total CMS and its plugins": "Actualizando Total CMS y sus complementos",
   "Updating packages": "Actualizando paquetes",
-  "Whole site": "Todo el sitio"
+  "Whole site": "Todo el sitio",
+  "Couldn’t set up faster images": "No se han podido configurar las imágenes más rápidas",
+  "Fast image processing": "Procesamiento de imágenes rápido",
+  "Faster images are on. Total CMS now uses libvips.": "Las imágenes más rápidas están activadas. Total CMS ahora usa libvips.",
+  "Images": "Imágenes",
+  "Installing libvips": "Instalando libvips",
+  "Patchy UI couldn’t save the PHP setting. Show Details has the exact message.": "Patchy UI no ha podido guardar el ajuste de PHP. En “Mostrar detalles” está el mensaje exacto.",
+  "Set Up Faster Images": "Configurar imágenes más rápidas",
+  "Standard image processing": "Procesamiento de imágenes estándar",
+  "The setup finished, but PHP still can’t use libvips. Show Details has what PHP reports.": "La configuración ha terminado, pero PHP sigue sin poder usar libvips. En “Mostrar detalles” está lo que indica PHP.",
+  "This PHP can’t load libvips, so Total CMS uses its standard image tools.": "Este PHP no puede cargar libvips, así que Total CMS usa sus herramientas de imagen estándar.",
+  "Total CMS resizes photos with libvips and can make JPEG XL images.": "Total CMS redimensiona las fotos con libvips y puede crear imágenes JPEG XL.",
+  "Turning on libvips for PHP %@": "Activando libvips para PHP %@",
+  "With libvips, Total CMS resizes photos several times faster and can make JPEG XL images. Setting it up takes a minute and restarts the server.": "Con libvips, Total CMS redimensiona las fotos varias veces más rápido y puede crear imágenes JPEG XL. Configurarlo tarda un minuto y reinicia el servidor.",
+  "libvips couldn’t be installed, so nothing was changed. Show Details has the exact message from Homebrew.": "No se ha podido instalar libvips, así que no se ha cambiado nada. En “Mostrar detalles” está el mensaje exacto de Homebrew."
 }

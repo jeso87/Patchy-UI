@@ -482,5 +482,19 @@
   "Update Total CMS": "Total CMS aktualisieren",
   "Updating Total CMS and its plugins": "Total CMS und seine Plug-ins werden aktualisiert",
   "Updating packages": "Pakete werden aktualisiert",
-  "Whole site": "Ganze Website"
+  "Whole site": "Ganze Website",
+  "Couldn’t set up faster images": "Schnellere Bilder konnten nicht eingerichtet werden",
+  "Fast image processing": "Schnelle Bildverarbeitung",
+  "Faster images are on. Total CMS now uses libvips.": "Schnellere Bilder sind aktiv. Total CMS verwendet jetzt libvips.",
+  "Images": "Bilder",
+  "Installing libvips": "libvips wird installiert",
+  "Patchy UI couldn’t save the PHP setting. Show Details has the exact message.": "Patchy UI konnte die PHP-Einstellung nicht speichern. Unter „Details einblenden“ steht die genaue Meldung.",
+  "Set Up Faster Images": "Schnellere Bilder einrichten",
+  "Standard image processing": "Standard-Bildverarbeitung",
+  "The setup finished, but PHP still can’t use libvips. Show Details has what PHP reports.": "Die Einrichtung ist fertig, aber PHP kann libvips noch immer nicht verwenden. Unter „Details einblenden“ steht, was PHP meldet.",
+  "This PHP can’t load libvips, so Total CMS uses its standard image tools.": "Dieses PHP kann libvips nicht laden, daher verwendet Total CMS seine Standard-Bildwerkzeuge.",
+  "Total CMS resizes photos with libvips and can make JPEG XL images.": "Total CMS skaliert Fotos mit libvips und kann Bilder im Format JPEG XL erstellen.",
+  "Turning on libvips for PHP %@": "libvips wird für PHP %@ aktiviert",
+  "With libvips, Total CMS resizes photos several times faster and can make JPEG XL images. Setting it up takes a minute and restarts the server.": "Mit libvips skaliert Total CMS Fotos um ein Vielfaches schneller und kann Bilder im Format JPEG XL erstellen. Die Einrichtung dauert etwa eine Minute und startet den Server neu.",
+  "libvips couldn’t be installed, so nothing was changed. Show Details has the exact message from Homebrew.": "libvips konnte nicht installiert werden, daher wurde nichts geändert. Unter „Details einblenden“ steht die genaue Meldung von Homebrew."
 }

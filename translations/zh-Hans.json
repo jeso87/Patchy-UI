@@ -465,5 +465,19 @@
   "Update Total CMS": "更新 Total CMS",
   "Updating Total CMS and its plugins": "正在更新 Total CMS 及其插件",
   "Updating packages": "正在更新软件包",
-  "Whole site": "整个网站"
+  "Whole site": "整个网站",
+  "Couldn’t set up faster images": "无法设置更快的图像处理",
+  "Fast image processing": "快速图像处理",
+  "Faster images are on. Total CMS now uses libvips.": "更快的图像处理已开启。Total CMS 现在使用 libvips。",
+  "Images": "图像",
+  "Installing libvips": "正在安装 libvips",
+  "Patchy UI couldn’t save the PHP setting. Show Details has the exact message.": "Patchy UI 无法保存 PHP 设置。“显示详情”中有确切信息。",
+  "Set Up Faster Images": "设置更快的图像处理",
+  "Standard image processing": "标准图像处理",
+  "The setup finished, but PHP still can’t use libvips. Show Details has what PHP reports.": "设置已完成，但 PHP 仍无法使用 libvips。“显示详情”中有 PHP 报告的内容。",
+  "This PHP can’t load libvips, so Total CMS uses its standard image tools.": "此 PHP 无法加载 libvips，因此 Total CMS 使用其标准图像工具。",
+  "Total CMS resizes photos with libvips and can make JPEG XL images.": "Total CMS 使用 libvips 调整照片大小，并可生成 JPEG XL 图像。",
+  "Turning on libvips for PHP %@": "正在为 PHP %@ 开启 libvips",
+  "With libvips, Total CMS resizes photos several times faster and can make JPEG XL images. Setting it up takes a minute and restarts the server.": "使用 libvips 后，Total CMS 调整照片大小的速度可快数倍，并可生成 JPEG XL 图像。设置约需一分钟，并会重启服务器。",
+  "libvips couldn’t be installed, so nothing was changed. Show Details has the exact message from Homebrew.": "无法安装 libvips，因此没有做任何更改。“显示详情”中有来自 Homebrew 的确切信息。"
 }

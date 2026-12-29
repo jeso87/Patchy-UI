@@ -482,5 +482,19 @@
   "Update Total CMS": "به‌روزرسانی Total CMS",
   "Updating Total CMS and its plugins": "در حال به‌روزرسانی Total CMS و افزونه‌هایش",
   "Updating packages": "در حال به‌روزرسانی بسته‌ها",
-  "Whole site": "کل سایت"
+  "Whole site": "کل سایت",
+  "Couldn’t set up faster images": "فعال‌سازی تصاویر سریع‌تر ممکن نشد",
+  "Fast image processing": "پردازش سریع تصویر",
+  "Faster images are on. Total CMS now uses libvips.": "تصاویر سریع‌تر فعال است. Total CMS اکنون از libvips استفاده می‌کند.",
+  "Images": "تصاویر",
+  "Installing libvips": "در حال نصب libvips",
+  "Patchy UI couldn’t save the PHP setting. Show Details has the exact message.": "‏Patchy UI نتوانست تنظیم PHP را ذخیره کند. پیام دقیق در «نمایش جزئیات» است.",
+  "Set Up Faster Images": "فعال‌سازی تصاویر سریع‌تر",
+  "Standard image processing": "پردازش معمولی تصویر",
+  "The setup finished, but PHP still can’t use libvips. Show Details has what PHP reports.": "فعال‌سازی تمام شد، اما PHP هنوز نمی‌تواند از libvips استفاده کند. گزارش PHP در «نمایش جزئیات» است.",
+  "This PHP can’t load libvips, so Total CMS uses its standard image tools.": "این PHP نمی‌تواند libvips را بارگذاری کند، پس Total CMS از ابزارهای معمولی تصویر خود استفاده می‌کند.",
+  "Total CMS resizes photos with libvips and can make JPEG XL images.": "‏Total CMS با libvips اندازهٔ عکس‌ها را تغییر می‌دهد و می‌تواند تصویر JPEG XL بسازد.",
+  "Turning on libvips for PHP %@": "در حال فعال کردن libvips برای PHP %@",
+  "With libvips, Total CMS resizes photos several times faster and can make JPEG XL images. Setting it up takes a minute and restarts the server.": "با libvips، اندازهٔ عکس‌ها در Total CMS چند برابر سریع‌تر تغییر می‌کند و می‌توان تصویر JPEG XL ساخت. فعال‌سازی یک دقیقه طول می‌کشد و سرور را مجدداً راه‌اندازی می‌کند.",
+  "libvips couldn’t be installed, so nothing was changed. Show Details has the exact message from Homebrew.": "نصب libvips ممکن نشد، پس چیزی تغییر نکرد. پیام دقیق Homebrew در «نمایش جزئیات» است."
 }

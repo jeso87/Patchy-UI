@@ -499,5 +499,19 @@
   "Update Total CMS": "Aktualizovat Total CMS",
   "Updating Total CMS and its plugins": "Aktualizuje se Total CMS a jeho doplňky",
   "Updating packages": "Aktualizují se balíčky",
-  "Whole site": "Celý web"
+  "Whole site": "Celý web",
+  "Couldn’t set up faster images": "Rychlejší obrázky se nepodařilo nastavit",
+  "Fast image processing": "Rychlé zpracování obrázků",
+  "Faster images are on. Total CMS now uses libvips.": "Rychlejší obrázky jsou zapnuté. Total CMS teď používá libvips.",
+  "Images": "Obrázky",
+  "Installing libvips": "Instaluje se libvips",
+  "Patchy UI couldn’t save the PHP setting. Show Details has the exact message.": "Aplikaci Patchy UI se nepodařilo uložit nastavení PHP. Přesnou zprávu najdete pod „Zobrazit podrobnosti“.",
+  "Set Up Faster Images": "Nastavit rychlejší obrázky",
+  "Standard image processing": "Standardní zpracování obrázků",
+  "The setup finished, but PHP still can’t use libvips. Show Details has what PHP reports.": "Nastavení skončilo, ale PHP stále nemůže používat libvips. Co PHP hlásí, najdete pod „Zobrazit podrobnosti“.",
+  "This PHP can’t load libvips, so Total CMS uses its standard image tools.": "Toto PHP nedokáže načíst libvips, takže Total CMS používá své standardní nástroje pro obrázky.",
+  "Total CMS resizes photos with libvips and can make JPEG XL images.": "Total CMS mění velikost fotek pomocí libvips a umí vytvářet obrázky JPEG XL.",
+  "Turning on libvips for PHP %@": "Zapíná se libvips pro PHP %@",
+  "With libvips, Total CMS resizes photos several times faster and can make JPEG XL images. Setting it up takes a minute and restarts the server.": "S libvips mění Total CMS velikost fotek několikrát rychleji a umí vytvářet obrázky JPEG XL. Nastavení trvá asi minutu a restartuje server.",
+  "libvips couldn’t be installed, so nothing was changed. Show Details has the exact message from Homebrew.": "libvips se nepodařilo nainstalovat, proto se nic nezměnilo. Přesnou zprávu od Homebrew najdete pod „Zobrazit podrobnosti“."
 }

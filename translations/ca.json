@@ -482,5 +482,19 @@
   "Update Total CMS": "Actualitza Total CMS",
   "Updating Total CMS and its plugins": "S’està actualitzant Total CMS i els seus complements",
   "Updating packages": "S’estan actualitzant els paquets",
-  "Whole site": "Tot el lloc web"
+  "Whole site": "Tot el lloc web",
+  "Couldn’t set up faster images": "No s’han pogut configurar les imatges més ràpides",
+  "Fast image processing": "Processament d’imatges ràpid",
+  "Faster images are on. Total CMS now uses libvips.": "Les imatges més ràpides estan activades. Ara Total CMS fa servir libvips.",
+  "Images": "Imatges",
+  "Installing libvips": "S’està instal·lant libvips",
+  "Patchy UI couldn’t save the PHP setting. Show Details has the exact message.": "Patchy UI no ha pogut desar l’ajust de PHP. A “Mostra els detalls” hi ha el missatge exacte.",
+  "Set Up Faster Images": "Configura imatges més ràpides",
+  "Standard image processing": "Processament d’imatges estàndard",
+  "The setup finished, but PHP still can’t use libvips. Show Details has what PHP reports.": "La configuració ha acabat, però PHP encara no pot fer servir libvips. A “Mostra els detalls” hi ha el que indica PHP.",
+  "This PHP can’t load libvips, so Total CMS uses its standard image tools.": "Aquest PHP no pot carregar libvips, així que Total CMS fa servir les seves eines d’imatge estàndard.",
+  "Total CMS resizes photos with libvips and can make JPEG XL images.": "Total CMS redimensiona les fotos amb libvips i pot crear imatges JPEG XL.",
+  "Turning on libvips for PHP %@": "S’està activant libvips per a PHP %@",
+  "With libvips, Total CMS resizes photos several times faster and can make JPEG XL images. Setting it up takes a minute and restarts the server.": "Amb libvips, Total CMS redimensiona les fotos diverses vegades més ràpid i pot crear imatges JPEG XL. Configurar-ho triga un minut i reinicia el servidor.",
+  "libvips couldn’t be installed, so nothing was changed. Show Details has the exact message from Homebrew.": "No s’ha pogut instal·lar libvips, així que no s’ha canviat res. A “Mostra els detalls” hi ha el missatge exacte de Homebrew."
 }

@@ -516,5 +516,19 @@
   "Finish Setup": "Завершить настройку",
   "Finishing Patchy’s setup": "Завершение настройки Patchy",
   "Patchy hasn’t finished setting up on this Mac, so nothing was added. Finish Setup completes it, then adds the site.": "Patchy ещё не до конца настроен на этом Mac, поэтому ничего не добавлено. «Завершить настройку» доведёт её до конца, а затем добавит сайт.",
-  "Patchy’s setup didn’t finish, so the site wasn’t added. Your other sites are fine; Show Details has the exact message from Patchy.": "Настройка Patchy не завершилась, поэтому сайт не добавлен. С другими вашими сайтами всё в порядке; нажмите «Показать подробности», чтобы увидеть точное сообщение Patchy."
+  "Patchy’s setup didn’t finish, so the site wasn’t added. Your other sites are fine; Show Details has the exact message from Patchy.": "Настройка Patchy не завершилась, поэтому сайт не добавлен. С другими вашими сайтами всё в порядке; нажмите «Показать подробности», чтобы увидеть точное сообщение Patchy.",
+  "Couldn’t set up faster images": "Не удалось настроить быструю обработку изображений",
+  "Fast image processing": "Быстрая обработка изображений",
+  "Faster images are on. Total CMS now uses libvips.": "Быстрая обработка изображений включена. Total CMS теперь использует libvips.",
+  "Images": "Изображения",
+  "Installing libvips": "Установка libvips",
+  "Patchy UI couldn’t save the PHP setting. Show Details has the exact message.": "Patchy UI не смог сохранить настройку PHP. Нажмите «Показать подробности», чтобы увидеть точное сообщение.",
+  "Set Up Faster Images": "Настроить быструю обработку изображений",
+  "Standard image processing": "Обычная обработка изображений",
+  "The setup finished, but PHP still can’t use libvips. Show Details has what PHP reports.": "Настройка завершена, но PHP по-прежнему не может использовать libvips. Нажмите «Показать подробности», чтобы увидеть, что сообщает PHP.",
+  "This PHP can’t load libvips, so Total CMS uses its standard image tools.": "Этот PHP не может загрузить libvips, поэтому Total CMS использует обычные средства обработки изображений.",
+  "Total CMS resizes photos with libvips and can make JPEG XL images.": "Total CMS меняет размер фотографий с помощью libvips и умеет создавать изображения JPEG XL.",
+  "Turning on libvips for PHP %@": "Включение libvips для PHP %@",
+  "With libvips, Total CMS resizes photos several times faster and can make JPEG XL images. Setting it up takes a minute and restarts the server.": "С libvips Total CMS меняет размер фотографий в несколько раз быстрее и умеет создавать изображения JPEG XL. Настройка занимает около минуты и перезапускает сервер.",
+  "libvips couldn’t be installed, so nothing was changed. Show Details has the exact message from Homebrew.": "Не удалось установить libvips, поэтому ничего не изменено. Нажмите «Показать подробности», чтобы увидеть точное сообщение Homebrew."
 }

@@ -482,5 +482,19 @@
   "Update Total CMS": "Total CMS’i Güncelle",
   "Updating Total CMS and its plugins": "Total CMS ve eklentileri güncelleniyor",
   "Updating packages": "Paketler güncelleniyor",
-  "Whole site": "Sitenin tamamı"
+  "Whole site": "Sitenin tamamı",
+  "Couldn’t set up faster images": "Hızlı görüntü işleme ayarlanamadı",
+  "Fast image processing": "Hızlı görüntü işleme",
+  "Faster images are on. Total CMS now uses libvips.": "Hızlı görüntü işleme açık. Total CMS artık libvips kullanıyor.",
+  "Images": "Görüntüler",
+  "Installing libvips": "libvips yükleniyor",
+  "Patchy UI couldn’t save the PHP setting. Show Details has the exact message.": "Patchy UI, PHP ayarını kaydedemedi. Tam ileti “Ayrıntıları Göster”de.",
+  "Set Up Faster Images": "Hızlı Görüntü İşlemeyi Ayarla",
+  "Standard image processing": "Standart görüntü işleme",
+  "The setup finished, but PHP still can’t use libvips. Show Details has what PHP reports.": "Kurulum tamamlandı ama PHP hâlâ libvips’i kullanamıyor. PHP’nin bildirdikleri “Ayrıntıları Göster”de.",
+  "This PHP can’t load libvips, so Total CMS uses its standard image tools.": "Bu PHP libvips’i yükleyemiyor, bu yüzden Total CMS standart görüntü araçlarını kullanıyor.",
+  "Total CMS resizes photos with libvips and can make JPEG XL images.": "Total CMS fotoğrafları libvips ile yeniden boyutlandırır ve JPEG XL görüntüler oluşturabilir.",
+  "Turning on libvips for PHP %@": "PHP %@ için libvips açılıyor",
+  "With libvips, Total CMS resizes photos several times faster and can make JPEG XL images. Setting it up takes a minute and restarts the server.": "libvips ile Total CMS fotoğrafları birkaç kat daha hızlı yeniden boyutlandırır ve JPEG XL görüntüler oluşturabilir. Kurulum bir dakika sürer ve sunucuyu yeniden başlatır.",
+  "libvips couldn’t be installed, so nothing was changed. Show Details has the exact message from Homebrew.": "libvips yüklenemediğinden hiçbir şey değiştirilmedi. Homebrew’un tam iletisi “Ayrıntıları Göster”de."
 }

@@ -245,6 +245,10 @@ struct OverviewView: View {
                             }
                         }
                     }
+                    if model.debugImageProcessing || model.composerProjects[site.address]?.usesVips == true {
+                        Divider()
+                        ImagesRow()
+                    }
                 }
 
                 TodayCard(site: site)
@@ -267,6 +271,43 @@ struct OverviewView: View {
             .padding(.top, 18)
             .padding(.bottom, 28)
         }
+    }
+}
+
+/// Whether Total CMS can resize this site's images with libvips, with Set Up when it can't yet.
+/// Shown only for projects that have the libvips package; the state belongs to the active PHP.
+struct ImagesRow: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        InfoRow(label: "Images") {
+            HStack(alignment: .top, spacing: 9) {
+                if let state = model.imageProcessing {
+                    Glyph(severity: state.ready ? .ok : .info)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(state.ready ? "Fast image processing" : "Standard image processing").fontWeight(.medium)
+                        Text(detail(state))
+                            .font(.system(size: 12))
+                            .foregroundStyle(Theme.secondaryText)
+                            .fixedSize(horizontal: false, vertical: true)
+                        if !state.ready, state.canSetUp {
+                            Button("Set Up Faster Images") { model.setUpFasterImages() }
+                                .disabled(model.isBusy)
+                                .padding(.top, 8)
+                        }
+                    }
+                } else {
+                    Text(" ")
+                }
+            }
+        }
+        .task(id: model.snapshot.activePHP) { await model.loadImageProcessing() }
+    }
+
+    private func detail(_ state: ImageProcessing) -> LocalizedStringKey {
+        if state.ready { return "Total CMS resizes photos with libvips and can make JPEG XL images." }
+        if state.canSetUp { return "With libvips, Total CMS resizes photos several times faster and can make JPEG XL images. Setting it up takes a minute and restarts the server." }
+        return "This PHP can’t load libvips, so Total CMS uses its standard image tools."
     }
 }
 

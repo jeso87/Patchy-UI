@@ -465,5 +465,19 @@
   "Update Total CMS": "Total CMSを更新",
   "Updating Total CMS and its plugins": "Total CMSとそのプラグインを更新しています",
   "Updating packages": "パッケージを更新しています",
-  "Whole site": "サイト全体"
+  "Whole site": "サイト全体",
+  "Couldn’t set up faster images": "画像の高速化をセットアップできませんでした",
+  "Fast image processing": "高速な画像処理",
+  "Faster images are on. Total CMS now uses libvips.": "画像の高速化がオンになりました。Total CMSはlibvipsを使用しています。",
+  "Images": "画像",
+  "Installing libvips": "libvipsをインストールしています",
+  "Patchy UI couldn’t save the PHP setting. Show Details has the exact message.": "Patchy UIはPHPの設定を保存できませんでした。正確なメッセージは「詳細を表示」で確認できます。",
+  "Set Up Faster Images": "画像の高速化をセットアップ",
+  "Standard image processing": "標準の画像処理",
+  "The setup finished, but PHP still can’t use libvips. Show Details has what PHP reports.": "セットアップは完了しましたが、PHPはまだlibvipsを使用できません。PHPからの報告は「詳細を表示」で確認できます。",
+  "This PHP can’t load libvips, so Total CMS uses its standard image tools.": "このPHPはlibvipsを読み込めないため、Total CMSは標準の画像ツールを使用します。",
+  "Total CMS resizes photos with libvips and can make JPEG XL images.": "Total CMSはlibvipsで写真をリサイズし、JPEG XL画像を作成できます。",
+  "Turning on libvips for PHP %@": "PHP %@でlibvipsをオンにしています",
+  "With libvips, Total CMS resizes photos several times faster and can make JPEG XL images. Setting it up takes a minute and restarts the server.": "libvipsを使うと、Total CMSは写真を数倍速くリサイズでき、JPEG XL画像も作成できます。セットアップには1分ほどかかり、サーバが再起動します。",
+  "libvips couldn’t be installed, so nothing was changed. Show Details has the exact message from Homebrew.": "libvipsをインストールできなかったため、何も変更されていません。Homebrewからの正確なメッセージは「詳細を表示」で確認できます。"
 }

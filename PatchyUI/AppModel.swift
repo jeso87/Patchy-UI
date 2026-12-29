@@ -191,6 +191,11 @@ final class AppModel {
     var settings: UserDefaults = .standard
     /// Each site's Composer project, by address, once looked up. Missing means none or not looked yet.
     var composerProjects: [String: ComposerProject] = [:]
+    /// Whether the active PHP can use libvips, for Total CMS sites that have it. Nil until checked,
+    /// and re-checked whenever the active PHP changes, since the setting belongs to a PHP version.
+    var imageProcessing: ImageProcessing?
+    /// `-PatchyDebugImages ready|standard|unavailable` shows the Images row in that state on every site.
+    @ObservationIgnored var debugImageProcessing = false
     var folderDraft: URL?
     var trustStep: TrustStep = .explain
     var trustError: String?
@@ -1266,6 +1271,75 @@ final class AppModel {
         }
     }
 
+    // MARK: Faster images (libvips)
+
+    /// Asks the active PHP whether it can use libvips. Cheap (one `php -r`), so the overview asks
+    /// each time it shows a Total CMS site that has the libvips package.
+    func loadImageProcessing() async {
+        guard let client, let php = snapshot.activePHP else {
+            imageProcessing = nil
+            return
+        }
+        if debugImageProcessing { return }
+        let state = await client.imageProcessing(php: php)
+        // A switch that finished meanwhile asks again; drop this older answer.
+        if snapshot.activePHP == php { imageProcessing = state }
+    }
+
+    /// Installs libvips if needed, turns on `ffi.enable` for the active PHP with a file in its
+    /// `conf.d`, and restarts a running server so Apache's PHP reads it. Judged by asking PHP again.
+    func setUpFasterImages() {
+        guard !isBusy, !debugImageProcessing, let environment, let state = imageProcessing, state.canSetUp else { return }
+        let install = String(localized: "Installing libvips", comment: "Progress step shown while a change runs. libvips is an image library; keep the name.")
+        let enable = String(localized: "Turning on libvips for PHP \(state.php)", comment: "Progress step shown while a change runs. libvips is an image library; keep the name.")
+        let restart = String(localized: "Restarting the server…", comment: "Progress step shown while a change runs.")
+        let needsInstall = !environment.vipsInstalled
+        let needsRestart = serverRunning
+        let steps = (needsInstall ? [install] : []) + [enable] + (needsRestart ? [restart] : [])
+        let title = String(localized: "Couldn’t set up faster images", comment: "Title of an error sheet.")
+        Task {
+            if needsInstall {
+                let result = await runTask(step: install, steps: steps, refresh: false) { client, _, output in
+                    await client.installVips(onOutput: output)
+                }
+                guard environment.vipsInstalled else {
+                    sheet = .error(ErrorInfo(title: title,
+                                             message: String(localized: "libvips couldn’t be installed, so nothing was changed. Show Details has the exact message from Homebrew.", comment: "Message in an error sheet. libvips is an image library; keep the name."),
+                                             details: "$ brew install vips\n" + result.output))
+                    return
+                }
+            }
+            let written = await runTask(step: enable, steps: steps, refresh: false) { _, _, _ in
+                do {
+                    try state.writeSetting()
+                    return CommandResult(exitCode: 0, output: "")
+                } catch {
+                    return CommandResult(exitCode: 1, output: error.localizedDescription)
+                }
+            }
+            guard written.succeeded else {
+                sheet = .error(ErrorInfo(title: title,
+                                         message: String(localized: "Patchy UI couldn’t save the PHP setting. Show Details has the exact message.", comment: "Message in an error sheet."),
+                                         details: "\(state.settingFile()?.path ?? "")\n\(written.output)"))
+                return
+            }
+            var restartResult = CommandResult(exitCode: 0, output: "")
+            if needsRestart {
+                restartResult = await runTask(step: restart, steps: steps) { client, askpass, output in
+                    await client.restart(askpass: askpass, onOutput: output)
+                }
+            }
+            await loadImageProcessing()
+            if imageProcessing?.ready == true {
+                banner = Banner(severity: .ok, text: String(localized: "Faster images are on. Total CMS now uses libvips.", comment: "Banner under the toolbar. libvips is an image library; keep the name."))
+            } else {
+                sheet = .error(ErrorInfo(title: title,
+                                         message: String(localized: "The setup finished, but PHP still can’t use libvips. Show Details has what PHP reports.", comment: "Message in an error sheet. libvips is an image library; keep the name."),
+                                         details: (imageProcessing?.summary ?? "") + "\n\n" + restartResult.details))
+            }
+        }
+    }
+
     // MARK: Site shortcuts
 
     func openInBrowser(_ site: Site) {
@@ -1372,6 +1446,13 @@ extension AppModel {
         default: break
         }
         if defaults.bool(forKey: "PatchyDebugDemo") { loadDemoData() }
+        if let images = defaults.string(forKey: "PatchyDebugImages") {
+            debugImageProcessing = true
+            imageProcessing = ImageProcessing(php: snapshot.activePHP ?? "8.5", ffiLoaded: images != "unavailable",
+                                              ffiEnable: images == "ready" ? "1" : "preload",
+                                              scanFolder: URL(fileURLWithPath: "/tmp/patchy-ui-debug/conf.d"),
+                                              vipsInstalled: images == "ready")
+        }
         if let site = defaults.string(forKey: "PatchyDebugSite"), addresses.contains(site) { selection = site }
         if let tab = defaults.string(forKey: "PatchyDebugTab").flatMap(DetailTab.init(rawValue:)) { self.tab = tab }
         if defaults.string(forKey: "PatchyDebugPhase") == "notinstalled" { phase = .notInstalled(homebrewMissing: false) }

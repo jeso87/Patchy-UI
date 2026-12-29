@@ -117,10 +117,14 @@ public enum ProjectFolder {
 public struct ComposerProject: Sendable, Equatable {
     public let folder: URL
     public let usesTotalCMS: Bool
+    /// The project has the libvips package (`jcupitt/vips`), as Total CMS's ImageWorks does from
+    /// the PHP 8.4 releases on. Only then is setting up libvips worth offering.
+    public let usesVips: Bool
 
-    public init(folder: URL, usesTotalCMS: Bool) {
+    public init(folder: URL, usesTotalCMS: Bool, usesVips: Bool = false) {
         self.folder = folder
         self.usesTotalCMS = usesTotalCMS
+        self.usesVips = usesVips
     }
 
     public static func find(siteFolder: URL) -> ComposerProject? {
@@ -131,7 +135,8 @@ public struct ComposerProject: Sendable, Equatable {
             guard let data = FileManager.default.contents(atPath: manifest.path) else { continue }
             let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any]
             let require = json?["require"] as? [String: Any]
-            return ComposerProject(folder: folder, usesTotalCMS: require?["totalcms/cms"] != nil)
+            let vips = FileManager.default.fileExists(atPath: folder.appending(path: "vendor/jcupitt/vips/composer.json").path)
+            return ComposerProject(folder: folder, usesTotalCMS: require?["totalcms/cms"] != nil, usesVips: vips)
         }
         return nil
     }

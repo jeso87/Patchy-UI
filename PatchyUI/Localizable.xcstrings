@@ -55100,6 +55100,1595 @@
           "stringUnit" : { "state" : "translated", "value" : "無法取得公開連結。請檢查你的網際網路連線。如果你使用 Little Snitch 等防火牆 App，請允許 cloudflared 連線，然後再試一次。" }
         }
       }
+    },
+    "Couldn’t set up faster images" : {
+      "comment" : "Title of an error sheet.",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : { "state" : "translated", "value" : "Couldn’t set up faster images" }
+        },
+        "ar" : {
+          "stringUnit" : { "state" : "translated", "value" : "تعذّر إعداد الصور الأسرع" }
+        },
+        "ca" : {
+          "stringUnit" : { "state" : "translated", "value" : "No s’han pogut configurar les imatges més ràpides" }
+        },
+        "cs" : {
+          "stringUnit" : { "state" : "translated", "value" : "Rychlejší obrázky se nepodařilo nastavit" }
+        },
+        "da" : {
+          "stringUnit" : { "state" : "translated", "value" : "Hurtigere billeder kunne ikke sættes op" }
+        },
+        "de" : {
+          "stringUnit" : { "state" : "translated", "value" : "Schnellere Bilder konnten nicht eingerichtet werden" }
+        },
+        "el" : {
+          "stringUnit" : { "state" : "translated", "value" : "Δεν ήταν δυνατή η ρύθμιση της γρήγορης επεξεργασίας εικόνων" }
+        },
+        "es" : {
+          "stringUnit" : { "state" : "translated", "value" : "No se han podido configurar las imágenes más rápidas" }
+        },
+        "fa" : {
+          "stringUnit" : { "state" : "translated", "value" : "فعال‌سازی تصاویر سریع‌تر ممکن نشد" }
+        },
+        "fi" : {
+          "stringUnit" : { "state" : "translated", "value" : "Nopeampien kuvien käyttöönotto epäonnistui" }
+        },
+        "fr" : {
+          "stringUnit" : { "state" : "translated", "value" : "Impossible de configurer les images plus rapides" }
+        },
+        "he" : {
+          "stringUnit" : { "state" : "translated", "value" : "לא ניתן היה להגדיר תמונות מהירות יותר" }
+        },
+        "hr" : {
+          "stringUnit" : { "state" : "translated", "value" : "Nije moguće postaviti brže slike" }
+        },
+        "hu" : {
+          "stringUnit" : { "state" : "translated", "value" : "Nem sikerült beállítani a gyorsabb képeket" }
+        },
+        "is" : {
+          "stringUnit" : { "state" : "translated", "value" : "Ekki tókst að setja upp hraðari myndir" }
+        },
+        "it" : {
+          "stringUnit" : { "state" : "translated", "value" : "Impossibile configurare le immagini più veloci" }
+        },
+        "ja" : {
+          "stringUnit" : { "state" : "translated", "value" : "画像の高速化をセットアップできませんでした" }
+        },
+        "ko" : {
+          "stringUnit" : { "state" : "translated", "value" : "더 빠른 이미지 처리를 설정할 수 없음" }
+        },
+        "nb" : {
+          "stringUnit" : { "state" : "translated", "value" : "Kunne ikke konfigurere raskere bilder" }
+        },
+        "nl" : {
+          "stringUnit" : { "state" : "translated", "value" : "Kan snellere afbeeldingen niet instellen" }
+        },
+        "nn" : {
+          "stringUnit" : { "state" : "translated", "value" : "Kunne ikkje setje opp raskare bilete" }
+        },
+        "pl" : {
+          "stringUnit" : { "state" : "translated", "value" : "Nie udało się skonfigurować szybszych obrazów" }
+        },
+        "pt-BR" : {
+          "stringUnit" : { "state" : "translated", "value" : "Não foi possível configurar as imagens mais rápidas" }
+        },
+        "pt-PT" : {
+          "stringUnit" : { "state" : "translated", "value" : "Não foi possível configurar as imagens mais rápidas" }
+        },
+        "ro" : {
+          "stringUnit" : { "state" : "translated", "value" : "Imaginile mai rapide nu au putut fi configurate" }
+        },
+        "ru" : {
+          "stringUnit" : { "state" : "translated", "value" : "Не удалось настроить быструю обработку изображений" }
+        },
+        "sk" : {
+          "stringUnit" : { "state" : "translated", "value" : "Rýchlejšie obrázky sa nepodarilo nastaviť" }
+        },
+        "sl" : {
+          "stringUnit" : { "state" : "translated", "value" : "Hitrejših slik ni bilo mogoče nastaviti" }
+        },
+        "sv" : {
+          "stringUnit" : { "state" : "translated", "value" : "Det gick inte att ställa in snabbare bilder" }
+        },
+        "th" : {
+          "stringUnit" : { "state" : "translated", "value" : "ตั้งค่าการประมวลผลภาพที่เร็วขึ้นไม่ได้" }
+        },
+        "tr" : {
+          "stringUnit" : { "state" : "translated", "value" : "Hızlı görüntü işleme ayarlanamadı" }
+        },
+        "uk" : {
+          "stringUnit" : { "state" : "translated", "value" : "Не вдалося налаштувати швидку обробку зображень" }
+        },
+        "vi" : {
+          "stringUnit" : { "state" : "translated", "value" : "Không thể thiết lập xử lý ảnh nhanh hơn" }
+        },
+        "zh-HK" : {
+          "stringUnit" : { "state" : "translated", "value" : "無法設定更快的圖片處理" }
+        },
+        "zh-Hans" : {
+          "stringUnit" : { "state" : "translated", "value" : "无法设置更快的图像处理" }
+        },
+        "zh-Hant" : {
+          "stringUnit" : { "state" : "translated", "value" : "無法設定更快的影像處理" }
+        }
+      }
+    },
+    "Fast image processing" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : { "state" : "translated", "value" : "Fast image processing" }
+        },
+        "ar" : {
+          "stringUnit" : { "state" : "translated", "value" : "معالجة صور سريعة" }
+        },
+        "ca" : {
+          "stringUnit" : { "state" : "translated", "value" : "Processament d’imatges ràpid" }
+        },
+        "cs" : {
+          "stringUnit" : { "state" : "translated", "value" : "Rychlé zpracování obrázků" }
+        },
+        "da" : {
+          "stringUnit" : { "state" : "translated", "value" : "Hurtig billedbehandling" }
+        },
+        "de" : {
+          "stringUnit" : { "state" : "translated", "value" : "Schnelle Bildverarbeitung" }
+        },
+        "el" : {
+          "stringUnit" : { "state" : "translated", "value" : "Γρήγορη επεξεργασία εικόνων" }
+        },
+        "es" : {
+          "stringUnit" : { "state" : "translated", "value" : "Procesamiento de imágenes rápido" }
+        },
+        "fa" : {
+          "stringUnit" : { "state" : "translated", "value" : "پردازش سریع تصویر" }
+        },
+        "fi" : {
+          "stringUnit" : { "state" : "translated", "value" : "Nopea kuvankäsittely" }
+        },
+        "fr" : {
+          "stringUnit" : { "state" : "translated", "value" : "Traitement d’images rapide" }
+        },
+        "he" : {
+          "stringUnit" : { "state" : "translated", "value" : "עיבוד תמונות מהיר" }
+        },
+        "hr" : {
+          "stringUnit" : { "state" : "translated", "value" : "Brza obrada slika" }
+        },
+        "hu" : {
+          "stringUnit" : { "state" : "translated", "value" : "Gyors képfeldolgozás" }
+        },
+        "is" : {
+          "stringUnit" : { "state" : "translated", "value" : "Hröð myndvinnsla" }
+        },
+        "it" : {
+          "stringUnit" : { "state" : "translated", "value" : "Elaborazione immagini veloce" }
+        },
+        "ja" : {
+          "stringUnit" : { "state" : "translated", "value" : "高速な画像処理" }
+        },
+        "ko" : {
+          "stringUnit" : { "state" : "translated", "value" : "빠른 이미지 처리" }
+        },
+        "nb" : {
+          "stringUnit" : { "state" : "translated", "value" : "Rask bildebehandling" }
+        },
+        "nl" : {
+          "stringUnit" : { "state" : "translated", "value" : "Snelle beeldverwerking" }
+        },
+        "nn" : {
+          "stringUnit" : { "state" : "translated", "value" : "Rask biletbehandling" }
+        },
+        "pl" : {
+          "stringUnit" : { "state" : "translated", "value" : "Szybkie przetwarzanie obrazów" }
+        },
+        "pt-BR" : {
+          "stringUnit" : { "state" : "translated", "value" : "Processamento de imagens rápido" }
+        },
+        "pt-PT" : {
+          "stringUnit" : { "state" : "translated", "value" : "Processamento de imagens rápido" }
+        },
+        "ro" : {
+          "stringUnit" : { "state" : "translated", "value" : "Procesare rapidă a imaginilor" }
+        },
+        "ru" : {
+          "stringUnit" : { "state" : "translated", "value" : "Быстрая обработка изображений" }
+        },
+        "sk" : {
+          "stringUnit" : { "state" : "translated", "value" : "Rýchle spracovanie obrázkov" }
+        },
+        "sl" : {
+          "stringUnit" : { "state" : "translated", "value" : "Hitra obdelava slik" }
+        },
+        "sv" : {
+          "stringUnit" : { "state" : "translated", "value" : "Snabb bildbehandling" }
+        },
+        "th" : {
+          "stringUnit" : { "state" : "translated", "value" : "การประมวลผลภาพแบบเร็ว" }
+        },
+        "tr" : {
+          "stringUnit" : { "state" : "translated", "value" : "Hızlı görüntü işleme" }
+        },
+        "uk" : {
+          "stringUnit" : { "state" : "translated", "value" : "Швидка обробка зображень" }
+        },
+        "vi" : {
+          "stringUnit" : { "state" : "translated", "value" : "Xử lý ảnh nhanh" }
+        },
+        "zh-HK" : {
+          "stringUnit" : { "state" : "translated", "value" : "快速圖片處理" }
+        },
+        "zh-Hans" : {
+          "stringUnit" : { "state" : "translated", "value" : "快速图像处理" }
+        },
+        "zh-Hant" : {
+          "stringUnit" : { "state" : "translated", "value" : "快速影像處理" }
+        }
+      }
+    },
+    "Faster images are on. Total CMS now uses libvips." : {
+      "comment" : "Banner under the toolbar. libvips is an image library; keep the name.",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : { "state" : "translated", "value" : "Faster images are on. Total CMS now uses libvips." }
+        },
+        "ar" : {
+          "stringUnit" : { "state" : "translated", "value" : "الصور الأسرع مفعّلة. يستخدم Total CMS الآن libvips." }
+        },
+        "ca" : {
+          "stringUnit" : { "state" : "translated", "value" : "Les imatges més ràpides estan activades. Ara Total CMS fa servir libvips." }
+        },
+        "cs" : {
+          "stringUnit" : { "state" : "translated", "value" : "Rychlejší obrázky jsou zapnuté. Total CMS teď používá libvips." }
+        },
+        "da" : {
+          "stringUnit" : { "state" : "translated", "value" : "Hurtigere billeder er slået til. Total CMS bruger nu libvips." }
+        },
+        "de" : {
+          "stringUnit" : { "state" : "translated", "value" : "Schnellere Bilder sind aktiv. Total CMS verwendet jetzt libvips." }
+        },
+        "el" : {
+          "stringUnit" : { "state" : "translated", "value" : "Η γρήγορη επεξεργασία εικόνων είναι ενεργή. Το Total CMS χρησιμοποιεί πλέον το libvips." }
+        },
+        "es" : {
+          "stringUnit" : { "state" : "translated", "value" : "Las imágenes más rápidas están activadas. Total CMS ahora usa libvips." }
+        },
+        "fa" : {
+          "stringUnit" : { "state" : "translated", "value" : "تصاویر سریع‌تر فعال است. Total CMS اکنون از libvips استفاده می‌کند." }
+        },
+        "fi" : {
+          "stringUnit" : { "state" : "translated", "value" : "Nopeammat kuvat ovat käytössä. Total CMS käyttää nyt libvipsiä." }
+        },
+        "fr" : {
+          "stringUnit" : { "state" : "translated", "value" : "Les images plus rapides sont activées. Total CMS utilise désormais libvips." }
+        },
+        "he" : {
+          "stringUnit" : { "state" : "translated", "value" : "תמונות מהירות יותר מופעלות. Total CMS משתמש עכשיו ב-libvips." }
+        },
+        "hr" : {
+          "stringUnit" : { "state" : "translated", "value" : "Brže slike su uključene. Total CMS sada koristi libvips." }
+        },
+        "hu" : {
+          "stringUnit" : { "state" : "translated", "value" : "A gyorsabb képek be vannak kapcsolva. A Total CMS mostantól a libvips könyvtárat használja." }
+        },
+        "is" : {
+          "stringUnit" : { "state" : "translated", "value" : "Hraðari myndir eru virkar. Total CMS notar nú libvips." }
+        },
+        "it" : {
+          "stringUnit" : { "state" : "translated", "value" : "Le immagini più veloci sono attive. Total CMS ora usa libvips." }
+        },
+        "ja" : {
+          "stringUnit" : { "state" : "translated", "value" : "画像の高速化がオンになりました。Total CMSはlibvipsを使用しています。" }
+        },
+        "ko" : {
+          "stringUnit" : { "state" : "translated", "value" : "더 빠른 이미지 처리가 켜졌습니다. 이제 Total CMS가 libvips를 사용합니다." }
+        },
+        "nb" : {
+          "stringUnit" : { "state" : "translated", "value" : "Raskere bilder er slått på. Total CMS bruker nå libvips." }
+        },
+        "nl" : {
+          "stringUnit" : { "state" : "translated", "value" : "Snellere afbeeldingen staan aan. Total CMS gebruikt nu libvips." }
+        },
+        "nn" : {
+          "stringUnit" : { "state" : "translated", "value" : "Raskare bilete er slått på. Total CMS brukar no libvips." }
+        },
+        "pl" : {
+          "stringUnit" : { "state" : "translated", "value" : "Szybsze obrazy są włączone. Total CMS używa teraz libvips." }
+        },
+        "pt-BR" : {
+          "stringUnit" : { "state" : "translated", "value" : "As imagens mais rápidas estão ativadas. O Total CMS agora usa libvips." }
+        },
+        "pt-PT" : {
+          "stringUnit" : { "state" : "translated", "value" : "As imagens mais rápidas estão ativadas. O Total CMS passa a usar libvips." }
+        },
+        "ro" : {
+          "stringUnit" : { "state" : "translated", "value" : "Imaginile mai rapide sunt activate. Total CMS folosește acum libvips." }
+        },
+        "ru" : {
+          "stringUnit" : { "state" : "translated", "value" : "Быстрая обработка изображений включена. Total CMS теперь использует libvips." }
+        },
+        "sk" : {
+          "stringUnit" : { "state" : "translated", "value" : "Rýchlejšie obrázky sú zapnuté. Total CMS teraz používa libvips." }
+        },
+        "sl" : {
+          "stringUnit" : { "state" : "translated", "value" : "Hitrejše slike so vklopljene. Total CMS zdaj uporablja libvips." }
+        },
+        "sv" : {
+          "stringUnit" : { "state" : "translated", "value" : "Snabbare bilder är på. Total CMS använder nu libvips." }
+        },
+        "th" : {
+          "stringUnit" : { "state" : "translated", "value" : "เปิดการประมวลผลภาพที่เร็วขึ้นแล้ว ตอนนี้ Total CMS ใช้ libvips" }
+        },
+        "tr" : {
+          "stringUnit" : { "state" : "translated", "value" : "Hızlı görüntü işleme açık. Total CMS artık libvips kullanıyor." }
+        },
+        "uk" : {
+          "stringUnit" : { "state" : "translated", "value" : "Швидку обробку зображень увімкнено. Total CMS тепер використовує libvips." }
+        },
+        "vi" : {
+          "stringUnit" : { "state" : "translated", "value" : "Đã bật xử lý ảnh nhanh hơn. Total CMS giờ dùng libvips." }
+        },
+        "zh-HK" : {
+          "stringUnit" : { "state" : "translated", "value" : "更快的圖片處理已開啟。Total CMS現在使用libvips。" }
+        },
+        "zh-Hans" : {
+          "stringUnit" : { "state" : "translated", "value" : "更快的图像处理已开启。Total CMS 现在使用 libvips。" }
+        },
+        "zh-Hant" : {
+          "stringUnit" : { "state" : "translated", "value" : "更快的影像處理已開啟。Total CMS現在使用libvips。" }
+        }
+      }
+    },
+    "Images" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : { "state" : "translated", "value" : "Images" }
+        },
+        "ar" : {
+          "stringUnit" : { "state" : "translated", "value" : "الصور" }
+        },
+        "ca" : {
+          "stringUnit" : { "state" : "translated", "value" : "Imatges" }
+        },
+        "cs" : {
+          "stringUnit" : { "state" : "translated", "value" : "Obrázky" }
+        },
+        "da" : {
+          "stringUnit" : { "state" : "translated", "value" : "Billeder" }
+        },
+        "de" : {
+          "stringUnit" : { "state" : "translated", "value" : "Bilder" }
+        },
+        "el" : {
+          "stringUnit" : { "state" : "translated", "value" : "Εικόνες" }
+        },
+        "es" : {
+          "stringUnit" : { "state" : "translated", "value" : "Imágenes" }
+        },
+        "fa" : {
+          "stringUnit" : { "state" : "translated", "value" : "تصاویر" }
+        },
+        "fi" : {
+          "stringUnit" : { "state" : "translated", "value" : "Kuvat" }
+        },
+        "fr" : {
+          "stringUnit" : { "state" : "translated", "value" : "Images" }
+        },
+        "he" : {
+          "stringUnit" : { "state" : "translated", "value" : "תמונות" }
+        },
+        "hr" : {
+          "stringUnit" : { "state" : "translated", "value" : "Slike" }
+        },
+        "hu" : {
+          "stringUnit" : { "state" : "translated", "value" : "Képek" }
+        },
+        "is" : {
+          "stringUnit" : { "state" : "translated", "value" : "Myndir" }
+        },
+        "it" : {
+          "stringUnit" : { "state" : "translated", "value" : "Immagini" }
+        },
+        "ja" : {
+          "stringUnit" : { "state" : "translated", "value" : "画像" }
+        },
+        "ko" : {
+          "stringUnit" : { "state" : "translated", "value" : "이미지" }
+        },
+        "nb" : {
+          "stringUnit" : { "state" : "translated", "value" : "Bilder" }
+        },
+        "nl" : {
+          "stringUnit" : { "state" : "translated", "value" : "Afbeeldingen" }
+        },
+        "nn" : {
+          "stringUnit" : { "state" : "translated", "value" : "Bilete" }
+        },
+        "pl" : {
+          "stringUnit" : { "state" : "translated", "value" : "Obrazy" }
+        },
+        "pt-BR" : {
+          "stringUnit" : { "state" : "translated", "value" : "Imagens" }
+        },
+        "pt-PT" : {
+          "stringUnit" : { "state" : "translated", "value" : "Imagens" }
+        },
+        "ro" : {
+          "stringUnit" : { "state" : "translated", "value" : "Imagini" }
+        },
+        "ru" : {
+          "stringUnit" : { "state" : "translated", "value" : "Изображения" }
+        },
+        "sk" : {
+          "stringUnit" : { "state" : "translated", "value" : "Obrázky" }
+        },
+        "sl" : {
+          "stringUnit" : { "state" : "translated", "value" : "Slike" }
+        },
+        "sv" : {
+          "stringUnit" : { "state" : "translated", "value" : "Bilder" }
+        },
+        "th" : {
+          "stringUnit" : { "state" : "translated", "value" : "รูปภาพ" }
+        },
+        "tr" : {
+          "stringUnit" : { "state" : "translated", "value" : "Görüntüler" }
+        },
+        "uk" : {
+          "stringUnit" : { "state" : "translated", "value" : "Зображення" }
+        },
+        "vi" : {
+          "stringUnit" : { "state" : "translated", "value" : "Hình ảnh" }
+        },
+        "zh-HK" : {
+          "stringUnit" : { "state" : "translated", "value" : "圖片" }
+        },
+        "zh-Hans" : {
+          "stringUnit" : { "state" : "translated", "value" : "图像" }
+        },
+        "zh-Hant" : {
+          "stringUnit" : { "state" : "translated", "value" : "影像" }
+        }
+      }
+    },
+    "Installing libvips" : {
+      "comment" : "Progress step shown while a change runs. libvips is an image library; keep the name.",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : { "state" : "translated", "value" : "Installing libvips" }
+        },
+        "ar" : {
+          "stringUnit" : { "state" : "translated", "value" : "جارٍ تثبيت libvips" }
+        },
+        "ca" : {
+          "stringUnit" : { "state" : "translated", "value" : "S’està instal·lant libvips" }
+        },
+        "cs" : {
+          "stringUnit" : { "state" : "translated", "value" : "Instaluje se libvips" }
+        },
+        "da" : {
+          "stringUnit" : { "state" : "translated", "value" : "Installerer libvips" }
+        },
+        "de" : {
+          "stringUnit" : { "state" : "translated", "value" : "libvips wird installiert" }
+        },
+        "el" : {
+          "stringUnit" : { "state" : "translated", "value" : "Εγκατάσταση του libvips" }
+        },
+        "es" : {
+          "stringUnit" : { "state" : "translated", "value" : "Instalando libvips" }
+        },
+        "fa" : {
+          "stringUnit" : { "state" : "translated", "value" : "در حال نصب libvips" }
+        },
+        "fi" : {
+          "stringUnit" : { "state" : "translated", "value" : "Asennetaan libvipsiä" }
+        },
+        "fr" : {
+          "stringUnit" : { "state" : "translated", "value" : "Installation de libvips" }
+        },
+        "he" : {
+          "stringUnit" : { "state" : "translated", "value" : "מתבצעת התקנה של libvips" }
+        },
+        "hr" : {
+          "stringUnit" : { "state" : "translated", "value" : "Instaliranje biblioteke libvips" }
+        },
+        "hu" : {
+          "stringUnit" : { "state" : "translated", "value" : "A libvips telepítése" }
+        },
+        "is" : {
+          "stringUnit" : { "state" : "translated", "value" : "Set upp libvips" }
+        },
+        "it" : {
+          "stringUnit" : { "state" : "translated", "value" : "Installazione di libvips" }
+        },
+        "ja" : {
+          "stringUnit" : { "state" : "translated", "value" : "libvipsをインストールしています" }
+        },
+        "ko" : {
+          "stringUnit" : { "state" : "translated", "value" : "libvips 설치 중" }
+        },
+        "nb" : {
+          "stringUnit" : { "state" : "translated", "value" : "Installerer libvips" }
+        },
+        "nl" : {
+          "stringUnit" : { "state" : "translated", "value" : "libvips installeren" }
+        },
+        "nn" : {
+          "stringUnit" : { "state" : "translated", "value" : "Installerer libvips" }
+        },
+        "pl" : {
+          "stringUnit" : { "state" : "translated", "value" : "Instalowanie libvips" }
+        },
+        "pt-BR" : {
+          "stringUnit" : { "state" : "translated", "value" : "Instalando libvips" }
+        },
+        "pt-PT" : {
+          "stringUnit" : { "state" : "translated", "value" : "A instalar libvips" }
+        },
+        "ro" : {
+          "stringUnit" : { "state" : "translated", "value" : "Se instalează libvips" }
+        },
+        "ru" : {
+          "stringUnit" : { "state" : "translated", "value" : "Установка libvips" }
+        },
+        "sk" : {
+          "stringUnit" : { "state" : "translated", "value" : "Inštaluje sa libvips" }
+        },
+        "sl" : {
+          "stringUnit" : { "state" : "translated", "value" : "Nameščanje knjižnice libvips" }
+        },
+        "sv" : {
+          "stringUnit" : { "state" : "translated", "value" : "Installerar libvips" }
+        },
+        "th" : {
+          "stringUnit" : { "state" : "translated", "value" : "กำลังติดตั้ง libvips" }
+        },
+        "tr" : {
+          "stringUnit" : { "state" : "translated", "value" : "libvips yükleniyor" }
+        },
+        "uk" : {
+          "stringUnit" : { "state" : "translated", "value" : "Встановлення libvips" }
+        },
+        "vi" : {
+          "stringUnit" : { "state" : "translated", "value" : "Đang cài đặt libvips" }
+        },
+        "zh-HK" : {
+          "stringUnit" : { "state" : "translated", "value" : "正在安裝libvips" }
+        },
+        "zh-Hans" : {
+          "stringUnit" : { "state" : "translated", "value" : "正在安装 libvips" }
+        },
+        "zh-Hant" : {
+          "stringUnit" : { "state" : "translated", "value" : "正在安裝libvips" }
+        }
+      }
+    },
+    "libvips couldn’t be installed, so nothing was changed. Show Details has the exact message from Homebrew." : {
+      "comment" : "Message in an error sheet. libvips is an image library; keep the name.",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : { "state" : "translated", "value" : "libvips couldn’t be installed, so nothing was changed. Show Details has the exact message from Homebrew." }
+        },
+        "ar" : {
+          "stringUnit" : { "state" : "translated", "value" : "تعذّر تثبيت libvips، لذا لم يتغيّر شيء. تجد في «إظهار التفاصيل» رسالة Homebrew كما هي." }
+        },
+        "ca" : {
+          "stringUnit" : { "state" : "translated", "value" : "No s’ha pogut instal·lar libvips, així que no s’ha canviat res. A “Mostra els detalls” hi ha el missatge exacte de Homebrew." }
+        },
+        "cs" : {
+          "stringUnit" : { "state" : "translated", "value" : "libvips se nepodařilo nainstalovat, proto se nic nezměnilo. Přesnou zprávu od Homebrew najdete pod „Zobrazit podrobnosti“." }
+        },
+        "da" : {
+          "stringUnit" : { "state" : "translated", "value" : "libvips kunne ikke installeres, så intet blev ændret. Under “Vis oplysninger” står den præcise meddelelse fra Homebrew." }
+        },
+        "de" : {
+          "stringUnit" : { "state" : "translated", "value" : "libvips konnte nicht installiert werden, daher wurde nichts geändert. Unter „Details einblenden“ steht die genaue Meldung von Homebrew." }
+        },
+        "el" : {
+          "stringUnit" : { "state" : "translated", "value" : "Δεν ήταν δυνατή η εγκατάσταση του libvips, οπότε δεν άλλαξε τίποτα. Η «Εμφάνιση λεπτομερειών» περιέχει το ακριβές μήνυμα του Homebrew." }
+        },
+        "es" : {
+          "stringUnit" : { "state" : "translated", "value" : "No se ha podido instalar libvips, así que no se ha cambiado nada. En “Mostrar detalles” está el mensaje exacto de Homebrew." }
+        },
+        "fa" : {
+          "stringUnit" : { "state" : "translated", "value" : "نصب libvips ممکن نشد، پس چیزی تغییر نکرد. پیام دقیق Homebrew در «نمایش جزئیات» است." }
+        },
+        "fi" : {
+          "stringUnit" : { "state" : "translated", "value" : "libvipsin asentaminen epäonnistui, joten mitään ei muutettu. Homebrew’n tarkka viesti löytyy kohdasta ”Näytä tiedot”." }
+        },
+        "fr" : {
+          "stringUnit" : { "state" : "translated", "value" : "Impossible d’installer libvips, donc rien n’a été modifié. « Afficher les détails » contient le message exact de Homebrew." }
+        },
+        "he" : {
+          "stringUnit" : { "state" : "translated", "value" : "לא ניתן היה להתקין את libvips, ולכן שום דבר לא שונה. ב״הצגת פרטים״ מופיעה ההודעה המדויקת מ-Homebrew." }
+        },
+        "hr" : {
+          "stringUnit" : { "state" : "translated", "value" : "Biblioteku libvips nije moguće instalirati pa ništa nije promijenjeno. Pod “Prikaži detalje” nalazi se točna poruka od Homebrewa." }
+        },
+        "hu" : {
+          "stringUnit" : { "state" : "translated", "value" : "Nem sikerült telepíteni a libvips könyvtárat, ezért semmi sem változott. A Homebrew pontos üzenete a „Részletek megjelenítése” alatt látható." }
+        },
+        "is" : {
+          "stringUnit" : { "state" : "translated", "value" : "Ekki tókst að setja upp libvips, svo engu var breytt. Undir „Sýna upplýsingar“ eru nákvæm skilaboð frá Homebrew." }
+        },
+        "it" : {
+          "stringUnit" : { "state" : "translated", "value" : "Impossibile installare libvips, quindi non è stato modificato nulla. In “Mostra dettagli” trovi il messaggio esatto di Homebrew." }
+        },
+        "ja" : {
+          "stringUnit" : { "state" : "translated", "value" : "libvipsをインストールできなかったため、何も変更されていません。Homebrewからの正確なメッセージは「詳細を表示」で確認できます。" }
+        },
+        "ko" : {
+          "stringUnit" : { "state" : "translated", "value" : "libvips를 설치할 수 없어 아무것도 변경되지 않았습니다. Homebrew가 보낸 정확한 메시지는 ‘세부사항 보기’에 있습니다." }
+        },
+        "nb" : {
+          "stringUnit" : { "state" : "translated", "value" : "libvips kunne ikke installeres, så ingenting ble endret. Under «Vis detaljer» finner du den nøyaktige meldingen fra Homebrew." }
+        },
+        "nl" : {
+          "stringUnit" : { "state" : "translated", "value" : "libvips kan niet worden geïnstalleerd, dus er is niets gewijzigd. Bij 'Toon details' staat de precieze melding van Homebrew." }
+        },
+        "nn" : {
+          "stringUnit" : { "state" : "translated", "value" : "libvips kunne ikkje installerast, så ingenting vart endra. Under «Vis detaljar» finn du den nøyaktige meldinga frå Homebrew." }
+        },
+        "pl" : {
+          "stringUnit" : { "state" : "translated", "value" : "Nie udało się zainstalować libvips, więc nic nie zostało zmienione. W „Pokaż szczegóły” znajdziesz dokładny komunikat od Homebrew." }
+        },
+        "pt-BR" : {
+          "stringUnit" : { "state" : "translated", "value" : "Não foi possível instalar libvips, então nada foi alterado. A mensagem exata do Homebrew está em Mostrar Detalhes." }
+        },
+        "pt-PT" : {
+          "stringUnit" : { "state" : "translated", "value" : "Não foi possível instalar libvips, por isso nada foi alterado. Em “Mostrar detalhes” encontra a mensagem exata do Homebrew." }
+        },
+        "ro" : {
+          "stringUnit" : { "state" : "translated", "value" : "libvips nu a putut fi instalat, așa că nu s-a schimbat nimic. „Afișați detaliile” conține mesajul exact de la Homebrew." }
+        },
+        "ru" : {
+          "stringUnit" : { "state" : "translated", "value" : "Не удалось установить libvips, поэтому ничего не изменено. Нажмите «Показать подробности», чтобы увидеть точное сообщение Homebrew." }
+        },
+        "sk" : {
+          "stringUnit" : { "state" : "translated", "value" : "libvips sa nepodarilo nainštalovať, preto sa nič nezmenilo. Presné hlásenie od Homebrew nájdete v časti „Zobraziť podrobnosti“." }
+        },
+        "sl" : {
+          "stringUnit" : { "state" : "translated", "value" : "Knjižnice libvips ni bilo mogoče namestiti, zato ni bilo nič spremenjeno. Pod »Prikaži podrobnosti« je natančno sporočilo programa Homebrew." }
+        },
+        "sv" : {
+          "stringUnit" : { "state" : "translated", "value" : "libvips kunde inte installeras, så inget ändrades. Under ”Visa detaljer” finns det exakta meddelandet från Homebrew." }
+        },
+        "th" : {
+          "stringUnit" : { "state" : "translated", "value" : "ติดตั้ง libvips ไม่ได้ จึงไม่มีการเปลี่ยนแปลงใดๆ ดูข้อความที่ตรงตามจริงจาก Homebrew ได้ที่ “แสดงรายละเอียด”" }
+        },
+        "tr" : {
+          "stringUnit" : { "state" : "translated", "value" : "libvips yüklenemediğinden hiçbir şey değiştirilmedi. Homebrew’un tam iletisi “Ayrıntıları Göster”de." }
+        },
+        "uk" : {
+          "stringUnit" : { "state" : "translated", "value" : "Не вдалося встановити libvips, тому нічого не змінено. Натисніть «Показати деталі», щоб побачити точне повідомлення Homebrew." }
+        },
+        "vi" : {
+          "stringUnit" : { "state" : "translated", "value" : "Không thể cài đặt libvips nên không có gì thay đổi. “Hiển thị chi tiết” có thông báo chính xác từ Homebrew." }
+        },
+        "zh-HK" : {
+          "stringUnit" : { "state" : "translated", "value" : "無法安裝libvips，因此沒有作出任何更改。「顯示詳情」中有Homebrew的原始訊息。" }
+        },
+        "zh-Hans" : {
+          "stringUnit" : { "state" : "translated", "value" : "无法安装 libvips，因此没有做任何更改。“显示详情”中有来自 Homebrew 的确切信息。" }
+        },
+        "zh-Hant" : {
+          "stringUnit" : { "state" : "translated", "value" : "無法安裝libvips，因此沒有做任何更改。「顯示詳細資訊」中有Homebrew的完整訊息。" }
+        }
+      }
+    },
+    "Patchy UI couldn’t save the PHP setting. Show Details has the exact message." : {
+      "comment" : "Message in an error sheet.",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : { "state" : "translated", "value" : "Patchy UI couldn’t save the PHP setting. Show Details has the exact message." }
+        },
+        "ar" : {
+          "stringUnit" : { "state" : "translated", "value" : "تعذّر على Patchy UI حفظ إعداد PHP. تجد في «إظهار التفاصيل» الرسالة كما هي." }
+        },
+        "ca" : {
+          "stringUnit" : { "state" : "translated", "value" : "Patchy UI no ha pogut desar l’ajust de PHP. A “Mostra els detalls” hi ha el missatge exacte." }
+        },
+        "cs" : {
+          "stringUnit" : { "state" : "translated", "value" : "Aplikaci Patchy UI se nepodařilo uložit nastavení PHP. Přesnou zprávu najdete pod „Zobrazit podrobnosti“." }
+        },
+        "da" : {
+          "stringUnit" : { "state" : "translated", "value" : "Patchy UI kunne ikke gemme PHP-indstillingen. Under “Vis oplysninger” står den præcise meddelelse." }
+        },
+        "de" : {
+          "stringUnit" : { "state" : "translated", "value" : "Patchy UI konnte die PHP-Einstellung nicht speichern. Unter „Details einblenden“ steht die genaue Meldung." }
+        },
+        "el" : {
+          "stringUnit" : { "state" : "translated", "value" : "Το Patchy UI δεν μπόρεσε να αποθηκεύσει τη ρύθμιση της PHP. Η «Εμφάνιση λεπτομερειών» περιέχει το ακριβές μήνυμα." }
+        },
+        "es" : {
+          "stringUnit" : { "state" : "translated", "value" : "Patchy UI no ha podido guardar el ajuste de PHP. En “Mostrar detalles” está el mensaje exacto." }
+        },
+        "fa" : {
+          "stringUnit" : { "state" : "translated", "value" : "‏Patchy UI نتوانست تنظیم PHP را ذخیره کند. پیام دقیق در «نمایش جزئیات» است." }
+        },
+        "fi" : {
+          "stringUnit" : { "state" : "translated", "value" : "Patchy UI ei voinut tallentaa PHP-asetusta. Tarkka viesti löytyy kohdasta ”Näytä tiedot”." }
+        },
+        "fr" : {
+          "stringUnit" : { "state" : "translated", "value" : "Patchy UI n’a pas pu enregistrer le réglage PHP. « Afficher les détails » contient le message exact." }
+        },
+        "he" : {
+          "stringUnit" : { "state" : "translated", "value" : "‏Patchy UI לא הצליח לשמור את הגדרת PHP. ב״הצגת פרטים״ מופיעה ההודעה המדויקת." }
+        },
+        "hr" : {
+          "stringUnit" : { "state" : "translated", "value" : "Patchy UI nije mogao spremiti postavku PHP-a. Pod “Prikaži detalje” nalazi se točna poruka." }
+        },
+        "hu" : {
+          "stringUnit" : { "state" : "translated", "value" : "A Patchy UI nem tudta menteni a PHP-beállítást. A pontos üzenet a „Részletek megjelenítése” alatt látható." }
+        },
+        "is" : {
+          "stringUnit" : { "state" : "translated", "value" : "Patchy UI tókst ekki að vista PHP-stillinguna. Undir „Sýna upplýsingar“ eru nákvæm skilaboð." }
+        },
+        "it" : {
+          "stringUnit" : { "state" : "translated", "value" : "Patchy UI non è riuscito a salvare l’impostazione PHP. In “Mostra dettagli” trovi il messaggio esatto." }
+        },
+        "ja" : {
+          "stringUnit" : { "state" : "translated", "value" : "Patchy UIはPHPの設定を保存できませんでした。正確なメッセージは「詳細を表示」で確認できます。" }
+        },
+        "ko" : {
+          "stringUnit" : { "state" : "translated", "value" : "Patchy UI가 PHP 설정을 저장할 수 없습니다. 정확한 메시지는 ‘세부사항 보기’에 있습니다." }
+        },
+        "nb" : {
+          "stringUnit" : { "state" : "translated", "value" : "Patchy UI kunne ikke lagre PHP-innstillingen. Under «Vis detaljer» finner du den nøyaktige meldingen." }
+        },
+        "nl" : {
+          "stringUnit" : { "state" : "translated", "value" : "Patchy UI kan de PHP-instelling niet bewaren. Bij 'Toon details' staat de precieze melding." }
+        },
+        "nn" : {
+          "stringUnit" : { "state" : "translated", "value" : "Patchy UI kunne ikkje lagre PHP-innstillinga. Under «Vis detaljar» finn du den nøyaktige meldinga." }
+        },
+        "pl" : {
+          "stringUnit" : { "state" : "translated", "value" : "Patchy UI nie mógł zapisać ustawienia PHP. W „Pokaż szczegóły” znajdziesz dokładny komunikat." }
+        },
+        "pt-BR" : {
+          "stringUnit" : { "state" : "translated", "value" : "O Patchy UI não conseguiu salvar o ajuste do PHP. A mensagem exata está em Mostrar Detalhes." }
+        },
+        "pt-PT" : {
+          "stringUnit" : { "state" : "translated", "value" : "O Patchy UI não conseguiu guardar a definição do PHP. Em “Mostrar detalhes” encontra a mensagem exata." }
+        },
+        "ro" : {
+          "stringUnit" : { "state" : "translated", "value" : "Patchy UI nu a putut salva setarea PHP. „Afișați detaliile” conține mesajul exact." }
+        },
+        "ru" : {
+          "stringUnit" : { "state" : "translated", "value" : "Patchy UI не смог сохранить настройку PHP. Нажмите «Показать подробности», чтобы увидеть точное сообщение." }
+        },
+        "sk" : {
+          "stringUnit" : { "state" : "translated", "value" : "Aplikácii Patchy UI sa nepodarilo uložiť nastavenie PHP. Presné hlásenie nájdete v časti „Zobraziť podrobnosti“." }
+        },
+        "sl" : {
+          "stringUnit" : { "state" : "translated", "value" : "Patchy UI ni mogel shraniti nastavitve PHP. Pod »Prikaži podrobnosti« je natančno sporočilo." }
+        },
+        "sv" : {
+          "stringUnit" : { "state" : "translated", "value" : "Patchy UI kunde inte spara PHP-inställningen. Under ”Visa detaljer” finns det exakta meddelandet." }
+        },
+        "th" : {
+          "stringUnit" : { "state" : "translated", "value" : "Patchy UI บันทึกการตั้งค่า PHP ไม่ได้ ดูข้อความที่ตรงตามจริงได้ที่ “แสดงรายละเอียด”" }
+        },
+        "tr" : {
+          "stringUnit" : { "state" : "translated", "value" : "Patchy UI, PHP ayarını kaydedemedi. Tam ileti “Ayrıntıları Göster”de." }
+        },
+        "uk" : {
+          "stringUnit" : { "state" : "translated", "value" : "Patchy UI не вдалося зберегти налаштування PHP. Натисніть «Показати деталі», щоб побачити точне повідомлення." }
+        },
+        "vi" : {
+          "stringUnit" : { "state" : "translated", "value" : "Patchy UI không thể lưu cài đặt PHP. “Hiển thị chi tiết” có thông báo chính xác." }
+        },
+        "zh-HK" : {
+          "stringUnit" : { "state" : "translated", "value" : "Patchy UI無法儲存PHP設定。「顯示詳情」中有原始訊息。" }
+        },
+        "zh-Hans" : {
+          "stringUnit" : { "state" : "translated", "value" : "Patchy UI 无法保存 PHP 设置。“显示详情”中有确切信息。" }
+        },
+        "zh-Hant" : {
+          "stringUnit" : { "state" : "translated", "value" : "Patchy UI無法儲存PHP設定。「顯示詳細資訊」中有完整訊息。" }
+        }
+      }
+    },
+    "Set Up Faster Images" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : { "state" : "translated", "value" : "Set Up Faster Images" }
+        },
+        "ar" : {
+          "stringUnit" : { "state" : "translated", "value" : "إعداد الصور الأسرع" }
+        },
+        "ca" : {
+          "stringUnit" : { "state" : "translated", "value" : "Configura imatges més ràpides" }
+        },
+        "cs" : {
+          "stringUnit" : { "state" : "translated", "value" : "Nastavit rychlejší obrázky" }
+        },
+        "da" : {
+          "stringUnit" : { "state" : "translated", "value" : "Sæt hurtigere billeder op" }
+        },
+        "de" : {
+          "stringUnit" : { "state" : "translated", "value" : "Schnellere Bilder einrichten" }
+        },
+        "el" : {
+          "stringUnit" : { "state" : "translated", "value" : "Ρύθμιση γρήγορης επεξεργασίας εικόνων" }
+        },
+        "es" : {
+          "stringUnit" : { "state" : "translated", "value" : "Configurar imágenes más rápidas" }
+        },
+        "fa" : {
+          "stringUnit" : { "state" : "translated", "value" : "فعال‌سازی تصاویر سریع‌تر" }
+        },
+        "fi" : {
+          "stringUnit" : { "state" : "translated", "value" : "Ota nopeammat kuvat käyttöön" }
+        },
+        "fr" : {
+          "stringUnit" : { "state" : "translated", "value" : "Configurer les images plus rapides" }
+        },
+        "he" : {
+          "stringUnit" : { "state" : "translated", "value" : "הגדרת תמונות מהירות יותר" }
+        },
+        "hr" : {
+          "stringUnit" : { "state" : "translated", "value" : "Postavi brže slike" }
+        },
+        "hu" : {
+          "stringUnit" : { "state" : "translated", "value" : "Gyorsabb képek beállítása" }
+        },
+        "is" : {
+          "stringUnit" : { "state" : "translated", "value" : "Setja upp hraðari myndir" }
+        },
+        "it" : {
+          "stringUnit" : { "state" : "translated", "value" : "Configura immagini più veloci" }
+        },
+        "ja" : {
+          "stringUnit" : { "state" : "translated", "value" : "画像の高速化をセットアップ" }
+        },
+        "ko" : {
+          "stringUnit" : { "state" : "translated", "value" : "더 빠른 이미지 처리 설정하기" }
+        },
+        "nb" : {
+          "stringUnit" : { "state" : "translated", "value" : "Konfigurer raskere bilder" }
+        },
+        "nl" : {
+          "stringUnit" : { "state" : "translated", "value" : "Stel snellere afbeeldingen in" }
+        },
+        "nn" : {
+          "stringUnit" : { "state" : "translated", "value" : "Set opp raskare bilete" }
+        },
+        "pl" : {
+          "stringUnit" : { "state" : "translated", "value" : "Skonfiguruj szybsze obrazy" }
+        },
+        "pt-BR" : {
+          "stringUnit" : { "state" : "translated", "value" : "Configurar Imagens Mais Rápidas" }
+        },
+        "pt-PT" : {
+          "stringUnit" : { "state" : "translated", "value" : "Configurar imagens mais rápidas" }
+        },
+        "ro" : {
+          "stringUnit" : { "state" : "translated", "value" : "Configurați imagini mai rapide" }
+        },
+        "ru" : {
+          "stringUnit" : { "state" : "translated", "value" : "Настроить быструю обработку изображений" }
+        },
+        "sk" : {
+          "stringUnit" : { "state" : "translated", "value" : "Nastaviť rýchlejšie obrázky" }
+        },
+        "sl" : {
+          "stringUnit" : { "state" : "translated", "value" : "Nastavi hitrejše slike" }
+        },
+        "sv" : {
+          "stringUnit" : { "state" : "translated", "value" : "Ställ in snabbare bilder" }
+        },
+        "th" : {
+          "stringUnit" : { "state" : "translated", "value" : "ตั้งค่าการประมวลผลภาพที่เร็วขึ้น" }
+        },
+        "tr" : {
+          "stringUnit" : { "state" : "translated", "value" : "Hızlı Görüntü İşlemeyi Ayarla" }
+        },
+        "uk" : {
+          "stringUnit" : { "state" : "translated", "value" : "Налаштувати швидку обробку зображень" }
+        },
+        "vi" : {
+          "stringUnit" : { "state" : "translated", "value" : "Thiết lập xử lý ảnh nhanh hơn" }
+        },
+        "zh-HK" : {
+          "stringUnit" : { "state" : "translated", "value" : "設定更快的圖片處理" }
+        },
+        "zh-Hans" : {
+          "stringUnit" : { "state" : "translated", "value" : "设置更快的图像处理" }
+        },
+        "zh-Hant" : {
+          "stringUnit" : { "state" : "translated", "value" : "設定更快的影像處理" }
+        }
+      }
+    },
+    "Standard image processing" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : { "state" : "translated", "value" : "Standard image processing" }
+        },
+        "ar" : {
+          "stringUnit" : { "state" : "translated", "value" : "معالجة صور عادية" }
+        },
+        "ca" : {
+          "stringUnit" : { "state" : "translated", "value" : "Processament d’imatges estàndard" }
+        },
+        "cs" : {
+          "stringUnit" : { "state" : "translated", "value" : "Standardní zpracování obrázků" }
+        },
+        "da" : {
+          "stringUnit" : { "state" : "translated", "value" : "Standardbilledbehandling" }
+        },
+        "de" : {
+          "stringUnit" : { "state" : "translated", "value" : "Standard-Bildverarbeitung" }
+        },
+        "el" : {
+          "stringUnit" : { "state" : "translated", "value" : "Τυπική επεξεργασία εικόνων" }
+        },
+        "es" : {
+          "stringUnit" : { "state" : "translated", "value" : "Procesamiento de imágenes estándar" }
+        },
+        "fa" : {
+          "stringUnit" : { "state" : "translated", "value" : "پردازش معمولی تصویر" }
+        },
+        "fi" : {
+          "stringUnit" : { "state" : "translated", "value" : "Tavallinen kuvankäsittely" }
+        },
+        "fr" : {
+          "stringUnit" : { "state" : "translated", "value" : "Traitement d’images standard" }
+        },
+        "he" : {
+          "stringUnit" : { "state" : "translated", "value" : "עיבוד תמונות רגיל" }
+        },
+        "hr" : {
+          "stringUnit" : { "state" : "translated", "value" : "Standardna obrada slika" }
+        },
+        "hu" : {
+          "stringUnit" : { "state" : "translated", "value" : "Normál képfeldolgozás" }
+        },
+        "is" : {
+          "stringUnit" : { "state" : "translated", "value" : "Venjuleg myndvinnsla" }
+        },
+        "it" : {
+          "stringUnit" : { "state" : "translated", "value" : "Elaborazione immagini standard" }
+        },
+        "ja" : {
+          "stringUnit" : { "state" : "translated", "value" : "標準の画像処理" }
+        },
+        "ko" : {
+          "stringUnit" : { "state" : "translated", "value" : "표준 이미지 처리" }
+        },
+        "nb" : {
+          "stringUnit" : { "state" : "translated", "value" : "Vanlig bildebehandling" }
+        },
+        "nl" : {
+          "stringUnit" : { "state" : "translated", "value" : "Standaard beeldverwerking" }
+        },
+        "nn" : {
+          "stringUnit" : { "state" : "translated", "value" : "Vanleg biletbehandling" }
+        },
+        "pl" : {
+          "stringUnit" : { "state" : "translated", "value" : "Standardowe przetwarzanie obrazów" }
+        },
+        "pt-BR" : {
+          "stringUnit" : { "state" : "translated", "value" : "Processamento de imagens padrão" }
+        },
+        "pt-PT" : {
+          "stringUnit" : { "state" : "translated", "value" : "Processamento de imagens padrão" }
+        },
+        "ro" : {
+          "stringUnit" : { "state" : "translated", "value" : "Procesare standard a imaginilor" }
+        },
+        "ru" : {
+          "stringUnit" : { "state" : "translated", "value" : "Обычная обработка изображений" }
+        },
+        "sk" : {
+          "stringUnit" : { "state" : "translated", "value" : "Štandardné spracovanie obrázkov" }
+        },
+        "sl" : {
+          "stringUnit" : { "state" : "translated", "value" : "Običajna obdelava slik" }
+        },
+        "sv" : {
+          "stringUnit" : { "state" : "translated", "value" : "Standardbildbehandling" }
+        },
+        "th" : {
+          "stringUnit" : { "state" : "translated", "value" : "การประมวลผลภาพแบบมาตรฐาน" }
+        },
+        "tr" : {
+          "stringUnit" : { "state" : "translated", "value" : "Standart görüntü işleme" }
+        },
+        "uk" : {
+          "stringUnit" : { "state" : "translated", "value" : "Звичайна обробка зображень" }
+        },
+        "vi" : {
+          "stringUnit" : { "state" : "translated", "value" : "Xử lý ảnh tiêu chuẩn" }
+        },
+        "zh-HK" : {
+          "stringUnit" : { "state" : "translated", "value" : "標準圖片處理" }
+        },
+        "zh-Hans" : {
+          "stringUnit" : { "state" : "translated", "value" : "标准图像处理" }
+        },
+        "zh-Hant" : {
+          "stringUnit" : { "state" : "translated", "value" : "標準影像處理" }
+        }
+      }
+    },
+    "The setup finished, but PHP still can’t use libvips. Show Details has what PHP reports." : {
+      "comment" : "Message in an error sheet. libvips is an image library; keep the name.",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : { "state" : "translated", "value" : "The setup finished, but PHP still can’t use libvips. Show Details has what PHP reports." }
+        },
+        "ar" : {
+          "stringUnit" : { "state" : "translated", "value" : "اكتمل الإعداد، لكن PHP لا يزال لا يستطيع استخدام libvips. تجد في «إظهار التفاصيل» ما يبلّغ عنه PHP." }
+        },
+        "ca" : {
+          "stringUnit" : { "state" : "translated", "value" : "La configuració ha acabat, però PHP encara no pot fer servir libvips. A “Mostra els detalls” hi ha el que indica PHP." }
+        },
+        "cs" : {
+          "stringUnit" : { "state" : "translated", "value" : "Nastavení skončilo, ale PHP stále nemůže používat libvips. Co PHP hlásí, najdete pod „Zobrazit podrobnosti“." }
+        },
+        "da" : {
+          "stringUnit" : { "state" : "translated", "value" : "Opsætningen er færdig, men PHP kan stadig ikke bruge libvips. Under “Vis oplysninger” står, hvad PHP melder." }
+        },
+        "de" : {
+          "stringUnit" : { "state" : "translated", "value" : "Die Einrichtung ist fertig, aber PHP kann libvips noch immer nicht verwenden. Unter „Details einblenden“ steht, was PHP meldet." }
+        },
+        "el" : {
+          "stringUnit" : { "state" : "translated", "value" : "Η ρύθμιση ολοκληρώθηκε, αλλά η PHP εξακολουθεί να μην μπορεί να χρησιμοποιήσει το libvips. Η «Εμφάνιση λεπτομερειών» δείχνει τι αναφέρει η PHP." }
+        },
+        "es" : {
+          "stringUnit" : { "state" : "translated", "value" : "La configuración ha terminado, pero PHP sigue sin poder usar libvips. En “Mostrar detalles” está lo que indica PHP." }
+        },
+        "fa" : {
+          "stringUnit" : { "state" : "translated", "value" : "فعال‌سازی تمام شد، اما PHP هنوز نمی‌تواند از libvips استفاده کند. گزارش PHP در «نمایش جزئیات» است." }
+        },
+        "fi" : {
+          "stringUnit" : { "state" : "translated", "value" : "Käyttöönotto valmistui, mutta PHP ei vieläkään pysty käyttämään libvipsiä. Kohdassa ”Näytä tiedot” näkyy, mitä PHP ilmoittaa." }
+        },
+        "fr" : {
+          "stringUnit" : { "state" : "translated", "value" : "La configuration est terminée, mais PHP ne peut toujours pas utiliser libvips. « Afficher les détails » contient ce que PHP signale." }
+        },
+        "he" : {
+          "stringUnit" : { "state" : "translated", "value" : "ההגדרה הסתיימה, אבל PHP עדיין לא יכול להשתמש ב-libvips. ב״הצגת פרטים״ מופיע מה ש-PHP מדווח." }
+        },
+        "hr" : {
+          "stringUnit" : { "state" : "translated", "value" : "Postavljanje je završeno, ali PHP i dalje ne može koristiti biblioteku libvips. Pod “Prikaži detalje” nalazi se ono što PHP javlja." }
+        },
+        "hu" : {
+          "stringUnit" : { "state" : "translated", "value" : "A beállítás befejeződött, de a PHP továbbra sem tudja használni a libvips könyvtárat. Hogy a PHP mit jelez, az a „Részletek megjelenítése” alatt látható." }
+        },
+        "is" : {
+          "stringUnit" : { "state" : "translated", "value" : "Uppsetningunni lauk, en PHP getur enn ekki notað libvips. Undir „Sýna upplýsingar“ sést hvað PHP segir." }
+        },
+        "it" : {
+          "stringUnit" : { "state" : "translated", "value" : "La configurazione è terminata, ma PHP non riesce ancora a usare libvips. In “Mostra dettagli” trovi cosa riporta PHP." }
+        },
+        "ja" : {
+          "stringUnit" : { "state" : "translated", "value" : "セットアップは完了しましたが、PHPはまだlibvipsを使用できません。PHPからの報告は「詳細を表示」で確認できます。" }
+        },
+        "ko" : {
+          "stringUnit" : { "state" : "translated", "value" : "설정을 마쳤지만 PHP가 여전히 libvips를 사용할 수 없습니다. PHP가 보고한 내용은 ‘세부사항 보기’에 있습니다." }
+        },
+        "nb" : {
+          "stringUnit" : { "state" : "translated", "value" : "Konfigureringen er ferdig, men PHP kan fortsatt ikke bruke libvips. Under «Vis detaljer» ser du hva PHP rapporterer." }
+        },
+        "nl" : {
+          "stringUnit" : { "state" : "translated", "value" : "De configuratie is klaar, maar PHP kan libvips nog steeds niet gebruiken. Bij 'Toon details' staat wat PHP meldt." }
+        },
+        "nn" : {
+          "stringUnit" : { "state" : "translated", "value" : "Oppsettet er ferdig, men PHP kan framleis ikkje bruke libvips. Under «Vis detaljar» ser du kva PHP rapporterer." }
+        },
+        "pl" : {
+          "stringUnit" : { "state" : "translated", "value" : "Konfiguracja się zakończyła, ale PHP nadal nie może używać libvips. W „Pokaż szczegóły” znajdziesz to, co zgłasza PHP." }
+        },
+        "pt-BR" : {
+          "stringUnit" : { "state" : "translated", "value" : "A configuração terminou, mas o PHP ainda não consegue usar libvips. O que o PHP informa está em Mostrar Detalhes." }
+        },
+        "pt-PT" : {
+          "stringUnit" : { "state" : "translated", "value" : "A configuração terminou, mas o PHP ainda não consegue usar libvips. Em “Mostrar detalhes” encontra o que o PHP indica." }
+        },
+        "ro" : {
+          "stringUnit" : { "state" : "translated", "value" : "Configurarea s-a încheiat, dar PHP tot nu poate folosi libvips. „Afișați detaliile” arată ce raportează PHP." }
+        },
+        "ru" : {
+          "stringUnit" : { "state" : "translated", "value" : "Настройка завершена, но PHP по-прежнему не может использовать libvips. Нажмите «Показать подробности», чтобы увидеть, что сообщает PHP." }
+        },
+        "sk" : {
+          "stringUnit" : { "state" : "translated", "value" : "Nastavenie sa dokončilo, ale PHP stále nemôže používať libvips. Čo hlási PHP, nájdete v časti „Zobraziť podrobnosti“." }
+        },
+        "sl" : {
+          "stringUnit" : { "state" : "translated", "value" : "Nastavitev je končana, vendar PHP še vedno ne more uporabljati knjižnice libvips. Pod »Prikaži podrobnosti« je, kaj poroča PHP." }
+        },
+        "sv" : {
+          "stringUnit" : { "state" : "translated", "value" : "Inställningen är klar, men PHP kan fortfarande inte använda libvips. Under ”Visa detaljer” finns det som PHP rapporterar." }
+        },
+        "th" : {
+          "stringUnit" : { "state" : "translated", "value" : "ตั้งค่าเสร็จแล้ว แต่ PHP ยังใช้ libvips ไม่ได้ ดูสิ่งที่ PHP รายงานได้ที่ “แสดงรายละเอียด”" }
+        },
+        "tr" : {
+          "stringUnit" : { "state" : "translated", "value" : "Kurulum tamamlandı ama PHP hâlâ libvips’i kullanamıyor. PHP’nin bildirdikleri “Ayrıntıları Göster”de." }
+        },
+        "uk" : {
+          "stringUnit" : { "state" : "translated", "value" : "Налаштування завершено, але PHP досі не може використовувати libvips. Натисніть «Показати деталі», щоб побачити, що повідомляє PHP." }
+        },
+        "vi" : {
+          "stringUnit" : { "state" : "translated", "value" : "Đã thiết lập xong nhưng PHP vẫn chưa dùng được libvips. “Hiển thị chi tiết” có nội dung PHP báo cáo." }
+        },
+        "zh-HK" : {
+          "stringUnit" : { "state" : "translated", "value" : "設定已完成，但PHP仍無法使用libvips。「顯示詳情」中有PHP回報的內容。" }
+        },
+        "zh-Hans" : {
+          "stringUnit" : { "state" : "translated", "value" : "设置已完成，但 PHP 仍无法使用 libvips。“显示详情”中有 PHP 报告的内容。" }
+        },
+        "zh-Hant" : {
+          "stringUnit" : { "state" : "translated", "value" : "設定已完成，但PHP仍無法使用libvips。「顯示詳細資訊」中有PHP回報的內容。" }
+        }
+      }
+    },
+    "This PHP can’t load libvips, so Total CMS uses its standard image tools." : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : { "state" : "translated", "value" : "This PHP can’t load libvips, so Total CMS uses its standard image tools." }
+        },
+        "ar" : {
+          "stringUnit" : { "state" : "translated", "value" : "لا يستطيع PHP هذا تحميل libvips، لذا يستخدم Total CMS أدوات الصور العادية الخاصة به." }
+        },
+        "ca" : {
+          "stringUnit" : { "state" : "translated", "value" : "Aquest PHP no pot carregar libvips, així que Total CMS fa servir les seves eines d’imatge estàndard." }
+        },
+        "cs" : {
+          "stringUnit" : { "state" : "translated", "value" : "Toto PHP nedokáže načíst libvips, takže Total CMS používá své standardní nástroje pro obrázky." }
+        },
+        "da" : {
+          "stringUnit" : { "state" : "translated", "value" : "Denne PHP kan ikke indlæse libvips, så Total CMS bruger sine standardbilledværktøjer." }
+        },
+        "de" : {
+          "stringUnit" : { "state" : "translated", "value" : "Dieses PHP kann libvips nicht laden, daher verwendet Total CMS seine Standard-Bildwerkzeuge." }
+        },
+        "el" : {
+          "stringUnit" : { "state" : "translated", "value" : "Αυτή η PHP δεν μπορεί να φορτώσει το libvips, οπότε το Total CMS χρησιμοποιεί τα τυπικά εργαλεία εικόνας του." }
+        },
+        "es" : {
+          "stringUnit" : { "state" : "translated", "value" : "Este PHP no puede cargar libvips, así que Total CMS usa sus herramientas de imagen estándar." }
+        },
+        "fa" : {
+          "stringUnit" : { "state" : "translated", "value" : "این PHP نمی‌تواند libvips را بارگذاری کند، پس Total CMS از ابزارهای معمولی تصویر خود استفاده می‌کند." }
+        },
+        "fi" : {
+          "stringUnit" : { "state" : "translated", "value" : "Tämä PHP ei pysty lataamaan libvipsiä, joten Total CMS käyttää tavallisia kuvatyökalujaan." }
+        },
+        "fr" : {
+          "stringUnit" : { "state" : "translated", "value" : "Ce PHP ne peut pas charger libvips, donc Total CMS utilise ses outils d’image standard." }
+        },
+        "he" : {
+          "stringUnit" : { "state" : "translated", "value" : "ה-PHP הזה לא יכול לטעון את libvips, ולכן Total CMS משתמש בכלי התמונות הרגילים שלו." }
+        },
+        "hr" : {
+          "stringUnit" : { "state" : "translated", "value" : "Ovaj PHP ne može učitati biblioteku libvips pa Total CMS koristi svoje standardne alate za slike." }
+        },
+        "hu" : {
+          "stringUnit" : { "state" : "translated", "value" : "Ez a PHP nem tudja betölteni a libvips könyvtárat, ezért a Total CMS a szokásos képeszközeit használja." }
+        },
+        "is" : {
+          "stringUnit" : { "state" : "translated", "value" : "Þetta PHP getur ekki hlaðið libvips, svo Total CMS notar venjuleg myndverkfæri sín." }
+        },
+        "it" : {
+          "stringUnit" : { "state" : "translated", "value" : "Questo PHP non può caricare libvips, quindi Total CMS usa i suoi strumenti standard per le immagini." }
+        },
+        "ja" : {
+          "stringUnit" : { "state" : "translated", "value" : "このPHPはlibvipsを読み込めないため、Total CMSは標準の画像ツールを使用します。" }
+        },
+        "ko" : {
+          "stringUnit" : { "state" : "translated", "value" : "이 PHP는 libvips를 불러올 수 없으므로 Total CMS가 표준 이미지 도구를 사용합니다." }
+        },
+        "nb" : {
+          "stringUnit" : { "state" : "translated", "value" : "Denne PHP-en kan ikke laste inn libvips, så Total CMS bruker sine vanlige bildeverktøy." }
+        },
+        "nl" : {
+          "stringUnit" : { "state" : "translated", "value" : "Deze PHP kan libvips niet laden, dus Total CMS gebruikt zijn standaard beeldhulpmiddelen." }
+        },
+        "nn" : {
+          "stringUnit" : { "state" : "translated", "value" : "Denne PHP-en kan ikkje laste inn libvips, så Total CMS brukar dei vanlege biletverktøya sine." }
+        },
+        "pl" : {
+          "stringUnit" : { "state" : "translated", "value" : "Ten PHP nie może wczytać libvips, więc Total CMS używa swoich standardowych narzędzi do obrazów." }
+        },
+        "pt-BR" : {
+          "stringUnit" : { "state" : "translated", "value" : "Este PHP não consegue carregar libvips, então o Total CMS usa suas ferramentas de imagem padrão." }
+        },
+        "pt-PT" : {
+          "stringUnit" : { "state" : "translated", "value" : "Este PHP não consegue carregar libvips, por isso o Total CMS usa as suas ferramentas de imagem padrão." }
+        },
+        "ro" : {
+          "stringUnit" : { "state" : "translated", "value" : "Acest PHP nu poate încărca libvips, așa că Total CMS folosește instrumentele sale standard pentru imagini." }
+        },
+        "ru" : {
+          "stringUnit" : { "state" : "translated", "value" : "Этот PHP не может загрузить libvips, поэтому Total CMS использует обычные средства обработки изображений." }
+        },
+        "sk" : {
+          "stringUnit" : { "state" : "translated", "value" : "Toto PHP nedokáže načítať libvips, takže Total CMS používa svoje štandardné nástroje na obrázky." }
+        },
+        "sl" : {
+          "stringUnit" : { "state" : "translated", "value" : "Ta PHP ne more naložiti knjižnice libvips, zato Total CMS uporablja svoja običajna orodja za slike." }
+        },
+        "sv" : {
+          "stringUnit" : { "state" : "translated", "value" : "Den här PHP-versionen kan inte läsa in libvips, så Total CMS använder sina vanliga bildverktyg." }
+        },
+        "th" : {
+          "stringUnit" : { "state" : "translated", "value" : "PHP นี้โหลด libvips ไม่ได้ Total CMS จึงใช้เครื่องมือจัดการภาพแบบมาตรฐาน" }
+        },
+        "tr" : {
+          "stringUnit" : { "state" : "translated", "value" : "Bu PHP libvips’i yükleyemiyor, bu yüzden Total CMS standart görüntü araçlarını kullanıyor." }
+        },
+        "uk" : {
+          "stringUnit" : { "state" : "translated", "value" : "Цей PHP не може завантажити libvips, тому Total CMS використовує звичайні засоби обробки зображень." }
+        },
+        "vi" : {
+          "stringUnit" : { "state" : "translated", "value" : "PHP này không tải được libvips nên Total CMS dùng các công cụ xử lý ảnh tiêu chuẩn." }
+        },
+        "zh-HK" : {
+          "stringUnit" : { "state" : "translated", "value" : "這個PHP無法載入libvips，因此Total CMS會使用其標準圖片工具。" }
+        },
+        "zh-Hans" : {
+          "stringUnit" : { "state" : "translated", "value" : "此 PHP 无法加载 libvips，因此 Total CMS 使用其标准图像工具。" }
+        },
+        "zh-Hant" : {
+          "stringUnit" : { "state" : "translated", "value" : "此PHP無法載入libvips，因此Total CMS使用其標準影像工具。" }
+        }
+      }
+    },
+    "Total CMS resizes photos with libvips and can make JPEG XL images." : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : { "state" : "translated", "value" : "Total CMS resizes photos with libvips and can make JPEG XL images." }
+        },
+        "ar" : {
+          "stringUnit" : { "state" : "translated", "value" : "يغيّر Total CMS حجم الصور باستخدام libvips ويمكنه إنشاء صور JPEG XL." }
+        },
+        "ca" : {
+          "stringUnit" : { "state" : "translated", "value" : "Total CMS redimensiona les fotos amb libvips i pot crear imatges JPEG XL." }
+        },
+        "cs" : {
+          "stringUnit" : { "state" : "translated", "value" : "Total CMS mění velikost fotek pomocí libvips a umí vytvářet obrázky JPEG XL." }
+        },
+        "da" : {
+          "stringUnit" : { "state" : "translated", "value" : "Total CMS ændrer størrelse på fotos med libvips og kan lave JPEG XL-billeder." }
+        },
+        "de" : {
+          "stringUnit" : { "state" : "translated", "value" : "Total CMS skaliert Fotos mit libvips und kann Bilder im Format JPEG XL erstellen." }
+        },
+        "el" : {
+          "stringUnit" : { "state" : "translated", "value" : "Το Total CMS αλλάζει το μέγεθος των φωτογραφιών με το libvips και μπορεί να δημιουργεί εικόνες JPEG XL." }
+        },
+        "es" : {
+          "stringUnit" : { "state" : "translated", "value" : "Total CMS redimensiona las fotos con libvips y puede crear imágenes JPEG XL." }
+        },
+        "fa" : {
+          "stringUnit" : { "state" : "translated", "value" : "‏Total CMS با libvips اندازهٔ عکس‌ها را تغییر می‌دهد و می‌تواند تصویر JPEG XL بسازد." }
+        },
+        "fi" : {
+          "stringUnit" : { "state" : "translated", "value" : "Total CMS muuttaa kuvien kokoa libvipsillä ja osaa tehdä JPEG XL -kuvia." }
+        },
+        "fr" : {
+          "stringUnit" : { "state" : "translated", "value" : "Total CMS redimensionne les photos avec libvips et peut créer des images JPEG XL." }
+        },
+        "he" : {
+          "stringUnit" : { "state" : "translated", "value" : "‏Total CMS משנה את גודל התמונות באמצעות libvips ויכול ליצור תמונות JPEG XL." }
+        },
+        "hr" : {
+          "stringUnit" : { "state" : "translated", "value" : "Total CMS mijenja veličinu fotografija pomoću biblioteke libvips i može izrađivati slike JPEG XL." }
+        },
+        "hu" : {
+          "stringUnit" : { "state" : "translated", "value" : "A Total CMS a libvips segítségével méretezi át a fotókat, és JPEG XL képeket is tud készíteni." }
+        },
+        "is" : {
+          "stringUnit" : { "state" : "translated", "value" : "Total CMS breytir stærð mynda með libvips og getur búið til JPEG XL-myndir." }
+        },
+        "it" : {
+          "stringUnit" : { "state" : "translated", "value" : "Total CMS ridimensiona le foto con libvips e può creare immagini JPEG XL." }
+        },
+        "ja" : {
+          "stringUnit" : { "state" : "translated", "value" : "Total CMSはlibvipsで写真をリサイズし、JPEG XL画像を作成できます。" }
+        },
+        "ko" : {
+          "stringUnit" : { "state" : "translated", "value" : "Total CMS가 libvips로 사진 크기를 조절하며 JPEG XL 이미지를 만들 수 있습니다." }
+        },
+        "nb" : {
+          "stringUnit" : { "state" : "translated", "value" : "Total CMS endrer størrelse på fotoer med libvips og kan lage JPEG XL-bilder." }
+        },
+        "nl" : {
+          "stringUnit" : { "state" : "translated", "value" : "Total CMS past het formaat van foto's aan met libvips en kan JPEG XL-afbeeldingen maken." }
+        },
+        "nn" : {
+          "stringUnit" : { "state" : "translated", "value" : "Total CMS endrar storleik på foto med libvips og kan lage JPEG XL-bilete." }
+        },
+        "pl" : {
+          "stringUnit" : { "state" : "translated", "value" : "Total CMS zmienia rozmiar zdjęć za pomocą libvips i może tworzyć obrazy JPEG XL." }
+        },
+        "pt-BR" : {
+          "stringUnit" : { "state" : "translated", "value" : "O Total CMS redimensiona fotos com libvips e pode criar imagens JPEG XL." }
+        },
+        "pt-PT" : {
+          "stringUnit" : { "state" : "translated", "value" : "O Total CMS redimensiona fotografias com libvips e pode criar imagens JPEG XL." }
+        },
+        "ro" : {
+          "stringUnit" : { "state" : "translated", "value" : "Total CMS redimensionează fotografiile cu libvips și poate crea imagini JPEG XL." }
+        },
+        "ru" : {
+          "stringUnit" : { "state" : "translated", "value" : "Total CMS меняет размер фотографий с помощью libvips и умеет создавать изображения JPEG XL." }
+        },
+        "sk" : {
+          "stringUnit" : { "state" : "translated", "value" : "Total CMS mení veľkosť fotiek pomocou libvips a dokáže vytvárať obrázky JPEG XL." }
+        },
+        "sl" : {
+          "stringUnit" : { "state" : "translated", "value" : "Total CMS spreminja velikost fotografij s knjižnico libvips in lahko ustvarja slike JPEG XL." }
+        },
+        "sv" : {
+          "stringUnit" : { "state" : "translated", "value" : "Total CMS ändrar storlek på foton med libvips och kan skapa JPEG XL-bilder." }
+        },
+        "th" : {
+          "stringUnit" : { "state" : "translated", "value" : "Total CMS ปรับขนาดรูปภาพด้วย libvips และสร้างภาพ JPEG XL ได้" }
+        },
+        "tr" : {
+          "stringUnit" : { "state" : "translated", "value" : "Total CMS fotoğrafları libvips ile yeniden boyutlandırır ve JPEG XL görüntüler oluşturabilir." }
+        },
+        "uk" : {
+          "stringUnit" : { "state" : "translated", "value" : "Total CMS змінює розмір фотографій за допомогою libvips і вміє створювати зображення JPEG XL." }
+        },
+        "vi" : {
+          "stringUnit" : { "state" : "translated", "value" : "Total CMS đổi kích thước ảnh bằng libvips và có thể tạo ảnh JPEG XL." }
+        },
+        "zh-HK" : {
+          "stringUnit" : { "state" : "translated", "value" : "Total CMS使用libvips調整相片大小，並可製作JPEG XL圖片。" }
+        },
+        "zh-Hans" : {
+          "stringUnit" : { "state" : "translated", "value" : "Total CMS 使用 libvips 调整照片大小，并可生成 JPEG XL 图像。" }
+        },
+        "zh-Hant" : {
+          "stringUnit" : { "state" : "translated", "value" : "Total CMS使用libvips調整照片大小，並可製作JPEG XL影像。" }
+        }
+      }
+    },
+    "Turning on libvips for PHP %@" : {
+      "comment" : "Progress step shown while a change runs. libvips is an image library; keep the name.",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : { "state" : "translated", "value" : "Turning on libvips for PHP %@" }
+        },
+        "ar" : {
+          "stringUnit" : { "state" : "translated", "value" : "جارٍ تفعيل libvips لـ PHP %@" }
+        },
+        "ca" : {
+          "stringUnit" : { "state" : "translated", "value" : "S’està activant libvips per a PHP %@" }
+        },
+        "cs" : {
+          "stringUnit" : { "state" : "translated", "value" : "Zapíná se libvips pro PHP %@" }
+        },
+        "da" : {
+          "stringUnit" : { "state" : "translated", "value" : "Slår libvips til for PHP %@" }
+        },
+        "de" : {
+          "stringUnit" : { "state" : "translated", "value" : "libvips wird für PHP %@ aktiviert" }
+        },
+        "el" : {
+          "stringUnit" : { "state" : "translated", "value" : "Ενεργοποίηση του libvips για την PHP %@" }
+        },
+        "es" : {
+          "stringUnit" : { "state" : "translated", "value" : "Activando libvips para PHP %@" }
+        },
+        "fa" : {
+          "stringUnit" : { "state" : "translated", "value" : "در حال فعال کردن libvips برای PHP %@" }
+        },
+        "fi" : {
+          "stringUnit" : { "state" : "translated", "value" : "Otetaan libvips käyttöön PHP %@ -versiolle" }
+        },
+        "fr" : {
+          "stringUnit" : { "state" : "translated", "value" : "Activation de libvips pour PHP %@" }
+        },
+        "he" : {
+          "stringUnit" : { "state" : "translated", "value" : "מתבצעת הפעלה של libvips עבור PHP %@" }
+        },
+        "hr" : {
+          "stringUnit" : { "state" : "translated", "value" : "Uključivanje biblioteke libvips za PHP %@" }
+        },
+        "hu" : {
+          "stringUnit" : { "state" : "translated", "value" : "A libvips bekapcsolása a PHP %@ verzióhoz" }
+        },
+        "is" : {
+          "stringUnit" : { "state" : "translated", "value" : "Kveiki á libvips fyrir PHP %@" }
+        },
+        "it" : {
+          "stringUnit" : { "state" : "translated", "value" : "Attivazione di libvips per PHP %@" }
+        },
+        "ja" : {
+          "stringUnit" : { "state" : "translated", "value" : "PHP %@でlibvipsをオンにしています" }
+        },
+        "ko" : {
+          "stringUnit" : { "state" : "translated", "value" : "PHP %@에서 libvips 켜는 중" }
+        },
+        "nb" : {
+          "stringUnit" : { "state" : "translated", "value" : "Slår på libvips for PHP %@" }
+        },
+        "nl" : {
+          "stringUnit" : { "state" : "translated", "value" : "libvips inschakelen voor PHP %@" }
+        },
+        "nn" : {
+          "stringUnit" : { "state" : "translated", "value" : "Slår på libvips for PHP %@" }
+        },
+        "pl" : {
+          "stringUnit" : { "state" : "translated", "value" : "Włączanie libvips dla PHP %@" }
+        },
+        "pt-BR" : {
+          "stringUnit" : { "state" : "translated", "value" : "Ativando libvips para o PHP %@" }
+        },
+        "pt-PT" : {
+          "stringUnit" : { "state" : "translated", "value" : "A ativar libvips para o PHP %@" }
+        },
+        "ro" : {
+          "stringUnit" : { "state" : "translated", "value" : "Se activează libvips pentru PHP %@" }
+        },
+        "ru" : {
+          "stringUnit" : { "state" : "translated", "value" : "Включение libvips для PHP %@" }
+        },
+        "sk" : {
+          "stringUnit" : { "state" : "translated", "value" : "Zapína sa libvips pre PHP %@" }
+        },
+        "sl" : {
+          "stringUnit" : { "state" : "translated", "value" : "Vklapljanje knjižnice libvips za PHP %@" }
+        },
+        "sv" : {
+          "stringUnit" : { "state" : "translated", "value" : "Slår på libvips för PHP %@" }
+        },
+        "th" : {
+          "stringUnit" : { "state" : "translated", "value" : "กำลังเปิด libvips สำหรับ PHP %@" }
+        },
+        "tr" : {
+          "stringUnit" : { "state" : "translated", "value" : "PHP %@ için libvips açılıyor" }
+        },
+        "uk" : {
+          "stringUnit" : { "state" : "translated", "value" : "Увімкнення libvips для PHP %@" }
+        },
+        "vi" : {
+          "stringUnit" : { "state" : "translated", "value" : "Đang bật libvips cho PHP %@" }
+        },
+        "zh-HK" : {
+          "stringUnit" : { "state" : "translated", "value" : "正在為PHP %@開啟libvips" }
+        },
+        "zh-Hans" : {
+          "stringUnit" : { "state" : "translated", "value" : "正在为 PHP %@ 开启 libvips" }
+        },
+        "zh-Hant" : {
+          "stringUnit" : { "state" : "translated", "value" : "正在為PHP %@開啟libvips" }
+        }
+      }
+    },
+    "With libvips, Total CMS resizes photos several times faster and can make JPEG XL images. Setting it up takes a minute and restarts the server." : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : { "state" : "translated", "value" : "With libvips, Total CMS resizes photos several times faster and can make JPEG XL images. Setting it up takes a minute and restarts the server." }
+        },
+        "ar" : {
+          "stringUnit" : { "state" : "translated", "value" : "مع libvips، يغيّر Total CMS حجم الصور أسرع بعدة مرات ويمكنه إنشاء صور JPEG XL. يستغرق الإعداد دقيقة ويعيد تشغيل الخادم." }
+        },
+        "ca" : {
+          "stringUnit" : { "state" : "translated", "value" : "Amb libvips, Total CMS redimensiona les fotos diverses vegades més ràpid i pot crear imatges JPEG XL. Configurar-ho triga un minut i reinicia el servidor." }
+        },
+        "cs" : {
+          "stringUnit" : { "state" : "translated", "value" : "S libvips mění Total CMS velikost fotek několikrát rychleji a umí vytvářet obrázky JPEG XL. Nastavení trvá asi minutu a restartuje server." }
+        },
+        "da" : {
+          "stringUnit" : { "state" : "translated", "value" : "Med libvips ændrer Total CMS størrelse på fotos flere gange hurtigere og kan lave JPEG XL-billeder. Opsætningen tager et minut og genstarter serveren." }
+        },
+        "de" : {
+          "stringUnit" : { "state" : "translated", "value" : "Mit libvips skaliert Total CMS Fotos um ein Vielfaches schneller und kann Bilder im Format JPEG XL erstellen. Die Einrichtung dauert etwa eine Minute und startet den Server neu." }
+        },
+        "el" : {
+          "stringUnit" : { "state" : "translated", "value" : "Με το libvips, το Total CMS αλλάζει το μέγεθος των φωτογραφιών αρκετές φορές πιο γρήγορα και μπορεί να δημιουργεί εικόνες JPEG XL. Η ρύθμιση διαρκεί ένα λεπτό και επανεκκινεί τον διακομιστή." }
+        },
+        "es" : {
+          "stringUnit" : { "state" : "translated", "value" : "Con libvips, Total CMS redimensiona las fotos varias veces más rápido y puede crear imágenes JPEG XL. Configurarlo tarda un minuto y reinicia el servidor." }
+        },
+        "fa" : {
+          "stringUnit" : { "state" : "translated", "value" : "با libvips، اندازهٔ عکس‌ها در Total CMS چند برابر سریع‌تر تغییر می‌کند و می‌توان تصویر JPEG XL ساخت. فعال‌سازی یک دقیقه طول می‌کشد و سرور را مجدداً راه‌اندازی می‌کند." }
+        },
+        "fi" : {
+          "stringUnit" : { "state" : "translated", "value" : "Kun libvips on käytössä, Total CMS muuttaa kuvien kokoa monta kertaa nopeammin ja osaa tehdä JPEG XL -kuvia. Käyttöönotto kestää minuutin ja käynnistää palvelimen uudelleen." }
+        },
+        "fr" : {
+          "stringUnit" : { "state" : "translated", "value" : "Avec libvips, Total CMS redimensionne les photos plusieurs fois plus vite et peut créer des images JPEG XL. La configuration prend une minute et redémarre le serveur." }
+        },
+        "he" : {
+          "stringUnit" : { "state" : "translated", "value" : "בעזרת libvips אפשר ל-Total CMS לשנות את גודל התמונות מהר פי כמה וליצור תמונות JPEG XL. ההגדרה לוקחת דקה ומפעילה מחדש את השרת." }
+        },
+        "hr" : {
+          "stringUnit" : { "state" : "translated", "value" : "Uz biblioteku libvips Total CMS mijenja veličinu fotografija nekoliko puta brže i može izrađivati slike JPEG XL. Postavljanje traje minutu i ponovno pokreće poslužitelj." }
+        },
+        "hu" : {
+          "stringUnit" : { "state" : "translated", "value" : "A libvips segítségével a Total CMS többszörösen gyorsabban méretezi át a fotókat, és JPEG XL képeket is tud készíteni. A beállítás egy percig tart, és újraindítja a szervert." }
+        },
+        "is" : {
+          "stringUnit" : { "state" : "translated", "value" : "Með libvips breytir Total CMS stærð mynda margfalt hraðar og getur búið til JPEG XL-myndir. Uppsetningin tekur um mínútu og endurræsir vefþjóninn." }
+        },
+        "it" : {
+          "stringUnit" : { "state" : "translated", "value" : "Con libvips, Total CMS ridimensiona le foto molto più velocemente e può creare immagini JPEG XL. La configurazione richiede un minuto e riavvia il server." }
+        },
+        "ja" : {
+          "stringUnit" : { "state" : "translated", "value" : "libvipsを使うと、Total CMSは写真を数倍速くリサイズでき、JPEG XL画像も作成できます。セットアップには1分ほどかかり、サーバが再起動します。" }
+        },
+        "ko" : {
+          "stringUnit" : { "state" : "translated", "value" : "libvips를 사용하면 Total CMS가 사진 크기를 몇 배 더 빠르게 조절하고 JPEG XL 이미지를 만들 수 있습니다. 설정하는 데 1분 정도 걸리며 서버가 재시작됩니다." }
+        },
+        "nb" : {
+          "stringUnit" : { "state" : "translated", "value" : "Med libvips endrer Total CMS størrelse på fotoer flere ganger raskere og kan lage JPEG XL-bilder. Konfigureringen tar et minutt og starter serveren på nytt." }
+        },
+        "nl" : {
+          "stringUnit" : { "state" : "translated", "value" : "Met libvips past Total CMS het formaat van foto's meerdere keren sneller aan en kan het JPEG XL-afbeeldingen maken. Het instellen duurt een minuut en herstart de server." }
+        },
+        "nn" : {
+          "stringUnit" : { "state" : "translated", "value" : "Med libvips endrar Total CMS storleik på foto fleire gonger raskare og kan lage JPEG XL-bilete. Oppsettet tek eit minutt og startar serveren på nytt." }
+        },
+        "pl" : {
+          "stringUnit" : { "state" : "translated", "value" : "Dzięki libvips Total CMS zmienia rozmiar zdjęć kilka razy szybciej i może tworzyć obrazy JPEG XL. Konfiguracja trwa minutę i uruchamia ponownie serwer." }
+        },
+        "pt-BR" : {
+          "stringUnit" : { "state" : "translated", "value" : "Com libvips, o Total CMS redimensiona fotos várias vezes mais rápido e pode criar imagens JPEG XL. A configuração leva um minuto e reinicia o servidor." }
+        },
+        "pt-PT" : {
+          "stringUnit" : { "state" : "translated", "value" : "Com libvips, o Total CMS redimensiona fotografias várias vezes mais depressa e pode criar imagens JPEG XL. A configuração demora um minuto e reinicia o servidor." }
+        },
+        "ro" : {
+          "stringUnit" : { "state" : "translated", "value" : "Cu libvips, Total CMS redimensionează fotografiile de câteva ori mai repede și poate crea imagini JPEG XL. Configurarea durează un minut și repornește serverul." }
+        },
+        "ru" : {
+          "stringUnit" : { "state" : "translated", "value" : "С libvips Total CMS меняет размер фотографий в несколько раз быстрее и умеет создавать изображения JPEG XL. Настройка занимает около минуты и перезапускает сервер." }
+        },
+        "sk" : {
+          "stringUnit" : { "state" : "translated", "value" : "S libvips mení Total CMS veľkosť fotiek niekoľkonásobne rýchlejšie a dokáže vytvárať obrázky JPEG XL. Nastavenie trvá asi minútu a reštartuje server." }
+        },
+        "sl" : {
+          "stringUnit" : { "state" : "translated", "value" : "S knjižnico libvips Total CMS spreminja velikost fotografij nekajkrat hitreje in lahko ustvarja slike JPEG XL. Nastavitev traja minuto in znova zažene strežnik." }
+        },
+        "sv" : {
+          "stringUnit" : { "state" : "translated", "value" : "Med libvips ändrar Total CMS storlek på foton flera gånger snabbare och kan skapa JPEG XL-bilder. Inställningen tar en minut och startar om servern." }
+        },
+        "th" : {
+          "stringUnit" : { "state" : "translated", "value" : "เมื่อใช้ libvips แล้ว Total CMS จะปรับขนาดรูปภาพได้เร็วขึ้นหลายเท่าและสร้างภาพ JPEG XL ได้ การตั้งค่าใช้เวลาประมาณหนึ่งนาทีและจะเริ่มเซิร์ฟเวอร์ใหม่" }
+        },
+        "tr" : {
+          "stringUnit" : { "state" : "translated", "value" : "libvips ile Total CMS fotoğrafları birkaç kat daha hızlı yeniden boyutlandırır ve JPEG XL görüntüler oluşturabilir. Kurulum bir dakika sürer ve sunucuyu yeniden başlatır." }
+        },
+        "uk" : {
+          "stringUnit" : { "state" : "translated", "value" : "З libvips Total CMS змінює розмір фотографій у кілька разів швидше й уміє створювати зображення JPEG XL. Налаштування триває близько хвилини й перезапускає сервер." }
+        },
+        "vi" : {
+          "stringUnit" : { "state" : "translated", "value" : "Với libvips, Total CMS đổi kích thước ảnh nhanh hơn nhiều lần và có thể tạo ảnh JPEG XL. Việc thiết lập mất khoảng một phút và sẽ khởi động lại máy chủ." }
+        },
+        "zh-HK" : {
+          "stringUnit" : { "state" : "translated", "value" : "使用libvips後，Total CMS調整相片大小的速度可快上數倍，並可製作JPEG XL圖片。設定約需一分鐘，並會重新啟動伺服器。" }
+        },
+        "zh-Hans" : {
+          "stringUnit" : { "state" : "translated", "value" : "使用 libvips 后，Total CMS 调整照片大小的速度可快数倍，并可生成 JPEG XL 图像。设置约需一分钟，并会重启服务器。" }
+        },
+        "zh-Hant" : {
+          "stringUnit" : { "state" : "translated", "value" : "使用libvips後，Total CMS調整照片大小的速度可快上數倍，並可製作JPEG XL影像。設定約需一分鐘，並會重新啟動伺服器。" }
+        }
+      }
     }
   },
   "version" : "1.0"

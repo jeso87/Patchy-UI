@@ -499,5 +499,19 @@
   "Update Total CMS": "עדכון Total CMS",
   "Updating Total CMS and its plugins": "מתבצע עדכון של Total CMS והתוספים שלו",
   "Updating packages": "מתבצע עדכון של חבילות",
-  "Whole site": "האתר כולו"
+  "Whole site": "האתר כולו",
+  "Couldn’t set up faster images": "לא ניתן היה להגדיר תמונות מהירות יותר",
+  "Fast image processing": "עיבוד תמונות מהיר",
+  "Faster images are on. Total CMS now uses libvips.": "תמונות מהירות יותר מופעלות. Total CMS משתמש עכשיו ב-libvips.",
+  "Images": "תמונות",
+  "Installing libvips": "מתבצעת התקנה של libvips",
+  "Patchy UI couldn’t save the PHP setting. Show Details has the exact message.": "‏Patchy UI לא הצליח לשמור את הגדרת PHP. ב״הצגת פרטים״ מופיעה ההודעה המדויקת.",
+  "Set Up Faster Images": "הגדרת תמונות מהירות יותר",
+  "Standard image processing": "עיבוד תמונות רגיל",
+  "The setup finished, but PHP still can’t use libvips. Show Details has what PHP reports.": "ההגדרה הסתיימה, אבל PHP עדיין לא יכול להשתמש ב-libvips. ב״הצגת פרטים״ מופיע מה ש-PHP מדווח.",
+  "This PHP can’t load libvips, so Total CMS uses its standard image tools.": "ה-PHP הזה לא יכול לטעון את libvips, ולכן Total CMS משתמש בכלי התמונות הרגילים שלו.",
+  "Total CMS resizes photos with libvips and can make JPEG XL images.": "‏Total CMS משנה את גודל התמונות באמצעות libvips ויכול ליצור תמונות JPEG XL.",
+  "Turning on libvips for PHP %@": "מתבצעת הפעלה של libvips עבור PHP %@",
+  "With libvips, Total CMS resizes photos several times faster and can make JPEG XL images. Setting it up takes a minute and restarts the server.": "בעזרת libvips אפשר ל-Total CMS לשנות את גודל התמונות מהר פי כמה וליצור תמונות JPEG XL. ההגדרה לוקחת דקה ומפעילה מחדש את השרת.",
+  "libvips couldn’t be installed, so nothing was changed. Show Details has the exact message from Homebrew.": "לא ניתן היה להתקין את libvips, ולכן שום דבר לא שונה. ב״הצגת פרטים״ מופיעה ההודעה המדויקת מ-Homebrew."
 }

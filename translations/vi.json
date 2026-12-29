@@ -465,5 +465,19 @@
   "Update Total CMS": "Cập nhật Total CMS",
   "Updating Total CMS and its plugins": "Đang cập nhật Total CMS và các plugin",
   "Updating packages": "Đang cập nhật các gói",
-  "Whole site": "Toàn bộ trang web"
+  "Whole site": "Toàn bộ trang web",
+  "Couldn’t set up faster images": "Không thể thiết lập xử lý ảnh nhanh hơn",
+  "Fast image processing": "Xử lý ảnh nhanh",
+  "Faster images are on. Total CMS now uses libvips.": "Đã bật xử lý ảnh nhanh hơn. Total CMS giờ dùng libvips.",
+  "Images": "Hình ảnh",
+  "Installing libvips": "Đang cài đặt libvips",
+  "Patchy UI couldn’t save the PHP setting. Show Details has the exact message.": "Patchy UI không thể lưu cài đặt PHP. “Hiển thị chi tiết” có thông báo chính xác.",
+  "Set Up Faster Images": "Thiết lập xử lý ảnh nhanh hơn",
+  "Standard image processing": "Xử lý ảnh tiêu chuẩn",
+  "The setup finished, but PHP still can’t use libvips. Show Details has what PHP reports.": "Đã thiết lập xong nhưng PHP vẫn chưa dùng được libvips. “Hiển thị chi tiết” có nội dung PHP báo cáo.",
+  "This PHP can’t load libvips, so Total CMS uses its standard image tools.": "PHP này không tải được libvips nên Total CMS dùng các công cụ xử lý ảnh tiêu chuẩn.",
+  "Total CMS resizes photos with libvips and can make JPEG XL images.": "Total CMS đổi kích thước ảnh bằng libvips và có thể tạo ảnh JPEG XL.",
+  "Turning on libvips for PHP %@": "Đang bật libvips cho PHP %@",
+  "With libvips, Total CMS resizes photos several times faster and can make JPEG XL images. Setting it up takes a minute and restarts the server.": "Với libvips, Total CMS đổi kích thước ảnh nhanh hơn nhiều lần và có thể tạo ảnh JPEG XL. Việc thiết lập mất khoảng một phút và sẽ khởi động lại máy chủ.",
+  "libvips couldn’t be installed, so nothing was changed. Show Details has the exact message from Homebrew.": "Không thể cài đặt libvips nên không có gì thay đổi. “Hiển thị chi tiết” có thông báo chính xác từ Homebrew."
 }

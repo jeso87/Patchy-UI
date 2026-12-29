@@ -482,5 +482,19 @@
   "Update Total CMS": "Ενημέρωση Total CMS",
   "Updating Total CMS and its plugins": "Ενημέρωση του Total CMS και των πρόσθετών του",
   "Updating packages": "Ενημέρωση των πακέτων",
-  "Whole site": "Ολόκληρος ο ιστότοπος"
+  "Whole site": "Ολόκληρος ο ιστότοπος",
+  "Couldn’t set up faster images": "Δεν ήταν δυνατή η ρύθμιση της γρήγορης επεξεργασίας εικόνων",
+  "Fast image processing": "Γρήγορη επεξεργασία εικόνων",
+  "Faster images are on. Total CMS now uses libvips.": "Η γρήγορη επεξεργασία εικόνων είναι ενεργή. Το Total CMS χρησιμοποιεί πλέον το libvips.",
+  "Images": "Εικόνες",
+  "Installing libvips": "Εγκατάσταση του libvips",
+  "Patchy UI couldn’t save the PHP setting. Show Details has the exact message.": "Το Patchy UI δεν μπόρεσε να αποθηκεύσει τη ρύθμιση της PHP. Η «Εμφάνιση λεπτομερειών» περιέχει το ακριβές μήνυμα.",
+  "Set Up Faster Images": "Ρύθμιση γρήγορης επεξεργασίας εικόνων",
+  "Standard image processing": "Τυπική επεξεργασία εικόνων",
+  "The setup finished, but PHP still can’t use libvips. Show Details has what PHP reports.": "Η ρύθμιση ολοκληρώθηκε, αλλά η PHP εξακολουθεί να μην μπορεί να χρησιμοποιήσει το libvips. Η «Εμφάνιση λεπτομερειών» δείχνει τι αναφέρει η PHP.",
+  "This PHP can’t load libvips, so Total CMS uses its standard image tools.": "Αυτή η PHP δεν μπορεί να φορτώσει το libvips, οπότε το Total CMS χρησιμοποιεί τα τυπικά εργαλεία εικόνας του.",
+  "Total CMS resizes photos with libvips and can make JPEG XL images.": "Το Total CMS αλλάζει το μέγεθος των φωτογραφιών με το libvips και μπορεί να δημιουργεί εικόνες JPEG XL.",
+  "Turning on libvips for PHP %@": "Ενεργοποίηση του libvips για την PHP %@",
+  "With libvips, Total CMS resizes photos several times faster and can make JPEG XL images. Setting it up takes a minute and restarts the server.": "Με το libvips, το Total CMS αλλάζει το μέγεθος των φωτογραφιών αρκετές φορές πιο γρήγορα και μπορεί να δημιουργεί εικόνες JPEG XL. Η ρύθμιση διαρκεί ένα λεπτό και επανεκκινεί τον διακομιστή.",
+  "libvips couldn’t be installed, so nothing was changed. Show Details has the exact message from Homebrew.": "Δεν ήταν δυνατή η εγκατάσταση του libvips, οπότε δεν άλλαξε τίποτα. Η «Εμφάνιση λεπτομερειών» περιέχει το ακριβές μήνυμα του Homebrew."
 }

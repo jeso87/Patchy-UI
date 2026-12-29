@@ -482,5 +482,19 @@
   "Update Total CMS": "Werk Total CMS bij",
   "Updating Total CMS and its plugins": "Total CMS en de plug-ins bijwerken",
   "Updating packages": "Pakketten bijwerken",
-  "Whole site": "Hele website"
+  "Whole site": "Hele website",
+  "Couldn’t set up faster images": "Kan snellere afbeeldingen niet instellen",
+  "Fast image processing": "Snelle beeldverwerking",
+  "Faster images are on. Total CMS now uses libvips.": "Snellere afbeeldingen staan aan. Total CMS gebruikt nu libvips.",
+  "Images": "Afbeeldingen",
+  "Installing libvips": "libvips installeren",
+  "Patchy UI couldn’t save the PHP setting. Show Details has the exact message.": "Patchy UI kan de PHP-instelling niet bewaren. Bij 'Toon details' staat de precieze melding.",
+  "Set Up Faster Images": "Stel snellere afbeeldingen in",
+  "Standard image processing": "Standaard beeldverwerking",
+  "The setup finished, but PHP still can’t use libvips. Show Details has what PHP reports.": "De configuratie is klaar, maar PHP kan libvips nog steeds niet gebruiken. Bij 'Toon details' staat wat PHP meldt.",
+  "This PHP can’t load libvips, so Total CMS uses its standard image tools.": "Deze PHP kan libvips niet laden, dus Total CMS gebruikt zijn standaard beeldhulpmiddelen.",
+  "Total CMS resizes photos with libvips and can make JPEG XL images.": "Total CMS past het formaat van foto's aan met libvips en kan JPEG XL-afbeeldingen maken.",
+  "Turning on libvips for PHP %@": "libvips inschakelen voor PHP %@",
+  "With libvips, Total CMS resizes photos several times faster and can make JPEG XL images. Setting it up takes a minute and restarts the server.": "Met libvips past Total CMS het formaat van foto's meerdere keren sneller aan en kan het JPEG XL-afbeeldingen maken. Het instellen duurt een minuut en herstart de server.",
+  "libvips couldn’t be installed, so nothing was changed. Show Details has the exact message from Homebrew.": "libvips kan niet worden geïnstalleerd, dus er is niets gewijzigd. Bij 'Toon details' staat de precieze melding van Homebrew."
 }

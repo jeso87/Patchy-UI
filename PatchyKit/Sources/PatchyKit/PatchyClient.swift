@@ -97,7 +97,7 @@ public struct PatchyClient: Sendable {
     }
 
     /// Installs cloudflared, which `patchy share` needs. Patchy's formula depends on it, so this
-    /// is only for a Patchy installed some other way. With `installComposer`, the only places the app runs Homebrew.
+    /// is only for a Patchy installed some other way. With `installComposer` and `installVips`, the only places the app runs Homebrew.
     public func installCloudflared(onOutput: Output? = nil) async -> CommandResult {
         await ProcessRunner.run(environment.brewPrefix.appending(path: "bin/brew"), ["install", "cloudflared"],
                                 environment: environment.processEnvironment(), onOutput: onOutput)
@@ -107,6 +107,20 @@ public struct PatchyClient: Sendable {
     public func installComposer(onOutput: Output? = nil) async -> CommandResult {
         await ProcessRunner.run(environment.brewPrefix.appending(path: "bin/brew"), ["install", "composer"],
                                 environment: environment.processEnvironment(), onOutput: onOutput)
+    }
+
+    /// Installs libvips, which Total CMS's ImageWorks uses for faster images and JPEG XL.
+    public func installVips(onOutput: Output? = nil) async -> CommandResult {
+        await ProcessRunner.run(environment.brewPrefix.appending(path: "bin/brew"), ["install", "vips"],
+                                environment: environment.processEnvironment(), onOutput: onOutput)
+    }
+
+    /// Asks a PHP version whether it can use libvips. Nil when that PHP couldn't answer.
+    public func imageProcessing(php: String) async -> ImageProcessing? {
+        let result = await ProcessRunner.run(environment.phpBinary(version: php), ImageProcessing.probeArguments(),
+                                             environment: environment.processEnvironment())
+        guard result.succeeded else { return nil }
+        return ImageProcessing.parse(result.output, php: php, vipsInstalled: environment.vipsInstalled)
     }
 
     /// Runs a Composer command. Composer isn't Patchy, so its result is judged by the caller re-reading the folder.

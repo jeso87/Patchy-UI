@@ -42,6 +42,10 @@ public struct PatchyEnvironment: Sendable, Equatable {
     /// Homebrew's Composer, a PHP script the app runs under a chosen PHP.
     public var composerBinary: URL { brewPrefix.appending(path: "bin/composer") }
     public var composerInstalled: Bool { FileManager.default.isExecutableFile(atPath: composerBinary.path) }
+    /// Homebrew's libvips, the library php-vips loads through FFI (it looks in `<prefix>/lib`).
+    public var vipsInstalled: Bool {
+        FileManager.default.fileExists(atPath: brewPrefix.appending(path: "lib/libvips.42.dylib").path)
+    }
     /// Total CMS's frontend pipeline builds during the install only when Node is present.
     public var nodeInstalled: Bool { FileManager.default.isExecutableFile(atPath: brewPrefix.appending(path: "bin/node").path) }
 

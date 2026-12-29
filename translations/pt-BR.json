@@ -482,5 +482,19 @@
   "Update Total CMS": "Atualizar Total CMS",
   "Updating Total CMS and its plugins": "Atualizando o Total CMS e seus plugins",
   "Updating packages": "Atualizando os pacotes",
-  "Whole site": "Site inteiro"
+  "Whole site": "Site inteiro",
+  "Couldn’t set up faster images": "Não foi possível configurar as imagens mais rápidas",
+  "Fast image processing": "Processamento de imagens rápido",
+  "Faster images are on. Total CMS now uses libvips.": "As imagens mais rápidas estão ativadas. O Total CMS agora usa libvips.",
+  "Images": "Imagens",
+  "Installing libvips": "Instalando libvips",
+  "Patchy UI couldn’t save the PHP setting. Show Details has the exact message.": "O Patchy UI não conseguiu salvar o ajuste do PHP. A mensagem exata está em Mostrar Detalhes.",
+  "Set Up Faster Images": "Configurar Imagens Mais Rápidas",
+  "Standard image processing": "Processamento de imagens padrão",
+  "The setup finished, but PHP still can’t use libvips. Show Details has what PHP reports.": "A configuração terminou, mas o PHP ainda não consegue usar libvips. O que o PHP informa está em Mostrar Detalhes.",
+  "This PHP can’t load libvips, so Total CMS uses its standard image tools.": "Este PHP não consegue carregar libvips, então o Total CMS usa suas ferramentas de imagem padrão.",
+  "Total CMS resizes photos with libvips and can make JPEG XL images.": "O Total CMS redimensiona fotos com libvips e pode criar imagens JPEG XL.",
+  "Turning on libvips for PHP %@": "Ativando libvips para o PHP %@",
+  "With libvips, Total CMS resizes photos several times faster and can make JPEG XL images. Setting it up takes a minute and restarts the server.": "Com libvips, o Total CMS redimensiona fotos várias vezes mais rápido e pode criar imagens JPEG XL. A configuração leva um minuto e reinicia o servidor.",
+  "libvips couldn’t be installed, so nothing was changed. Show Details has the exact message from Homebrew.": "Não foi possível instalar libvips, então nada foi alterado. A mensagem exata do Homebrew está em Mostrar Detalhes."
 }

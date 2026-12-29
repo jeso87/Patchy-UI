@@ -499,5 +499,19 @@
   "Update Total CMS": "Nadogradi Total CMS",
   "Updating Total CMS and its plugins": "Nadogradnja sustava Total CMS i njegovih dodataka",
   "Updating packages": "Nadogradnja paketa",
-  "Whole site": "Cijela web-stranica"
+  "Whole site": "Cijela web-stranica",
+  "Couldn’t set up faster images": "Nije moguće postaviti brže slike",
+  "Fast image processing": "Brza obrada slika",
+  "Faster images are on. Total CMS now uses libvips.": "Brže slike su uključene. Total CMS sada koristi libvips.",
+  "Images": "Slike",
+  "Installing libvips": "Instaliranje biblioteke libvips",
+  "Patchy UI couldn’t save the PHP setting. Show Details has the exact message.": "Patchy UI nije mogao spremiti postavku PHP-a. Pod “Prikaži detalje” nalazi se točna poruka.",
+  "Set Up Faster Images": "Postavi brže slike",
+  "Standard image processing": "Standardna obrada slika",
+  "The setup finished, but PHP still can’t use libvips. Show Details has what PHP reports.": "Postavljanje je završeno, ali PHP i dalje ne može koristiti biblioteku libvips. Pod “Prikaži detalje” nalazi se ono što PHP javlja.",
+  "This PHP can’t load libvips, so Total CMS uses its standard image tools.": "Ovaj PHP ne može učitati biblioteku libvips pa Total CMS koristi svoje standardne alate za slike.",
+  "Total CMS resizes photos with libvips and can make JPEG XL images.": "Total CMS mijenja veličinu fotografija pomoću biblioteke libvips i može izrađivati slike JPEG XL.",
+  "Turning on libvips for PHP %@": "Uključivanje biblioteke libvips za PHP %@",
+  "With libvips, Total CMS resizes photos several times faster and can make JPEG XL images. Setting it up takes a minute and restarts the server.": "Uz biblioteku libvips Total CMS mijenja veličinu fotografija nekoliko puta brže i može izrađivati slike JPEG XL. Postavljanje traje minutu i ponovno pokreće poslužitelj.",
+  "libvips couldn’t be installed, so nothing was changed. Show Details has the exact message from Homebrew.": "Biblioteku libvips nije moguće instalirati pa ništa nije promijenjeno. Pod “Prikaži detalje” nalazi se točna poruka od Homebrewa."
 }

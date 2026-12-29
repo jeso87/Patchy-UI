@@ -482,5 +482,19 @@
   "Update Total CMS": "Uppdatera Total CMS",
   "Updating Total CMS and its plugins": "Uppdaterar Total CMS och dess tillägg",
   "Updating packages": "Uppdaterar paket",
-  "Whole site": "Hela webbplatsen"
+  "Whole site": "Hela webbplatsen",
+  "Couldn’t set up faster images": "Det gick inte att ställa in snabbare bilder",
+  "Fast image processing": "Snabb bildbehandling",
+  "Faster images are on. Total CMS now uses libvips.": "Snabbare bilder är på. Total CMS använder nu libvips.",
+  "Images": "Bilder",
+  "Installing libvips": "Installerar libvips",
+  "Patchy UI couldn’t save the PHP setting. Show Details has the exact message.": "Patchy UI kunde inte spara PHP-inställningen. Under ”Visa detaljer” finns det exakta meddelandet.",
+  "Set Up Faster Images": "Ställ in snabbare bilder",
+  "Standard image processing": "Standardbildbehandling",
+  "The setup finished, but PHP still can’t use libvips. Show Details has what PHP reports.": "Inställningen är klar, men PHP kan fortfarande inte använda libvips. Under ”Visa detaljer” finns det som PHP rapporterar.",
+  "This PHP can’t load libvips, so Total CMS uses its standard image tools.": "Den här PHP-versionen kan inte läsa in libvips, så Total CMS använder sina vanliga bildverktyg.",
+  "Total CMS resizes photos with libvips and can make JPEG XL images.": "Total CMS ändrar storlek på foton med libvips och kan skapa JPEG XL-bilder.",
+  "Turning on libvips for PHP %@": "Slår på libvips för PHP %@",
+  "With libvips, Total CMS resizes photos several times faster and can make JPEG XL images. Setting it up takes a minute and restarts the server.": "Med libvips ändrar Total CMS storlek på foton flera gånger snabbare och kan skapa JPEG XL-bilder. Inställningen tar en minut och startar om servern.",
+  "libvips couldn’t be installed, so nothing was changed. Show Details has the exact message from Homebrew.": "libvips kunde inte installeras, så inget ändrades. Under ”Visa detaljer” finns det exakta meddelandet från Homebrew."
 }
