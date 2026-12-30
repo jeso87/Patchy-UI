@@ -82,6 +82,16 @@ public final class RemoteServer {
     @ObservationIgnored private(set) var isRestarting = false
     /// Advertise on Bonjour. Off in tests that only use addresses.
     @ObservationIgnored var advertises = true
+    /// How long a new connection has to authenticate and say hello. Shorter in tests.
+    @ObservationIgnored var handshakeTimeout = RemoteLimits.handshakeTimeout
+    /// Connections closed on arrival because too many were still unauthenticated.
+    @ObservationIgnored private(set) var refusedConnections = 0
+
+    /// Open connections that haven't proved a key yet.
+    var unauthenticatedPeerCount: Int { peers.values.filter(\.isUnauthenticated).count }
+    /// Open connections authenticated with the invite secret.
+    var pairingPeerCount: Int { peers.values.filter(\.isPairing).count }
+    var peerCount: Int { peers.count }
 
     public func start() {
         guard !wanted else { return }
@@ -109,14 +119,15 @@ public final class RemoteServer {
     /// Sends the state to every connected, paired device.
     public func broadcast(_ state: RemoteState) {
         for peer in peers.values where peer.deviceID != nil {
-            peer.send(.state(state))
+            // A connection whose key was replaced or removed gets nothing more.
+            if peer.isKeyCurrent { peer.send(.state(state)) } else { peer.revoke() }
         }
     }
 
     /// Drops a device's connections, for example after it's unpaired. Its key is dropped from the
     /// listener too once the delegate no longer returns it.
     public func disconnect(deviceID: UUID) {
-        for peer in peers.values where peer.deviceID == deviceID { peer.close() }
+        for peer in peers.values where peer.claims(deviceID) { peer.close() }
         reloadKeys()
     }
 
@@ -137,7 +148,14 @@ public final class RemoteServer {
 
     /// Takes a connection from any transport.
     func accept(_ channel: RemoteChannel) {
-        let peer = ServerPeer(channel: channel, server: self)
+        // Each pending connection costs a little until its handshake times out; cap how many
+        // strangers can hold one at once.
+        guard unauthenticatedPeerCount < RemoteLimits.maxUnauthenticatedPeers else {
+            refusedConnections += 1
+            channel.close()
+            return
+        }
+        let peer = ServerPeer(channel: channel, server: self, handshakeTimeout: handshakeTimeout)
         if !channel.isClosed { peers[ObjectIdentifier(peer)] = peer }
     }
 
@@ -159,6 +177,11 @@ public final class RemoteServer {
 
     func key(for deviceID: UUID) -> Data? {
         delegate?.remoteServer(self, keyForDevice: deviceID)
+    }
+
+    /// Whether the key with this digest is still the one the Mac holds for the device.
+    func keyIsCurrent(_ digest: Data, for deviceID: UUID) -> Bool {
+        key(for: deviceID).map(DeviceAuth.digest) == digest
     }
 
     /// A handshake offered an identity the listener has no key for. If the delegate has one now
@@ -285,6 +308,11 @@ public final class RemoteServer {
         updateConnectedDevices()
     }
 
+    /// A paired connection was refused (its key changed); it closes shortly.
+    func peerUnpaired(_ peer: ServerPeer) {
+        updateConnectedDevices()
+    }
+
     func peerClosed(_ peer: ServerPeer, wasPaired: Bool) {
         peers[ObjectIdentifier(peer)] = nil
         if wasPaired { updateConnectedDevices() }
@@ -297,12 +325,9 @@ public final class RemoteServer {
         delegate?.remoteServer(self, connectedDevicesChanged: devices)
     }
 
+    /// The peer has already checked that its key is the device's current one.
     func handle(_ command: RemoteCommand, from deviceID: UUID) async -> RemoteResult {
-        // Re-check on every command: unpairing takes effect at once.
-        guard let delegate, delegate.remoteServer(self, keyForDevice: deviceID) != nil else {
-            for peer in peers.values where peer.deviceID == deviceID { peer.close() }
-            return .failure(notPairedFailure)
-        }
+        guard let delegate else { return .failure(notPairedFailure) }
         return await delegate.remoteServer(self, handle: command, from: deviceID)
     }
 
@@ -322,6 +347,8 @@ public final class RemoteServer {
         }
         guard let grant, wanted else { return .failure(RemoteFailure(code: .pairingDeclined, message: Copy.declined)) }
         retire(secret)
+        // A new key for this device: every connection that proved the old one goes now.
+        for other in peers.values where other !== peer && other.claims(hello.deviceID) { other.revoke() }
         knownDevices.insert(hello.deviceID)
         reloadKeys()
         return .paired(grant)
@@ -429,7 +456,8 @@ public final class RemoteClient {
                                                        identity: RemoteProtocol.pairingIdentity, key: invite.secret, hello: hello,
                                                        helloTimeout: RemoteLimits.pairingTimeout + .seconds(10), route: route)
                 session.close()
-                guard case .paired(let grant) = result else { throw RemoteFailure(code: .failed, message: Copy.unexpected) }
+                guard case .paired(let sealed) = result else { throw RemoteFailure(code: .failed, message: Copy.unexpected) }
+                let grant = try session.openGrant(sealed, inviteSecret: invite.secret, deviceID: hello.deviceID)
                 return RemotePairedMac(macID: grant.macID, macName: grant.macName, serviceName: invite.serviceName,
                                        hosts: invite.hosts, port: invite.port, deviceID: hello.deviceID, key: grant.key)
             } catch let failure as RemoteFailure {

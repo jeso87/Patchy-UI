@@ -2,9 +2,15 @@ import Foundation
 import Network
 import Security
 
-// The local network transport: TLS 1.2 with pre-shared keys (PSK ciphersuite only), WebSocket
-// framing, one JSON frame per WebSocket text message. Found by Bonjour on the same network, or by
-// address (Tailscale, VPN) away from it.
+// The local network transport: TLS 1.2 with pre-shared keys, WebSocket framing, one JSON frame per
+// WebSocket text message. Found by Bonjour on the same network, or by address (Tailscale, VPN) away
+// from it.
+//
+// Ciphersuites: ECDHE-PSK (TLS_ECDHE_PSK_WITH_CHACHA20_POLY1305_SHA256, RFC 5489/7905) first, so each
+// session's traffic keys come from an ephemeral key exchange authenticated by the PSK: a recording
+// stays unreadable even if the device key (or invite secret) is learned later. Plain PSK
+// (TLS_PSK_WITH_AES_128_GCM_SHA256) stays as a fallback for a TLS stack without ECDHE-PSK; an
+// attacker can't force it, since the handshake transcript is authenticated with the PSK.
 
 enum RemoteNetwork {
     /// The identity registered so the server's PSK selection runs even with no real keys yet. Never selected.
@@ -27,13 +33,18 @@ enum RemoteNetwork {
         return parameters
     }
 
+    /// In order of preference.
+    static let ciphersuites: [UInt16] = [UInt16(TLS_ECDHE_PSK_WITH_CHACHA20_POLY1305_SHA256), UInt16(TLS_PSK_WITH_AES_128_GCM_SHA256)]
+
     private static func baseTLS(keys: [(identity: String, key: Data)]) -> NWProtocolTLS.Options {
         let tls = NWProtocolTLS.Options()
         let options = tls.securityProtocolOptions
         for (identity, key) in keys {
             sec_protocol_options_add_pre_shared_key(options, dispatchData(key), dispatchData(Data(identity.utf8)))
         }
-        sec_protocol_options_append_tls_ciphersuite(options, tls_ciphersuite_t(rawValue: UInt16(TLS_PSK_WITH_AES_128_GCM_SHA256))!)
+        for suite in ciphersuites {
+            sec_protocol_options_append_tls_ciphersuite(options, tls_ciphersuite_t(rawValue: suite)!)
+        }
         sec_protocol_options_set_min_tls_protocol_version(options, .TLSv12)
         sec_protocol_options_set_max_tls_protocol_version(options, .TLSv12)
         return tls
@@ -120,6 +131,8 @@ final class NetworkChannel: RemoteChannel {
     }
     var onClose: ((Error?) -> Void)?
     private(set) var isClosed = false
+    /// TLS and WebSocket are up. Until then nothing sent can complete.
+    private(set) var isReady = false
     private var buffered: [ChannelFrame] = []
     private var onReady: ((Result<Void, ChannelOpenError>) -> Void)?
 
@@ -157,8 +170,15 @@ final class NetworkChannel: RemoteChannel {
 
     func close(after frame: ChannelFrame?) {
         guard !isClosed else { return }
-        guard let frame else { finish(nil); return }
+        // Not up yet (a stalled or half-done handshake): a send would wait as long as the peer
+        // likes, so close at once.
+        guard let frame, isReady else { finish(nil); return }
         transmit(frame) { [weak self] _ in self?.finish(nil) }
+        // And never wait longer than this for a peer that doesn't read.
+        Task { @MainActor [weak self] in
+            try? await Task.sleep(for: RemoteLimits.closeDeadline)
+            self?.finish(nil)
+        }
     }
 
     // MARK: -
@@ -188,6 +208,7 @@ final class NetworkChannel: RemoteChannel {
     private func handle(_ state: NWConnection.State) {
         switch state {
         case .ready:
+            isReady = true
             if let onReady {
                 self.onReady = nil
                 onReady(.success(()))

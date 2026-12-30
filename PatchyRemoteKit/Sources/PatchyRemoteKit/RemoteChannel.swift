@@ -11,23 +11,27 @@ import Foundation
 /// One frame on a channel. On the wire a `.message` is exactly a `RemoteMessage` JSON document; the
 /// two transport frames are separate objects whose keys never collide with `RemoteMessage`'s.
 enum ChannelFrame: Equatable, Sendable {
-    /// Server → phone, first frame on every connection: a fresh random nonce.
-    case challenge(nonce: Data)
-    /// Phone → server, answer to the challenge: who it is and proof that it holds that identity's key.
-    case auth(identity: String, proof: Data)
+    /// Server → phone, first frame on every connection: a fresh random nonce and the server's
+    /// ephemeral Curve25519 public key for this connection (used by pairing, see `PairingExchange`).
+    case challenge(nonce: Data, ephemeral: Data?)
+    /// Phone → server, answer to the challenge: who it is, proof that it holds that identity's key,
+    /// and (pairing only) the phone's ephemeral Curve25519 public key, covered by the proof.
+    case auth(identity: String, proof: Data, ephemeral: Data?)
     case message(RemoteMessage)
 }
 
 extension ChannelFrame {
-    private struct Challenge: Codable { var nonce: Data }
-    private struct Auth: Codable { var identity: String; var proof: Data }
+    private struct Challenge: Codable { var nonce: Data; var ephemeral: Data? }
+    private struct Auth: Codable { var identity: String; var proof: Data; var ephemeral: Data? }
     private struct Transport: Codable { var challenge: Challenge?; var auth: Auth? }
 
     func encoded() throws -> Data {
         let encoder = JSONEncoder()
         switch self {
-        case .challenge(let nonce): return try encoder.encode(Transport(challenge: Challenge(nonce: nonce)))
-        case .auth(let identity, let proof): return try encoder.encode(Transport(auth: Auth(identity: identity, proof: proof)))
+        case .challenge(let nonce, let ephemeral):
+            return try encoder.encode(Transport(challenge: Challenge(nonce: nonce, ephemeral: ephemeral)))
+        case .auth(let identity, let proof, let ephemeral):
+            return try encoder.encode(Transport(auth: Auth(identity: identity, proof: proof, ephemeral: ephemeral)))
         case .message(let message): return try encoder.encode(message)
         }
     }
@@ -36,8 +40,8 @@ extension ChannelFrame {
         let decoder = JSONDecoder()
         if let message = try? decoder.decode(RemoteMessage.self, from: data) { return .message(message) }
         let transport = try decoder.decode(Transport.self, from: data)
-        if let challenge = transport.challenge { return .challenge(nonce: challenge.nonce) }
-        if let auth = transport.auth { return .auth(identity: auth.identity, proof: auth.proof) }
+        if let challenge = transport.challenge { return .challenge(nonce: challenge.nonce, ephemeral: challenge.ephemeral) }
+        if let auth = transport.auth { return .auth(identity: auth.identity, proof: auth.proof, ephemeral: auth.ephemeral) }
         throw DecodingError.dataCorrupted(.init(codingPath: [], debugDescription: "Unknown frame"))
     }
 }
@@ -51,7 +55,8 @@ protocol RemoteChannel: AnyObject {
     var onClose: ((Error?) -> Void)? { get set }
     var isClosed: Bool { get }
     func send(_ frame: ChannelFrame)
-    /// Sends `frame` (if any), then closes once it has been handed to the transport.
+    /// Sends `frame` (if any), then closes once it has been handed to the transport, or after
+    /// `RemoteLimits.closeDeadline` at the latest, so a peer that never reads can't keep it open.
     func close(after frame: ChannelFrame?)
 }
 
@@ -69,6 +74,16 @@ enum RemoteLimits {
     static let pairingTimeout: Duration = .seconds(120)
     /// How long a new connection has to authenticate and say hello.
     static let handshakeTimeout: Duration = .seconds(15)
+    /// How long `close(after:)` waits for its last frame to go out before closing anyway.
+    static let closeDeadline: Duration = .seconds(2)
+    /// Connections that haven't authenticated yet (no TLS handshake or no proof). New ones beyond
+    /// this are closed at once; each pending one is closed after `handshakeTimeout`.
+    static let maxUnauthenticatedPeers = 8
+    /// Connections authenticated with the invite secret, at most, at once. Only one of them can be
+    /// waiting for the person at the Mac; the others are answered and closed.
+    static let maxPairingPeers = 2
+    /// Requests a pairing connection may send while it waits for approval before it's closed.
+    static let maxStrayPairingRequests = 4
     /// Authenticated pairing attempts one invite allows before it's retired.
     static let pairingAttemptsPerInvite = 3
     /// Identifies a response about the connection as a whole (failed authentication) rather than a request.

@@ -76,7 +76,13 @@ parameters with defaults is fine.
 - `NWListener` with TLS (PSK) + `NWProtocolWebSocket`, advertising `NWListener.Service(name:
   serviceName, type: "_patchyui._tcp")`. The port is fixed once chosen (Patchy UI stores it) so the
   invite's `port` and Tailscale addresses keep working.
-- TLS 1.2, PSK ciphersuite only (`TLS_PSK_WITH_AES_128_GCM_SHA256`), as in Apple's sample. The
+- TLS 1.2 with PSK, preferring `TLS_ECDHE_PSK_WITH_CHACHA20_POLY1305_SHA256` (forward secrecy;
+  Network.framework negotiates it) with `TLS_PSK_WITH_AES_128_GCM_SHA256` as the fallback. Pairing adds
+  its own X25519 exchange: the grant's key is sealed with AES-GCM under HKDF of the shared secret,
+  bound to the transcript, so someone who recorded the pairing and later learns the QR code still
+  can't recover the device key. At most 8 unauthenticated and 2 pairing connections at once; a
+  handshake that stalls is closed hard. Each connection holds a digest of the key it proved, checked
+  at hello, before every command and before every broadcast; pairing again revokes older sessions. The
   server picks the key with `sec_protocol_options_set_pre_shared_key_selection_block`: identity
   `pairing` → the current invite secret; identity = a device UUID string → that device's key;
   anything else → no key (handshake fails).
@@ -139,6 +145,21 @@ parameters with defaults is fine.
   Connection lost shows a calm banner and reconnects.
 - `-PatchyRemoteDemo YES` runs against an in-app fake Mac (made-up sites, like the Mac's demo mode),
   for layout checks and screenshots without a Mac. English only in v1.
+
+## Next: away from home without Tailscale
+
+Most buyers won't know Tailscale. The planned second transport is an **iCloud relay**: the private
+CloudKit database of the person's own Apple ID (no setup for them, no cost to us; one-time iCloud
+container setup in the developer account for both bundle IDs). Each message is encrypted and
+authenticated end to end with the device's paired key (AES-GCM), so iCloud only stores ciphertext.
+The phone tries the direct connection first and falls back to the relay; the Mac polls the relay
+only while Remote is on. Round trips are 1–2 s, so the phone shows progress on every action.
+
+To make that a drop-in, the transport keeps request matching, timeouts, state and device
+authentication in a layer over an internal channel abstraction (send/receive `RemoteMessage`
+frames), with TLS-PSK + WebSocket as one implementation. Rejected: a Cloudflare tunnel to the
+Mac (needs the person's own domain and puts the control port on the internet) and our own relay
+server (running cost and upkeep).
 
 ## Done when
 

@@ -173,12 +173,16 @@ public struct RemoteState: Codable, Sendable, Equatable {
 
     public var sites: [RemoteSite]
     public var groups: [RemoteGroup]
+    /// The Mac's Settings › General switch "Offer to install Total CMS 3 when adding a site".
+    /// nil from a Mac that predates the field: treat as on.
+    public var offersTotalCMS: Bool?
 
     public init(macName: String, appVersion: String, patchyVersion: String? = nil, patchyReady: Bool = true,
                 problem: String? = nil, serverRunning: Bool = false, serverText: String = "",
                 activePHP: String? = nil, installedPHP: [String] = [], trustEnabled: Bool = false,
                 canShare: Bool = false, sharingDomain: String? = nil, busy: String? = nil,
-                banner: String? = nil, sites: [RemoteSite] = [], groups: [RemoteGroup] = []) {
+                banner: String? = nil, sites: [RemoteSite] = [], groups: [RemoteGroup] = [],
+                offersTotalCMS: Bool? = nil) {
         self.macName = macName
         self.appVersion = appVersion
         self.patchyVersion = patchyVersion
@@ -195,6 +199,7 @@ public struct RemoteState: Codable, Sendable, Equatable {
         self.banner = banner
         self.sites = sites
         self.groups = groups
+        self.offersTotalCMS = offersTotalCMS
     }
 }
 
@@ -363,7 +368,9 @@ public struct RemotePairingInvite: Codable, Sendable, Equatable {
 public struct RemotePairingGrant: Codable, Sendable, Equatable {
     public var macID: UUID
     public var macName: String
-    /// 32 random bytes, this device's own pre-shared key from now on.
+    /// This device's own pre-shared key from now on: 32 random bytes as the delegate returns it and
+    /// as the phone stores it. On the wire this field carries the key sealed with AES-GCM under a key
+    /// from the pairing's X25519 exchange (60 bytes), so the invite secret alone never reveals it.
     public var key: Data
 
     public init(macID: UUID, macName: String, key: Data) {

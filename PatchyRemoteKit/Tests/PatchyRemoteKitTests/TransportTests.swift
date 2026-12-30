@@ -399,8 +399,10 @@ func failureCode(_ body: () async throws -> Void) async -> RemoteFailure.Code? {
 
     @Test func framesRoundTrip() throws {
         let frames: [ChannelFrame] = [
-            .challenge(nonce: Data(repeating: 1, count: 32)),
-            .auth(identity: "pairing", proof: Data(repeating: 2, count: 32)),
+            .challenge(nonce: Data(repeating: 1, count: 32), ephemeral: Data(repeating: 6, count: 32)),
+            .challenge(nonce: Data(repeating: 1, count: 32), ephemeral: nil),
+            .auth(identity: "pairing", proof: Data(repeating: 2, count: 32), ephemeral: Data(repeating: 7, count: 32)),
+            .auth(identity: "pairing", proof: Data(repeating: 2, count: 32), ephemeral: nil),
             .message(.request(RemoteRequest(command: .getState))),
         ]
         for frame in frames { #expect(try ChannelFrame.decode(frame.encoded()) == frame) }

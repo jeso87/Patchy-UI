@@ -16,6 +16,10 @@ struct AddSiteView: View {
     @State private var browsing: [String] = []
     @FocusState private var nameFocused: Bool
 
+    /// The Mac's Settings switch for offering Total CMS; nil (an older Mac) means on.
+    private var offersTotalCMS: Bool { link.state?.offersTotalCMS ?? true }
+    /// What's sent: the switch counts only while the Mac offers Total CMS.
+    private var installsTotalCMS: Bool { offersTotalCMS && installTotalCMS }
     private var address: String { RemoteAddressRules.finalAddress(from: name) }
     private var existing: [String] { link.state?.sites.map(\.address) ?? [] }
     private var problem: String? { RemoteAddressRules.problem(with: name, existing: existing) }
@@ -23,8 +27,8 @@ struct AddSiteView: View {
     private var folderProblem: String? {
         guard let folder else { return nil }
         if folder.parent == nil { return String(localized: "Choose a folder inside your home folder, not the home folder itself.") }
-        if installTotalCMS, !folder.entries.isEmpty { return String(localized: "Total CMS needs an empty folder. Choose an empty one, or make a new one.") }
-        if !installTotalCMS, let site = link.state?.sites.first(where: { $0.folder == folder.path }) {
+        if installsTotalCMS, !folder.entries.isEmpty { return String(localized: "Total CMS needs an empty folder. Choose an empty one, or make a new one.") }
+        if !installsTotalCMS, let site = link.state?.sites.first(where: { $0.folder == folder.path }) {
             return String(localized: "\(site.address) already uses this folder.")
         }
         return nil
@@ -104,7 +108,7 @@ struct AddSiteView: View {
                 if let folderProblem {
                     Text(verbatim: folderProblem).foregroundStyle(RemoteTheme.red)
                 } else if folder == nil {
-                    Text(installTotalCMS ? "Choose an empty folder for the project, or make a new one." : "Choose the folder that holds this site’s files, or make a new one.")
+                    Text(installsTotalCMS ? "Choose an empty folder for the project, or make a new one." : "Choose the folder that holds this site’s files, or make a new one.")
                 }
             }
 
@@ -114,7 +118,9 @@ struct AddSiteView: View {
                         Text(verbatim: String(localized: "Also answer at www.\(address)"))
                     }
                 }
-                Toggle("Install Total CMS 3", isOn: $installTotalCMS)
+                if offersTotalCMS {
+                    Toggle("Install Total CMS 3", isOn: $installTotalCMS)
+                }
                 if let groups = link.state?.groups, !groups.isEmpty {
                     Picker("Group", selection: $groupID) {
                         Text("No Group").tag(UUID?.none)
@@ -124,7 +130,7 @@ struct AddSiteView: View {
                     }
                 }
             } footer: {
-                if installTotalCMS {
+                if installsTotalCMS {
                     Text("Your Mac installs Total CMS 3 into the folder, then serves its public folder. Addresses ending in .test get every Total CMS Pro feature without a license.")
                 }
             }
@@ -150,7 +156,7 @@ struct AddSiteView: View {
                     Text(verbatim: link.state?.busy ?? String(localized: "Adding \(address)"))
                         .font(.headline)
                         .multilineTextAlignment(.center)
-                    Text(installTotalCMS ? "Installing Total CMS can take a minute." : "This takes a few seconds.")
+                    Text(installsTotalCMS ? "Installing Total CMS can take a minute." : "This takes a few seconds.")
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                 }
@@ -165,7 +171,7 @@ struct AddSiteView: View {
         adding = true
         let request = RemoteAddSite(name: name.trimmingCharacters(in: .whitespaces).lowercased(), folder: folder.path,
                                     includeWWW: RemoteAddressRules.offersWWW(address) && includeWWW,
-                                    installTotalCMS: installTotalCMS, groupID: groupID)
+                                    installTotalCMS: installsTotalCMS, groupID: groupID)
         let ok = await store.run(.addSite(request), on: link, failureTitle: String(localized: "Couldn’t add \(address)"))
         adding = false
         if ok { dismiss() }

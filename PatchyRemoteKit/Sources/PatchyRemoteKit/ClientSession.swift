@@ -10,8 +10,10 @@ final class ClientSession {
     var onClose: ((Error?) -> Void)?
 
     private var pending: [UUID: CheckedContinuation<RemoteResult, Error>] = [:]
-    private var challengeWaiter: CheckedContinuation<Data, Error>?
-    private var receivedNonce: Data?
+    private var challengeWaiter: CheckedContinuation<(Data, Data?), Error>?
+    private var receivedChallenge: (nonce: Data, ephemeral: Data?)?
+    /// The pairing key agreement, once `authenticate` ran with the pairing identity.
+    private var pairingExchange: PairingExchange?
     /// Set when the server refused the connection as a whole.
     private var connectionFailure: RemoteFailure?
     private(set) var isClosed = false
@@ -19,6 +21,7 @@ final class ClientSession {
     static let lostConnection = RemoteFailure(code: .failed, message: "The connection to the Mac was lost.")
     static let tooLarge = RemoteFailure(code: .invalid, message: "That's too much to send to the Mac at once.")
     static let noAnswer = RemoteFailure(code: .failed, message: "Patchy UI on the Mac didn't answer in time.")
+    static let badPairing = RemoteFailure(code: .failed, message: "The Mac's answer to pairing couldn't be checked. Show a new code on the Mac and scan it again.")
 
     init(channel: RemoteChannel) {
         self.channel = channel
@@ -28,12 +31,13 @@ final class ClientSession {
     }
 
     /// Answers the server's challenge for `identity` with `key`.
+    /// With the pairing identity, also starts the ephemeral key agreement that `openGrant` finishes.
     func authenticate(identity: String, key: Data, timeout: Duration = RemoteLimits.handshakeTimeout) async throws {
-        let nonce: Data
-        if let receivedNonce {
-            nonce = receivedNonce
+        let nonce: Data, serverEphemeral: Data?
+        if let receivedChallenge {
+            (nonce, serverEphemeral) = receivedChallenge
         } else {
-            nonce = try await withCheckedThrowingContinuation { continuation in
+            (nonce, serverEphemeral) = try await withCheckedThrowingContinuation { continuation in
                 if isClosed { continuation.resume(throwing: connectionFailure ?? Self.lostConnection); return }
                 challengeWaiter = continuation
                 Task { @MainActor [weak self] in
@@ -45,7 +49,27 @@ final class ClientSession {
                 }
             }
         }
-        channel.send(.auth(identity: identity, proof: DeviceAuth.proof(key: key, nonce: nonce, identity: identity)))
+        var phoneEphemeral: Data?
+        if identity == RemoteProtocol.pairingIdentity {
+            guard let serverEphemeral, let exchange = PairingExchange(nonce: nonce, serverEphemeral: serverEphemeral) else {
+                channel.close()
+                throw Self.badPairing
+            }
+            pairingExchange = exchange
+            phoneEphemeral = exchange.phoneEphemeral
+        }
+        let proof = DeviceAuth.proof(key: key, nonce: nonce, identity: identity, serverEphemeral: serverEphemeral, phoneEphemeral: phoneEphemeral)
+        channel.send(.auth(identity: identity, proof: proof, ephemeral: phoneEphemeral))
+    }
+
+    /// Opens the device key the Mac sealed for this pairing connection (see `PairingExchange`).
+    func openGrant(_ grant: RemotePairingGrant, inviteSecret: Data, deviceID: UUID) throws -> RemotePairingGrant {
+        guard let pairingExchange,
+              let key = try? pairingExchange.open(sealed: grant.key, inviteSecret: inviteSecret, macID: grant.macID, deviceID: deviceID),
+              key.count == 32 else { throw Self.badPairing }
+        var grant = grant
+        grant.key = key
+        return grant
     }
 
     /// Sends a command and returns the Mac's result, including a `.failure` result. Throws only when
@@ -73,12 +97,12 @@ final class ClientSession {
 
     private func received(_ frame: ChannelFrame) {
         switch frame {
-        case .challenge(let nonce):
-            guard receivedNonce == nil else { return }
-            receivedNonce = nonce
+        case .challenge(let nonce, let ephemeral):
+            guard receivedChallenge == nil else { return }
+            receivedChallenge = (nonce, ephemeral)
             if let waiter = challengeWaiter {
                 challengeWaiter = nil
-                waiter.resume(returning: nonce)
+                waiter.resume(returning: (nonce, ephemeral))
             }
         case .message(.response(let response)):
             if response.id == RemoteLimits.connectionResponseID, case .failure(let failure) = response.result {
