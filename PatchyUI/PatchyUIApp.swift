@@ -140,6 +140,7 @@ struct RootView: View {
             SheetHost()
                 .environment(model)
         }
+        .modifier(RemotePairingAlert())
         .onAppear {
             model.connectWindowOpener(openWindow)
             model.launch()

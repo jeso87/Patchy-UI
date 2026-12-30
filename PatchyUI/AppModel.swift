@@ -256,6 +256,16 @@ final class AppModel {
     @ObservationIgnored private var pollTask: Task<Void, Never>?
     /// Counts reads of Patchy's state, so a slow read that finishes after a newer one is dropped.
     @ObservationIgnored private var refreshCount = 0
+    /// Set while a paired iPhone or iPad is connected, which keeps the state fresh like an active window.
+    @ObservationIgnored var remoteKeepsFresh = false {
+        didSet { if remoteKeepsFresh, !oldValue { refreshSoon() } }
+    }
+    /// Set while a phone's command runs: sudo then never asks on the Mac, where nobody may be
+    /// looking. `passwordWasRefused` records that it would have.
+    @ObservationIgnored var refusesPasswordPrompts = false
+    @ObservationIgnored var passwordWasRefused = false
+    /// Patchy Remote's host. Listens only once Remote is turned on in Settings.
+    @ObservationIgnored lazy var remote = RemoteHost(model: self)
     /// Set while the menu bar panel shows, which keeps the state fresh like an active window.
     @ObservationIgnored var panelVisible = false {
         didSet { if panelVisible, !oldValue { refreshSoon() } }
@@ -412,6 +422,7 @@ final class AppModel {
         _ = updater
         groups = groupStore.load()
         loadSavedShares()
+        remote.launch()
         // Links shouldn't outlive the app. Patchy stops cloudflared when asked. They stay saved,
         // so with Open at Login on they come back next time.
         NotificationCenter.default.addObserver(forName: NSApplication.willTerminateNotification, object: nil, queue: .main) { [weak self] _ in
@@ -440,7 +451,7 @@ final class AppModel {
 
     /// Seconds between reads. Each read runs `patchy status` and `list`, which take a few seconds
     /// of work, so they run often only while someone is looking.
-    private var pollInterval: Int { NSApp.isActive || panelVisible ? 3 : 30 }
+    private var pollInterval: Int { NSApp.isActive || panelVisible || remoteKeepsFresh ? 3 : 30 }
 
     private func refreshSoon() {
         guard phase == .ready, !isBusy else { return }
@@ -547,6 +558,10 @@ final class AppModel {
 
     private func passwordForSudo() async -> String? {
         if let sessionPassword { return sessionPassword }
+        if refusesPasswordPrompts {
+            passwordWasRefused = true
+            return nil
+        }
         openMainWindow?()
         return await withCheckedContinuation { continuation in
             passwordContinuation = continuation
@@ -674,49 +689,59 @@ final class AppModel {
 
     func start() {
         guard !isBusy, requireTrust(for: .start) else { return }
-        Task {
-            let result = await runTask(step: String(localized: "Starting the server…", comment: "Progress step shown while a change runs.")) { client, askpass, output in
-                await client.start(askpass: askpass, onOutput: output)
-            }
-            if !serverRunning { sheet = .error(Self.startFailure(result)) }
+        Task { if let failure = await performStart() { sheet = .error(failure) } }
+    }
+
+    // The perform… functions carry out a change without asking anything or showing a sheet, and
+    // answer what the error sheet would say (nil when it worked). The window's actions wrap them
+    // with confirmations and sheets; Patchy Remote calls them directly.
+
+    func performStart() async -> ErrorInfo? {
+        let result = await runTask(step: String(localized: "Starting the server…", comment: "Progress step shown while a change runs.")) { client, askpass, output in
+            await client.start(askpass: askpass, onOutput: output)
         }
+        return serverRunning ? nil : Self.startFailure(result)
     }
 
     func stop() {
         guard !isBusy, requireTrust(for: .stop) else { return }
+        Task { if let failure = await performStop() { sheet = .error(failure) } }
+    }
+
+    func performStop() async -> ErrorInfo? {
         let real = sites.filter(\.isRealAddress).map(\.address)
-        Task {
-            stopAllSharing()
-            let result = await runTask(step: String(localized: "Stopping the server…", comment: "Progress step shown while a change runs.")) { client, askpass, output in
-                await client.stop(askpass: askpass, onOutput: output)
-            }
-            if serverRunning {
-                sheet = .error(ErrorInfo(title: String(localized: "The server didn’t stop", comment: "Title of an error sheet."),
-                                         message: String(localized: "It’s still running and your sites still open. Try again, or look at Show Details.", comment: "Message in an error sheet."),
-                                         details: result.details))
-            } else if !real.isEmpty {
-                banner = Banner(severity: .info, text: Phrases.liveAgain(real))
-            }
+        stopAllSharing()
+        let result = await runTask(step: String(localized: "Stopping the server…", comment: "Progress step shown while a change runs.")) { client, askpass, output in
+            await client.stop(askpass: askpass, onOutput: output)
         }
+        if serverRunning {
+            return ErrorInfo(title: String(localized: "The server didn’t stop", comment: "Title of an error sheet."),
+                             message: String(localized: "It’s still running and your sites still open. Try again, or look at Show Details.", comment: "Message in an error sheet."),
+                             details: result.details)
+        }
+        if !real.isEmpty { banner = Banner(severity: .info, text: Phrases.liveAgain(real)) }
+        return nil
     }
 
     func restart() {
         guard !isBusy, requireTrust(for: .restart) else { return }
+        Task { if let failure = await performRestart() { sheet = .error(failure) } }
+    }
+
+    func performRestart() async -> ErrorInfo? {
         let neededRepair = unroutedCount > 0
-        Task {
-            let result = await runTask(step: String(localized: "Restarting the server…", comment: "Progress step shown while a change runs.")) { client, askpass, output in
-                await client.restart(askpass: askpass, onOutput: output)
-            }
-            if !serverRunning {
-                sheet = .error(Self.startFailure(result))
-            } else if neededRepair, unroutedCount == 0 {
-                banner = Banner(severity: .ok, text: String(localized: "Repaired. Every address points at this Mac again.", comment: "Banner under the toolbar."))
-            } else if unroutedCount > 0 {
-                sheet = .error(ErrorInfo(title: String(localized: "Some addresses still aren’t pointing at this Mac", comment: "Title of an error sheet."),
-                                         message: String(localized: "The server restarted, but it couldn’t update where your addresses point. Try Repair again.", comment: "Message in an error sheet."),
-                                         details: result.details))
-            }
+        let result = await runTask(step: String(localized: "Restarting the server…", comment: "Progress step shown while a change runs.")) { client, askpass, output in
+            await client.restart(askpass: askpass, onOutput: output)
         }
+        if !serverRunning { return Self.startFailure(result) }
+        if neededRepair, unroutedCount == 0 {
+            banner = Banner(severity: .ok, text: String(localized: "Repaired. Every address points at this Mac again.", comment: "Banner under the toolbar."))
+        } else if unroutedCount > 0 {
+            return ErrorInfo(title: String(localized: "Some addresses still aren’t pointing at this Mac", comment: "Title of an error sheet."),
+                             message: String(localized: "The server restarted, but it couldn’t update where your addresses point. Try Repair again.", comment: "Message in an error sheet."),
+                             details: result.details)
+        }
+        return nil
     }
 
     func stopThenStart() {
@@ -793,91 +818,123 @@ final class AppModel {
 
     func submitAdd() {
         guard !isBusy, add.canSubmit(existing: addresses, activePHP: snapshot.activePHP),
-              let projectFolder = add.folder, let folder = add.siteFolder else { return }
+              add.folder != nil, add.siteFolder != nil else { return }
         guard requireTrust(for: .add) else { return }
-        let address = add.finalAddress
-        let includeWWW = add.offersWWW && add.includeWWW
-        let groupID = add.groupID
-        let installsTotalCMS = add.installTotalCMS && !add.skipsInstall
-        let composerMissing = installsTotalCMS && !(environment?.composerInstalled ?? false) && !fakeAdd
-        let steps = add.steps(composerMissing: composerMissing)
-        let step = steps[steps.count - 1]
+        let draft = add
+        let steps = addSteps(for: draft)
         add.steps = steps
         add.phase = .progress
         sheet = .add
         Task {
-            if installsTotalCMS {
-                guard await installTotalCMS(into: projectFolder, steps: steps, composerMissing: composerMissing) else { return }
-            }
-            let usedTotalCMS = add.installTotalCMS || add.totalCMSInstalled
-            let frontendUnbuilt = usedTotalCMS && add.tcms.layout == .root && add.tcms.frontend && !(environment?.nodeInstalled ?? true)
-            let result = await runTask(step: step, steps: steps) { client, askpass, output in
-                #if DEBUG
-                if UserDefaults.standard.bool(forKey: "PatchyDebugFakeAdd") {
-                    try? await Task.sleep(for: .seconds(3))
-                    return CommandResult(exitCode: 0, output: "")
-                }
-                #endif
-                return await client.addSite(address: address, folder: folder.path, includeWWW: includeWWW,
-                                            askpass: askpass, onOutput: output)
-            }
-            #if DEBUG
-            if UserDefaults.standard.bool(forKey: "PatchyDebugFakeAdd"), var fake = snapshot.sites.first {
-                // Pretend the site now exists, so the real success path runs without touching Patchy.
-                pauseRefreshForDebug = true
-                fake.address = address
-                snapshot.sites = (snapshot.sites + [fake]).sorted { $0.address < $1.address }
-            }
-            #endif
-            if sites.contains(where: { $0.address == address }) {
-                if let groupID { groups.assign(address, to: groupID) }
+            let outcome = await performAdd(draft, opensTotalCMS: true) { self.add.totalCMSInstalled = true }
+            switch outcome {
+            case .added(let address, let failure):
                 selection = address
                 revealSelection += 1
                 tab = .overview
                 filter = ""
                 add = AddDraft()
-                if serverRunning {
-                    sheet = nil
-                    if frontendUnbuilt {
-                        banner = Banner(severity: .ok, text: String(localized: "\(address) is ready. Total CMS’s frontend tools are installed but not built, because Node isn’t on this Mac. You can build them later.", comment: "Banner under the toolbar."), openAddress: address)
-                    } else {
-                        banner = Banner(severity: .ok, text: String(localized: "\(address) is ready. Its folder is \(folder.displayPath).", comment: "Banner under the toolbar."), openAddress: address)
-                    }
-                    // Total CMS's setup wizard runs the first time the site is opened.
-                    if usedTotalCMS, !fakeAdd, let site = site(address) { openInBrowser(site) }
-                } else {
-                    var failure = Self.startFailure(result)
-                    failure.title = String(localized: "\(address) was added, but the server isn’t running", comment: "Title of an error sheet.")
-                    sheet = .error(failure)
-                }
-            } else {
-                add.failedIndex = steps.count - 1
-                add.errorDetails = "$ patchy add \(address) \(folder.path)\n" + result.details
-                add.errorMessage = Self.addFailureMessage(code: result.errorCode)
-                add.needsSetup = result.errorCode == PatchyError.setupRequired
+                sheet = failure.map { .error($0) }
+            case .failed(let index, let message, let details, let needsSetup):
+                add.failedIndex = index
+                add.errorMessage = message
+                add.errorDetails = details
+                add.needsSetup = needsSetup
                 add.phase = .error
                 sheet = .add
             }
         }
     }
 
-    /// Installs Composer if needed, then Total CMS 3 into the empty project folder. Returns false
-    /// (with the sheet showing why) when either fails; no site is added then.
-    private func installTotalCMS(into folder: URL, steps: [String], composerMissing: Bool) async -> Bool {
-        guard let environment else { return false }
+    enum AddOutcome: Equatable {
+        /// The site exists. `failure` is set when the server isn't running afterwards.
+        case added(address: String, failure: ErrorInfo?)
+        /// Nothing was added; the sheet's error step shows this.
+        case failed(index: Int, message: String, details: String, needsSetup: Bool)
+    }
+
+    private func composerMissing(for draft: AddDraft) -> Bool {
+        draft.installTotalCMS && !draft.skipsInstall && !(environment?.composerInstalled ?? false) && !fakeAdd
+    }
+
+    func addSteps(for draft: AddDraft) -> [String] {
+        draft.steps(composerMissing: composerMissing(for: draft))
+    }
+
+    /// Adds the site a draft describes, installing Total CMS first when it asks for that.
+    /// `onTotalCMSInstalled` runs once the install worked, so a retry only adds the site.
+    func performAdd(_ draft: AddDraft, opensTotalCMS: Bool, onTotalCMSInstalled: @escaping () -> Void = {}) async -> AddOutcome {
+        guard let projectFolder = draft.folder, let folder = draft.siteFolder else {
+            return .failed(index: 0, message: Self.addFailureMessage(code: nil), details: "", needsSetup: false)
+        }
+        let address = draft.finalAddress
+        let includeWWW = draft.offersWWW && draft.includeWWW
+        let installsTotalCMS = draft.installTotalCMS && !draft.skipsInstall
+        let composerMissing = composerMissing(for: draft)
+        let steps = draft.steps(composerMissing: composerMissing)
+        let step = steps[steps.count - 1]
+        if installsTotalCMS {
+            if let failure = await installTotalCMS(into: projectFolder, options: draft.tcms, steps: steps, composerMissing: composerMissing) {
+                return failure
+            }
+            onTotalCMSInstalled()
+        }
+        let usedTotalCMS = draft.installTotalCMS || draft.totalCMSInstalled
+        let frontendUnbuilt = usedTotalCMS && draft.tcms.layout == .root && draft.tcms.frontend && !(environment?.nodeInstalled ?? true)
+        let result = await runTask(step: step, steps: steps) { client, askpass, output in
+            #if DEBUG
+            if UserDefaults.standard.bool(forKey: "PatchyDebugFakeAdd") {
+                try? await Task.sleep(for: .seconds(3))
+                return CommandResult(exitCode: 0, output: "")
+            }
+            #endif
+            return await client.addSite(address: address, folder: folder.path, includeWWW: includeWWW,
+                                        askpass: askpass, onOutput: output)
+        }
+        #if DEBUG
+        if UserDefaults.standard.bool(forKey: "PatchyDebugFakeAdd"), var fake = snapshot.sites.first {
+            // Pretend the site now exists, so the real success path runs without touching Patchy.
+            pauseRefreshForDebug = true
+            fake.address = address
+            snapshot.sites = (snapshot.sites + [fake]).sorted { $0.address < $1.address }
+        }
+        #endif
+        guard sites.contains(where: { $0.address == address }) else {
+            return .failed(index: steps.count - 1, message: Self.addFailureMessage(code: result.errorCode),
+                           details: "$ patchy add \(address) \(folder.path)\n" + result.details,
+                           needsSetup: result.errorCode == PatchyError.setupRequired)
+        }
+        if let groupID = draft.groupID { groups.assign(address, to: groupID) }
+        guard serverRunning else {
+            var failure = Self.startFailure(result)
+            failure.title = String(localized: "\(address) was added, but the server isn’t running", comment: "Title of an error sheet.")
+            return .added(address: address, failure: failure)
+        }
+        if frontendUnbuilt {
+            banner = Banner(severity: .ok, text: String(localized: "\(address) is ready. Total CMS’s frontend tools are installed but not built, because Node isn’t on this Mac. You can build them later.", comment: "Banner under the toolbar."), openAddress: address)
+        } else {
+            banner = Banner(severity: .ok, text: String(localized: "\(address) is ready. Its folder is \(folder.displayPath).", comment: "Banner under the toolbar."), openAddress: address)
+        }
+        // Total CMS's setup wizard runs the first time the site is opened.
+        if usedTotalCMS, opensTotalCMS, !fakeAdd, let site = site(address) { openInBrowser(site) }
+        return .added(address: address, failure: nil)
+    }
+
+    /// Installs Composer if needed, then Total CMS 3 into the empty project folder. Returns the
+    /// failure when either fails; no site is added then.
+    private func installTotalCMS(into folder: URL, options: TotalCMSOptions, steps: [String], composerMissing: Bool) async -> AddOutcome? {
+        guard let environment else { return .failed(index: 0, message: Self.addFailureMessage(code: nil), details: "", needsSetup: false) }
         let fake = fakeAdd
         if composerMissing {
             let result = await runTask(step: steps[0], steps: steps, refresh: false) { client, _, output in
                 await client.installComposer(onOutput: output)
             }
             guard environment.composerInstalled else {
-                failAdd(at: 0, message: String(localized: "Composer couldn’t be installed, so nothing was changed. Show Details has the exact message from Homebrew."),
-                        details: "$ brew install composer\n" + result.output)
-                return false
+                return .failed(index: 0, message: String(localized: "Composer couldn’t be installed, so nothing was changed. Show Details has the exact message from Homebrew."),
+                               details: "$ brew install composer\n" + result.output, needsSetup: false)
             }
         }
         let index = composerMissing ? 1 : 0
-        let options = add.tcms
         let command = ComposerCommand.createProject(folder: folder, options: options, php: snapshot.activePHP ?? "", in: environment)
         if !fake { ProjectFolder.removeFinderLeftovers(folder) }
         let result = await runTask(step: steps[index], steps: steps, refresh: false) { client, _, output in
@@ -888,21 +945,10 @@ final class AppModel {
             return await client.run(command, onOutput: output)
         }
         guard fake || options.installSucceeded(result, in: folder) else {
-            failAdd(at: index, message: String(localized: "Total CMS couldn’t be installed, so the site wasn’t added. The folder was left as it is so you can look inside; empty it or choose another before trying again."),
-                    details: command.displayLine + "\n" + result.output)
-            return false
+            return .failed(index: index, message: String(localized: "Total CMS couldn’t be installed, so the site wasn’t added. The folder was left as it is so you can look inside; empty it or choose another before trying again."),
+                           details: command.displayLine + "\n" + result.output, needsSetup: false)
         }
-        add.totalCMSInstalled = true
-        return true
-    }
-
-    private func failAdd(at index: Int, message: String, details: String) {
-        add.failedIndex = index
-        add.errorMessage = message
-        add.errorDetails = details
-        add.needsSetup = false
-        add.phase = .error
-        sheet = .add
+        return nil
     }
 
     /// Runs `patchy setup`, which Patchy 1.4.1+ requires before `add`, then adds the site again.
@@ -952,24 +998,31 @@ final class AppModel {
 
     func confirmRemove(_ address: String) {
         guard !isBusy, requireTrust(for: .remove(address)) else { return }
-        stopSharing(address)
         sheet = nil
         let index = sites.firstIndex { $0.address == address } ?? 0
         Task {
-            let result = await runTask(step: String(localized: "Removing \(address)…", comment: "Progress step shown while a change runs.")) { client, askpass, output in
-                await client.removeSites([address], askpass: askpass, onOutput: output)
-            }
-            if sites.contains(where: { $0.address == address }) {
-                sheet = .error(ErrorInfo(title: String(localized: "Couldn’t remove \(address)", comment: "Title of an error sheet."),
-                                         message: String(localized: "The site is still set up exactly as it was. Show Details has the exact message from Patchy.", comment: "Message in an error sheet."),
-                                         details: result.details))
+            if let failure = await performRemove(address) {
+                sheet = .error(failure)
             } else {
-                groups.remove(address)
                 selection = sites.isEmpty ? nil : sites[min(index, sites.count - 1)].address
                 tab = .overview
-                banner = Banner(severity: .ok, text: String(localized: "\(address) was removed. Its folder is still in place.", comment: "Banner under the toolbar."))
             }
         }
+    }
+
+    func performRemove(_ address: String) async -> ErrorInfo? {
+        stopSharing(address)
+        let result = await runTask(step: String(localized: "Removing \(address)…", comment: "Progress step shown while a change runs.")) { client, askpass, output in
+            await client.removeSites([address], askpass: askpass, onOutput: output)
+        }
+        if sites.contains(where: { $0.address == address }) {
+            return ErrorInfo(title: String(localized: "Couldn’t remove \(address)", comment: "Title of an error sheet."),
+                             message: String(localized: "The site is still set up exactly as it was. Show Details has the exact message from Patchy.", comment: "Message in an error sheet."),
+                             details: result.details)
+        }
+        groups.remove(address)
+        banner = Banner(severity: .ok, text: String(localized: "\(address) was removed. Its folder is still in place.", comment: "Banner under the toolbar."))
+        return nil
     }
 
     func openFolderEdit() {
@@ -981,31 +1034,35 @@ final class AppModel {
     func saveFolder(for address: String, path: String) {
         guard !isBusy else { return }
         // Patchy restarts only a running server, and only the restart touches routing.
-        let restart = serverRunning
-        if restart, !requireTrust(for: .folder(address: address, path: path)) { return }
+        if serverRunning, !requireTrust(for: .folder(address: address, path: path)) { return }
         sheet = nil
-        Task {
-            let result = await runTask(step: String(localized: "Pointing \(address) at the new folder…", comment: "Progress step shown while a change runs.")) { client, askpass, output in
-                await client.changeFolder(of: address, to: path, askpass: askpass, onOutput: output)
-            }
-            let display = (path as NSString).abbreviatingWithTildeInPath
-            if sites.first(where: { $0.address == address })?.folder == path {
-                if restart, !serverRunning {
-                    var failure = Self.startFailure(result)
-                    failure.title = String(localized: "The folder changed, but the server isn’t running", comment: "Title of an error sheet.")
-                    sheet = .error(failure)
-                } else {
-                    banner = Banner(severity: .ok, text: String(localized: "\(address) now serves files from \(display).", comment: "Banner under the toolbar."))
-                }
-            } else {
-                sheet = .error(ErrorInfo(title: String(localized: "Couldn’t change the folder for \(address)", comment: "Title of an error sheet."),
-                                         message: String(localized: "The setup check found a problem, so the site still uses its previous folder. Nothing else changed.", comment: "Message in an error sheet."),
-                                         details: result.details))
-            }
-        }
+        Task { if let failure = await performChangeFolder(of: address, to: path) { sheet = .error(failure) } }
     }
 
-    // MARK: Certificates and PHP
+    /// Whether changing a site's folder needs password-free mode: only the restart touches routing.
+    var folderChangeTouchesRouting: Bool { serverRunning }
+
+    func performChangeFolder(of address: String, to path: String) async -> ErrorInfo? {
+        let restart = serverRunning
+        let result = await runTask(step: String(localized: "Pointing \(address) at the new folder…", comment: "Progress step shown while a change runs.")) { client, askpass, output in
+            await client.changeFolder(of: address, to: path, askpass: askpass, onOutput: output)
+        }
+        let display = (path as NSString).abbreviatingWithTildeInPath
+        guard sites.first(where: { $0.address == address })?.folder == path else {
+            return ErrorInfo(title: String(localized: "Couldn’t change the folder for \(address)", comment: "Title of an error sheet."),
+                             message: String(localized: "The setup check found a problem, so the site still uses its previous folder. Nothing else changed.", comment: "Message in an error sheet."),
+                             details: result.details)
+        }
+        if restart, !serverRunning {
+            var failure = Self.startFailure(result)
+            failure.title = String(localized: "The folder changed, but the server isn’t running", comment: "Title of an error sheet.")
+            return failure
+        }
+        banner = Banner(severity: .ok, text: String(localized: "\(address) now serves files from \(display).", comment: "Banner under the toolbar."))
+        return nil
+    }
+
+    // MARK: Certificates and PHP    // MARK: Certificates and PHP
 
     func askRefreshCertificates() {
         guard !isBusy else { return }
@@ -1016,36 +1073,44 @@ final class AppModel {
     func refreshCertificates() {
         guard !isBusy else { return }
         sheet = nil
+        Task { if let failure = await performRefreshCertificates() { sheet = .error(failure) } }
+    }
+
+    func performRefreshCertificates() async -> ErrorInfo? {
         let count = sites.count
-        Task {
-            let result = await runTask(step: Phrases.makingCertificates(siteCount: count)) { client, askpass, output in
-                await client.refreshCertificates(askpass: askpass, onOutput: output)
-            }
-            if sites.contains(where: { status(of: $0).certificateNeedsRefresh }) || !result.succeeded {
-                sheet = .error(ErrorInfo(title: String(localized: "Couldn’t refresh certificates", comment: "Title of an error sheet."),
-                                         message: String(localized: "Some sites may still show a browser warning. If you cancelled a password prompt, try again and enter your Mac password.", comment: "Message in an error sheet."),
-                                         details: result.details))
-            } else {
-                banner = Banner(severity: .ok, text: String(localized: "Certificates refreshed. If a browser still shows a warning, quit and reopen it.", comment: "Banner under the toolbar."))
-            }
+        let result = await runTask(step: Phrases.makingCertificates(siteCount: count)) { client, askpass, output in
+            await client.refreshCertificates(askpass: askpass, onOutput: output)
         }
+        if sites.contains(where: { status(of: $0).certificateNeedsRefresh }) || !result.succeeded {
+            return ErrorInfo(title: String(localized: "Couldn’t refresh certificates", comment: "Title of an error sheet."),
+                             message: String(localized: "Some sites may still show a browser warning. If you cancelled a password prompt, try again and enter your Mac password.", comment: "Message in an error sheet."),
+                             details: result.details)
+        }
+        banner = Banner(severity: .ok, text: String(localized: "Certificates refreshed. If a browser still shows a warning, quit and reopen it.", comment: "Banner under the toolbar."))
+        return nil
     }
 
     func switchPHP(to version: String) {
         guard !isBusy, version != snapshot.activePHP else { return }
         Task {
-            let result = await runTask(step: String(localized: "Switching every site to PHP \(version)…", comment: "Progress step shown while a change runs.")) { client, askpass, output in
-                await client.switchPHP(to: version, askpass: askpass, onOutput: output)
-            }
-            if snapshot.activePHP == version, serverRunning {
-                banner = Banner(severity: .ok, text: String(localized: "Every site now runs on PHP \(version).", comment: "Banner under the toolbar."))
-            } else {
+            if let failure = await performSwitchPHP(to: version) {
                 openMainWindow?()
-                sheet = .error(ErrorInfo(title: String(localized: "Couldn’t switch to PHP \(version)", comment: "Title of an error sheet."),
-                                         message: snapshot.activePHP.map { String(localized: "Your sites are running on PHP \($0).") } ?? String(localized: "Show Details has the exact message from Patchy."),
-                                         details: result.details))
+                sheet = .error(failure)
             }
         }
+    }
+
+    func performSwitchPHP(to version: String) async -> ErrorInfo? {
+        let result = await runTask(step: String(localized: "Switching every site to PHP \(version)…", comment: "Progress step shown while a change runs.")) { client, askpass, output in
+            await client.switchPHP(to: version, askpass: askpass, onOutput: output)
+        }
+        if snapshot.activePHP == version, serverRunning {
+            banner = Banner(severity: .ok, text: String(localized: "Every site now runs on PHP \(version).", comment: "Banner under the toolbar."))
+            return nil
+        }
+        return ErrorInfo(title: String(localized: "Couldn’t switch to PHP \(version)", comment: "Title of an error sheet."),
+                         message: snapshot.activePHP.map { String(localized: "Your sites are running on PHP \($0).") } ?? String(localized: "Show Details has the exact message from Patchy."),
+                         details: result.details)
     }
 
     // MARK: Sharing
@@ -1354,18 +1419,30 @@ final class AppModel {
     func installCloudflared(thenShare address: String, mode: ShareMode) {
         guard !isBusy else { return }
         Task {
-            let result = await runTask(step: String(localized: "Installing cloudflared…", comment: "Progress step shown while a change runs.")) { client, _, output in
-                await client.installCloudflared(onOutput: output)
-            }
-            guard snapshot.cloudflaredInstalled else {
-                sheet = .error(ErrorInfo(title: String(localized: "Couldn’t install cloudflared", comment: "Title of an error sheet."),
-                                         message: String(localized: "Nothing was changed. Show Details has the exact message from Homebrew.", comment: "Message in an error sheet."),
-                                         details: result.output))
+            if let failure = await performInstallCloudflared() {
+                sheet = .error(failure)
                 return
             }
             sheet = nil
             if let site = site(address) { share(site, mode: mode) }
         }
+    }
+
+    func performInstallCloudflared() async -> ErrorInfo? {
+        let result = await runTask(step: String(localized: "Installing cloudflared…", comment: "Progress step shown while a change runs.")) { client, _, output in
+            await client.installCloudflared(onOutput: output)
+        }
+        guard snapshot.cloudflaredInstalled else {
+            return ErrorInfo(title: String(localized: "Couldn’t install cloudflared", comment: "Title of an error sheet."),
+                             message: String(localized: "Nothing was changed. Show Details has the exact message from Homebrew.", comment: "Message in an error sheet."),
+                             details: result.output)
+        }
+        return nil
+    }
+
+    /// The kind of link a site's share is making, or made before it failed.
+    func shareMode(for address: String) -> ShareMode? {
+        shareSessions[address]?.mode ?? failedShareModes[address]
     }
 
     // MARK: Composer sites

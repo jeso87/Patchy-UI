@@ -15,6 +15,8 @@ struct SettingsView: View {
                 .tabItem { Label("Certificates", systemImage: "lock") }
             TrustSettings()
                 .tabItem { Label("Password-Free", systemImage: "key") }
+            RemoteSettings()
+                .tabItem { Label("Remote", systemImage: "iphone") }
         }
         .frame(width: 500)
     }
