@@ -98,6 +98,22 @@ targets:
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         CODE_SIGN_STYLE: Automatic
         DEVELOPMENT_TEAM: LY424U3HLD
+  # Drives the real Patchy Remote app in the Simulator against a live Debug Patchy UI (see the test file).
+  PatchyRemoteUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - PatchyRemoteUITests
+    dependencies:
+      - target: Patchy Remote
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.87dash.PatchyRemoteUITests
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_VERSION: "5.0"
+        TEST_TARGET_NAME: Patchy Remote
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: LY424U3HLD
   PatchyUITests:
     type: bundle.unit-test
     platform: macOS
@@ -122,8 +138,12 @@ schemes:
     build:
       targets:
         Patchy Remote: all
+        PatchyRemoteUITests: [test]
     run:
       config: Debug
+    test:
+      config: Debug
+      targets: [PatchyRemoteUITests]
     archive:
       config: Release
   Patchy UI:
