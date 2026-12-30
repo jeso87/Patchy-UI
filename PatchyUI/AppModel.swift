@@ -1207,9 +1207,17 @@ final class AppModel {
         Task { [weak self] in
             try? await Task.sleep(for: .seconds(delay))
             guard let self, self.restoreAttempts[address] != nil, self.shareSessions[address] == nil else { return }
-            guard let site = self.site(address), self.serverRunning else {
+            // Read Patchy again and repeat the restore check, so a retry never shares a site
+            // that's gone, or on a domain other than the one it was saved with.
+            await self.refresh()
+            guard self.restoreAttempts[address] != nil, self.shareSessions[address] == nil else { return }
+            let decision = self.savedShares[address].map {
+                ShareRestore.decision(for: $0, snapshot: self.snapshot, domain: self.sharingDomain)
+            }
+            guard decision == .start, let site = self.site(address) else {
                 self.restoreAttempts[address] = nil
                 self.shares[address] = nil
+                if decision == .forget { self.saveShare(address, nil) }
                 return
             }
             self.share(site, mode: mode)
