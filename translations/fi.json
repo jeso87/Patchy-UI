@@ -537,5 +537,8 @@
   "Unpair": "Poista pari",
   "Use a folder name without slashes that doesn’t start with a dot.": "Käytä kansion nimeä, jossa ei ole vinoviivoja ja joka ei ala pisteellä.",
   "Patchy Remote can’t use that folder. Choose one inside your home folder, other than the home folder itself, Library or a hidden folder.": "Patchy Remote ei voi käyttää kansiota. Valitse kansio kotikansiosi sisältä, mutta älä itse kotikansiota, Kirjastoa tai kätkettyä kansiota.",
-  "Installing Total CMS is turned off in Patchy UI’s Settings on the Mac.": "Total CMS:n asentaminen on poistettu käytöstä Macin Patchy UI:n asetuksissa."
+  "Installing Total CMS is turned off in Patchy UI’s Settings on the Mac.": "Total CMS:n asentaminen on poistettu käytöstä Macin Patchy UI:n asetuksissa.",
+  "Start the server first, so Patchy UI knows which PHP to set up.": "Käynnistä ensin palvelin, jotta Patchy UI tietää, mikä PHP otetaan käyttöön.",
+  "That group isn’t on the Mac anymore.": "Ryhmä ei ole enää Macissa.",
+  "This site has no Composer project to update.": "Tällä sivustolla ei ole päivitettävää Composer-projektia."
 }

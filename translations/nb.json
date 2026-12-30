@@ -537,5 +537,8 @@
   "Unpair": "Fjern paring",
   "Use a folder name without slashes that doesn’t start with a dot.": "Bruk et mappenavn uten skråstreker som ikke begynner med et punktum.",
   "Patchy Remote can’t use that folder. Choose one inside your home folder, other than the home folder itself, Library or a hidden folder.": "Patchy Remote kan ikke bruke den mappen. Velg en mappe i hjemmemappen din, men ikke selve hjemmemappen, Bibliotek eller en skjult mappe.",
-  "Installing Total CMS is turned off in Patchy UI’s Settings on the Mac.": "Installering av Total CMS er slått av i innstillingene i Patchy UI på Macen."
+  "Installing Total CMS is turned off in Patchy UI’s Settings on the Mac.": "Installering av Total CMS er slått av i innstillingene i Patchy UI på Macen.",
+  "Start the server first, so Patchy UI knows which PHP to set up.": "Start serveren først, så Patchy UI vet hvilken PHP som skal konfigureres.",
+  "That group isn’t on the Mac anymore.": "Den gruppen er ikke lenger på Macen.",
+  "This site has no Composer project to update.": "Dette nettstedet har ikke noe Composer-prosjekt å oppdatere."
 }

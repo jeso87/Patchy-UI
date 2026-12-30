@@ -537,5 +537,8 @@
   "Unpair": "لغو جفت‌سازی",
   "Use a folder name without slashes that doesn’t start with a dot.": "از نام پوشه‌ای بدون خط مورب استفاده کنید که با نقطه شروع نشود.",
   "Patchy Remote can’t use that folder. Choose one inside your home folder, other than the home folder itself, Library or a hidden folder.": "‏Patchy Remote نمی‌تواند از آن پوشه استفاده کند. پوشه‌ای داخل پوشهٔ خانگی خود انتخاب کنید، به‌جز خود پوشهٔ خانگی، Library یا یک پوشهٔ پنهان.",
-  "Installing Total CMS is turned off in Patchy UI’s Settings on the Mac.": "نصب Total CMS در تنظیمات Patchy UI روی Mac خاموش است."
+  "Installing Total CMS is turned off in Patchy UI’s Settings on the Mac.": "نصب Total CMS در تنظیمات Patchy UI روی Mac خاموش است.",
+  "Start the server first, so Patchy UI knows which PHP to set up.": "اول سرور را روشن کنید تا Patchy UI بداند کدام PHP را راه‌اندازی کند.",
+  "That group isn’t on the Mac anymore.": "آن گروه دیگر روی Mac نیست.",
+  "This site has no Composer project to update.": "این سایت پروژهٔ Composerی برای به‌روزرسانی ندارد."
 }

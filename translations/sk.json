@@ -554,5 +554,8 @@
   "Unpair": "Zrušiť spárovanie",
   "Use a folder name without slashes that doesn’t start with a dot.": "Použite názov priečinka bez lomiek, ktorý nezačína bodkou.",
   "Patchy Remote can’t use that folder. Choose one inside your home folder, other than the home folder itself, Library or a hidden folder.": "Patchy Remote tento priečinok nemôže použiť. Vyberte priečinok vo svojom domovskom priečinku, ale nie samotný domovský priečinok, Knižnicu ani skrytý priečinok.",
-  "Installing Total CMS is turned off in Patchy UI’s Settings on the Mac.": "Inštalácia Total CMS je v nastaveniach Patchy UI na Macu vypnutá."
+  "Installing Total CMS is turned off in Patchy UI’s Settings on the Mac.": "Inštalácia Total CMS je v nastaveniach Patchy UI na Macu vypnutá.",
+  "Start the server first, so Patchy UI knows which PHP to set up.": "Najprv spustite server, aby Patchy UI vedelo, ktoré PHP nastaviť.",
+  "That group isn’t on the Mac anymore.": "Táto skupina už na Macu nie je.",
+  "This site has no Composer project to update.": "Tento web nemá žiadny projekt Composer na aktualizáciu."
 }

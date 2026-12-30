@@ -11,6 +11,12 @@ struct SiteView: View {
     let address: String
     @State private var confirmRemove = false
     @State private var copied: String?
+    @State private var groupPrompt: GroupPrompt?
+    @State private var confirmComposer = false
+    @State private var confirmImages = false
+    /// Which long change this screen started, so its row shows progress while the Mac is busy.
+    @State private var running: String?
+    @State private var openLog: RemoteLogKind?
 
     var body: some View {
         Group {
@@ -33,6 +39,7 @@ struct SiteView: View {
     }
 
     @ViewBuilder private func content(_ site: RemoteSite, state: RemoteState) -> some View {
+        ScrollViewReader { proxy in
         List {
             Section {
                 header(site)
@@ -61,6 +68,26 @@ struct SiteView: View {
                 Section("Shared") { shareCard(site, share: share) }
             }
 
+            if site.errorsToday != nil || site.visitsToday != nil {
+                Section("Today") {
+                    EmptyView().id("today")
+                    if let errors = site.errorsToday {
+                        NavigationLink { LogView(link: link, address: site.address, kind: .errors) } label: {
+                            LabeledContent("Errors") {
+                                Text(verbatim: TodayCopy.errors(errors))
+                                    .foregroundStyle(errors > 0 ? RemoteTheme.red : .secondary)
+                                    .fontWeight(errors > 0 ? .medium : .regular)
+                            }
+                        }
+                    }
+                    if let visits = site.visitsToday {
+                        NavigationLink { LogView(link: link, address: site.address, kind: .visits) } label: {
+                            LabeledContent("Visits") { Text(verbatim: TodayCopy.visits(visits)) }
+                        }
+                    }
+                }
+            }
+
             Section {
                 VStack(alignment: .leading, spacing: 6) {
                     Text("Folder").font(.subheadline).foregroundStyle(.secondary)
@@ -80,6 +107,47 @@ struct SiteView: View {
                     .disabled(waiting)
             }
 
+            Section {
+                Menu {
+                    MoveToGroupItems(link: link, address: site.address, prompt: $groupPrompt)
+                } label: {
+                    LabeledContent("Group") {
+                        Text(verbatim: state.groups.first { $0.sites.contains(site.address) }?.name ?? String(localized: "None"))
+                    }
+                }
+                .tint(.primary)
+                .disabled(link.status != .connected)
+            }
+
+            if site.composerAction != nil || site.imagesText != nil {
+                Section {
+                    if let action = site.composerAction {
+                        Button { confirmComposer = true } label: {
+                            progressLabel(action, systemImage: "shippingbox", key: "composer", state: state)
+                        }
+                        .disabled(waiting)
+                    }
+                    if let images = site.imagesText {
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text("Images").font(.subheadline).foregroundStyle(.secondary)
+                            Text(verbatim: images)
+                            if site.offersFasterImages == true {
+                                Text("With libvips, Total CMS resizes photos several times faster and can make JPEG XL images. Setting it up takes a minute and restarts the server.")
+                                    .font(.footnote)
+                                    .foregroundStyle(.secondary)
+                            }
+                        }
+                        .padding(.vertical, 2)
+                        if site.offersFasterImages == true {
+                            Button { confirmImages = true } label: {
+                                progressLabel(String(localized: "Set Up Faster Images"), systemImage: "photo.stack", key: "images", state: state)
+                            }
+                            .disabled(waiting)
+                        }
+                    }
+                }
+            }
+
             if site.isRealAddress {
                 Section {
                     Label {
@@ -95,6 +163,40 @@ struct SiteView: View {
             }
         }
         .listStyle(.insetGrouped)
+        .task {
+            guard store.isDemo, UserDefaults.standard.string(forKey: "PatchyRemoteDemoScreen") == "sitebottom" else { return }
+            try? await Task.sleep(for: .milliseconds(400))
+            proxy.scrollTo("today", anchor: .top)
+        }
+        }
+        .groupPrompt($groupPrompt, link: link)
+        .navigationDestination(item: $openLog) { kind in
+            LogView(link: link, address: site.address, kind: kind)
+        }
+        .onAppear {
+            guard store.isDemo, openLog == nil else { return }
+            switch UserDefaults.standard.string(forKey: "PatchyRemoteDemoScreen") {
+            case "errors": openLog = .errors
+            case "visits": openLog = .visits
+            case "sitegroup": groupPrompt = .new(sites: [site.address])
+            default: break
+            }
+        }
+        .confirmationDialog(Text(verbatim: site.composerAction.map { "\($0)?" } ?? ""), isPresented: $confirmComposer, titleVisibility: .visible) {
+            Button(site.composerAction ?? "") {
+                run(.updateComposer(address: site.address), key: "composer",
+                    failure: String(localized: "Couldn’t update \(site.address)"))
+            }
+        } message: {
+            Text(verbatim: String(localized: "Your Mac runs Composer for \(site.address) with the server’s PHP and updates its packages. This can take a few minutes."))
+        }
+        .confirmationDialog("Set up faster images?", isPresented: $confirmImages, titleVisibility: .visible) {
+            Button("Set Up Faster Images") {
+                run(.setUpFasterImages, key: "images", failure: String(localized: "Couldn’t set up faster images"))
+            }
+        } message: {
+            Text("Setting it up takes a minute and restarts the server. Shared links keep working.")
+        }
         .confirmationDialog(Text(verbatim: String(localized: "Remove \(site.address)?")), isPresented: $confirmRemove, titleVisibility: .visible) {
             Button("Remove Site", role: .destructive) {
                 Task {
@@ -105,6 +207,26 @@ struct SiteView: View {
             }
         } message: {
             Text(removeMessage(site))
+        }
+    }
+
+    /// A button title that shows the Mac's progress text while this screen's change runs.
+    @ViewBuilder private func progressLabel(_ title: String, systemImage: String, key: String, state: RemoteState) -> some View {
+        if running == key {
+            HStack(spacing: 10) {
+                ProgressView()
+                Text(verbatim: state.busy ?? title).foregroundStyle(.secondary)
+            }
+        } else {
+            Label { Text(verbatim: title) } icon: { Image(systemName: systemImage) }
+        }
+    }
+
+    private func run(_ command: RemoteCommand, key: String, failure: String) {
+        running = key
+        Task {
+            await store.run(command, on: link, failureTitle: failure)
+            running = nil
         }
     }
 

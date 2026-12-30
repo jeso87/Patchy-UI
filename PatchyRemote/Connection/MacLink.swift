@@ -38,6 +38,13 @@ extension MacLink {
         return listing
     }
 
+    func readLog(_ address: String, kind: RemoteLogKind, lines: Int = 300) async throws -> RemoteLog {
+        guard case .log(let log) = try await perform(.readLog(address: address, kind: kind, lines: lines)) else {
+            throw RemoteFailure(code: .failed, message: String(localized: "Your Mac sent an answer Patchy Remote didn’t expect. Try again."))
+        }
+        return log
+    }
+
     /// The name the screens use: the one the Mac reports, else the one saved when pairing.
     var displayName: String { state?.macName ?? mac.macName }
 }

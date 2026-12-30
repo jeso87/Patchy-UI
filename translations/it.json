@@ -537,5 +537,8 @@
   "Unpair": "Rimuovi abbinamento",
   "Use a folder name without slashes that doesn’t start with a dot.": "Usa un nome di cartella senza barre che non inizi con un punto.",
   "Patchy Remote can’t use that folder. Choose one inside your home folder, other than the home folder itself, Library or a hidden folder.": "Patchy Remote non può usare quella cartella. Scegline una nella tua cartella Inizio, ma non la cartella Inizio stessa, Libreria o una cartella nascosta.",
-  "Installing Total CMS is turned off in Patchy UI’s Settings on the Mac.": "L’installazione di Total CMS è disattivata nelle impostazioni di Patchy UI sul Mac."
+  "Installing Total CMS is turned off in Patchy UI’s Settings on the Mac.": "L’installazione di Total CMS è disattivata nelle impostazioni di Patchy UI sul Mac.",
+  "Start the server first, so Patchy UI knows which PHP to set up.": "Avvia prima il server, così Patchy UI sa quale PHP configurare.",
+  "That group isn’t on the Mac anymore.": "Quel gruppo non è più sul Mac.",
+  "This site has no Composer project to update.": "Questo sito non ha un progetto Composer da aggiornare."
 }

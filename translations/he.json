@@ -554,5 +554,8 @@
   "Unpair": "ביטול צימוד",
   "Use a folder name without slashes that doesn’t start with a dot.": "יש להשתמש בשם תיקיה בלי לוכסנים שלא מתחיל בנקודה.",
   "Patchy Remote can’t use that folder. Choose one inside your home folder, other than the home folder itself, Library or a hidden folder.": "‏Patchy Remote לא יכול להשתמש בתיקיה הזו. יש לבחור תיקיה בתוך תיקיית הבית שלך, שאינה תיקיית הבית עצמה, ״ספריה״ או תיקיה מוסתרת.",
-  "Installing Total CMS is turned off in Patchy UI’s Settings on the Mac.": "ההתקנה של Total CMS כבויה בהגדרות של Patchy UI ב-Mac."
+  "Installing Total CMS is turned off in Patchy UI’s Settings on the Mac.": "ההתקנה של Total CMS כבויה בהגדרות של Patchy UI ב-Mac.",
+  "Start the server first, so Patchy UI knows which PHP to set up.": "יש להפעיל קודם את השרת, כדי ש-Patchy UI יידע איזה PHP להגדיר.",
+  "That group isn’t on the Mac anymore.": "הקבוצה הזו כבר לא נמצאת ב-Mac.",
+  "This site has no Composer project to update.": "לאתר הזה אין פרויקט Composer לעדכון."
 }

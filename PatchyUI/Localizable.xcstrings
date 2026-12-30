@@ -61346,6 +61346,348 @@
           "stringUnit" : { "state" : "translated", "value" : "Mac上Patchy UI的設定中已關閉安裝Total CMS。" }
         }
       }
+    },
+    "Start the server first, so Patchy UI knows which PHP to set up." : {
+      "comment" : "Patchy Remote: shown on the phone when Set Up Faster Images can’t tell the server’s PHP.",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : { "state" : "translated", "value" : "Start the server first, so Patchy UI knows which PHP to set up." }
+        },
+        "ar" : {
+          "stringUnit" : { "state" : "translated", "value" : "شغّل الخادم أولًا ليعرف Patchy UI أي إصدار PHP يُعِدّ." }
+        },
+        "ca" : {
+          "stringUnit" : { "state" : "translated", "value" : "Inicia primer el servidor perquè Patchy UI sàpiga quin PHP ha de configurar." }
+        },
+        "cs" : {
+          "stringUnit" : { "state" : "translated", "value" : "Nejdřív spusťte server, aby Patchy UI vědělo, které PHP nastavit." }
+        },
+        "da" : {
+          "stringUnit" : { "state" : "translated", "value" : "Start serveren først, så Patchy UI ved, hvilken PHP der skal konfigureres." }
+        },
+        "de" : {
+          "stringUnit" : { "state" : "translated", "value" : "Starte zuerst den Server, damit Patchy UI weiß, welches PHP eingerichtet werden soll." }
+        },
+        "el" : {
+          "stringUnit" : { "state" : "translated", "value" : "Ξεκινήστε πρώτα τον διακομιστή, ώστε το Patchy UI να ξέρει ποια PHP να ρυθμίσει." }
+        },
+        "es" : {
+          "stringUnit" : { "state" : "translated", "value" : "Inicia primero el servidor para que Patchy UI sepa qué PHP configurar." }
+        },
+        "fa" : {
+          "stringUnit" : { "state" : "translated", "value" : "اول سرور را روشن کنید تا Patchy UI بداند کدام PHP را راه‌اندازی کند." }
+        },
+        "fi" : {
+          "stringUnit" : { "state" : "translated", "value" : "Käynnistä ensin palvelin, jotta Patchy UI tietää, mikä PHP otetaan käyttöön." }
+        },
+        "fr" : {
+          "stringUnit" : { "state" : "translated", "value" : "Démarrez d’abord le serveur, pour que Patchy UI sache quel PHP configurer." }
+        },
+        "he" : {
+          "stringUnit" : { "state" : "translated", "value" : "יש להפעיל קודם את השרת, כדי ש-Patchy UI יידע איזה PHP להגדיר." }
+        },
+        "hr" : {
+          "stringUnit" : { "state" : "translated", "value" : "Najprije pokrenite poslužitelj kako bi Patchy UI znao koji PHP treba postaviti." }
+        },
+        "hu" : {
+          "stringUnit" : { "state" : "translated", "value" : "Előbb indítsa el a szervert, hogy a Patchy UI tudja, melyik PHP-t kell beállítania." }
+        },
+        "is" : {
+          "stringUnit" : { "state" : "translated", "value" : "Ræstu vefþjóninn fyrst, svo Patchy UI viti hvaða PHP á að setja upp." }
+        },
+        "it" : {
+          "stringUnit" : { "state" : "translated", "value" : "Avvia prima il server, così Patchy UI sa quale PHP configurare." }
+        },
+        "ja" : {
+          "stringUnit" : { "state" : "translated", "value" : "どのPHPを設定するかPatchy UIが判断できるよう、先にサーバを起動してください。" }
+        },
+        "ko" : {
+          "stringUnit" : { "state" : "translated", "value" : "Patchy UI가 설정할 PHP를 알 수 있도록 먼저 서버를 시작하십시오." }
+        },
+        "nb" : {
+          "stringUnit" : { "state" : "translated", "value" : "Start serveren først, så Patchy UI vet hvilken PHP som skal konfigureres." }
+        },
+        "nl" : {
+          "stringUnit" : { "state" : "translated", "value" : "Start eerst de server, zodat Patchy UI weet welke PHP moet worden ingesteld." }
+        },
+        "nn" : {
+          "stringUnit" : { "state" : "translated", "value" : "Start serveren først, så Patchy UI veit kva PHP som skal setjast opp." }
+        },
+        "pl" : {
+          "stringUnit" : { "state" : "translated", "value" : "Najpierw uruchom serwer, aby Patchy UI wiedziało, które PHP skonfigurować." }
+        },
+        "pt-BR" : {
+          "stringUnit" : { "state" : "translated", "value" : "Inicie o servidor primeiro, para o Patchy UI saber qual PHP configurar." }
+        },
+        "pt-PT" : {
+          "stringUnit" : { "state" : "translated", "value" : "Inicie primeiro o servidor, para o Patchy UI saber que PHP configurar." }
+        },
+        "ro" : {
+          "stringUnit" : { "state" : "translated", "value" : "Porniți mai întâi serverul, ca Patchy UI să știe ce PHP să configureze." }
+        },
+        "ru" : {
+          "stringUnit" : { "state" : "translated", "value" : "Сначала запустите сервер, чтобы Patchy UI знал, какой PHP настраивать." }
+        },
+        "sk" : {
+          "stringUnit" : { "state" : "translated", "value" : "Najprv spustite server, aby Patchy UI vedelo, ktoré PHP nastaviť." }
+        },
+        "sl" : {
+          "stringUnit" : { "state" : "translated", "value" : "Najprej zaženite strežnik, da Patchy UI ve, kateri PHP naj nastavi." }
+        },
+        "sv" : {
+          "stringUnit" : { "state" : "translated", "value" : "Starta servern först, så att Patchy UI vet vilken PHP som ska ställas in." }
+        },
+        "th" : {
+          "stringUnit" : { "state" : "translated", "value" : "เริ่มเซิร์ฟเวอร์ก่อน เพื่อให้ Patchy UI รู้ว่าต้องตั้งค่า PHP ตัวไหน" }
+        },
+        "tr" : {
+          "stringUnit" : { "state" : "translated", "value" : "Patchy UI’ın hangi PHP’yi ayarlayacağını bilmesi için önce sunucuyu başlatın." }
+        },
+        "uk" : {
+          "stringUnit" : { "state" : "translated", "value" : "Спочатку запустіть сервер, щоб Patchy UI знав, який PHP налаштовувати." }
+        },
+        "vi" : {
+          "stringUnit" : { "state" : "translated", "value" : "Hãy khởi động máy chủ trước để Patchy UI biết cần thiết lập PHP nào." }
+        },
+        "zh-HK" : {
+          "stringUnit" : { "state" : "translated", "value" : "請先啟動伺服器，讓Patchy UI知道要設定哪個PHP。" }
+        },
+        "zh-Hans" : {
+          "stringUnit" : { "state" : "translated", "value" : "请先启动服务器，以便 Patchy UI 知道要设置哪个 PHP。" }
+        },
+        "zh-Hant" : {
+          "stringUnit" : { "state" : "translated", "value" : "請先啟動伺服器，讓Patchy UI知道要設定哪個PHP。" }
+        }
+      }
+    },
+    "That group isn’t on the Mac anymore." : {
+      "comment" : "Patchy Remote: shown on the phone when a group it named was deleted on the Mac.",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : { "state" : "translated", "value" : "That group isn’t on the Mac anymore." }
+        },
+        "ar" : {
+          "stringUnit" : { "state" : "translated", "value" : "لم تعد هذه المجموعة موجودة على جهاز Mac." }
+        },
+        "ca" : {
+          "stringUnit" : { "state" : "translated", "value" : "Aquest grup ja no és al Mac." }
+        },
+        "cs" : {
+          "stringUnit" : { "state" : "translated", "value" : "Tato skupina už na Macu není." }
+        },
+        "da" : {
+          "stringUnit" : { "state" : "translated", "value" : "Den gruppe er ikke længere på Mac'en." }
+        },
+        "de" : {
+          "stringUnit" : { "state" : "translated", "value" : "Diese Gruppe ist nicht mehr auf dem Mac." }
+        },
+        "el" : {
+          "stringUnit" : { "state" : "translated", "value" : "Αυτή η ομάδα δεν υπάρχει πια στο Mac." }
+        },
+        "es" : {
+          "stringUnit" : { "state" : "translated", "value" : "Ese grupo ya no está en el Mac." }
+        },
+        "fa" : {
+          "stringUnit" : { "state" : "translated", "value" : "آن گروه دیگر روی Mac نیست." }
+        },
+        "fi" : {
+          "stringUnit" : { "state" : "translated", "value" : "Ryhmä ei ole enää Macissa." }
+        },
+        "fr" : {
+          "stringUnit" : { "state" : "translated", "value" : "Ce groupe n’est plus sur le Mac." }
+        },
+        "he" : {
+          "stringUnit" : { "state" : "translated", "value" : "הקבוצה הזו כבר לא נמצאת ב-Mac." }
+        },
+        "hr" : {
+          "stringUnit" : { "state" : "translated", "value" : "Ta grupa više nije na Macu." }
+        },
+        "hu" : {
+          "stringUnit" : { "state" : "translated", "value" : "Ez a csoport már nincs a Macen." }
+        },
+        "is" : {
+          "stringUnit" : { "state" : "translated", "value" : "Sá hópur er ekki lengur á Mac-tölvunni." }
+        },
+        "it" : {
+          "stringUnit" : { "state" : "translated", "value" : "Quel gruppo non è più sul Mac." }
+        },
+        "ja" : {
+          "stringUnit" : { "state" : "translated", "value" : "そのグループはもうMacにありません。" }
+        },
+        "ko" : {
+          "stringUnit" : { "state" : "translated", "value" : "해당 그룹이 더 이상 Mac에 없습니다." }
+        },
+        "nb" : {
+          "stringUnit" : { "state" : "translated", "value" : "Den gruppen er ikke lenger på Macen." }
+        },
+        "nl" : {
+          "stringUnit" : { "state" : "translated", "value" : "Die groep staat niet meer op de Mac." }
+        },
+        "nn" : {
+          "stringUnit" : { "state" : "translated", "value" : "Den gruppa er ikkje lenger på Macen." }
+        },
+        "pl" : {
+          "stringUnit" : { "state" : "translated", "value" : "Tej grupy nie ma już na Macu." }
+        },
+        "pt-BR" : {
+          "stringUnit" : { "state" : "translated", "value" : "Esse grupo não está mais no Mac." }
+        },
+        "pt-PT" : {
+          "stringUnit" : { "state" : "translated", "value" : "Esse grupo já não está no Mac." }
+        },
+        "ro" : {
+          "stringUnit" : { "state" : "translated", "value" : "Acel grup nu mai este pe Mac." }
+        },
+        "ru" : {
+          "stringUnit" : { "state" : "translated", "value" : "Этой группы больше нет на Mac." }
+        },
+        "sk" : {
+          "stringUnit" : { "state" : "translated", "value" : "Táto skupina už na Macu nie je." }
+        },
+        "sl" : {
+          "stringUnit" : { "state" : "translated", "value" : "Te skupine ni več na Macu." }
+        },
+        "sv" : {
+          "stringUnit" : { "state" : "translated", "value" : "Den gruppen finns inte längre på Macen." }
+        },
+        "th" : {
+          "stringUnit" : { "state" : "translated", "value" : "กลุ่มนั้นไม่อยู่บน Mac แล้ว" }
+        },
+        "tr" : {
+          "stringUnit" : { "state" : "translated", "value" : "O grup artık Mac’te değil." }
+        },
+        "uk" : {
+          "stringUnit" : { "state" : "translated", "value" : "Цієї групи більше немає на Mac." }
+        },
+        "vi" : {
+          "stringUnit" : { "state" : "translated", "value" : "Nhóm đó không còn trên máy Mac nữa." }
+        },
+        "zh-HK" : {
+          "stringUnit" : { "state" : "translated", "value" : "該群組已不在這部Mac上。" }
+        },
+        "zh-Hans" : {
+          "stringUnit" : { "state" : "translated", "value" : "该群组已不在这台 Mac 上。" }
+        },
+        "zh-Hant" : {
+          "stringUnit" : { "state" : "translated", "value" : "該群組已不在這台Mac上。" }
+        }
+      }
+    },
+    "This site has no Composer project to update." : {
+      "comment" : "Patchy Remote: shown on the phone when it asks to update a site without a composer.json.",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : { "state" : "translated", "value" : "This site has no Composer project to update." }
+        },
+        "ar" : {
+          "stringUnit" : { "state" : "translated", "value" : "لا يحتوي هذا الموقع على مشروع Composer لتحديثه." }
+        },
+        "ca" : {
+          "stringUnit" : { "state" : "translated", "value" : "Aquest lloc web no té cap projecte de Composer per actualitzar." }
+        },
+        "cs" : {
+          "stringUnit" : { "state" : "translated", "value" : "Tento web nemá žádný projekt Composer k aktualizaci." }
+        },
+        "da" : {
+          "stringUnit" : { "state" : "translated", "value" : "Dette websted har intet Composer-projekt at opdatere." }
+        },
+        "de" : {
+          "stringUnit" : { "state" : "translated", "value" : "Diese Website hat kein Composer-Projekt zum Aktualisieren." }
+        },
+        "el" : {
+          "stringUnit" : { "state" : "translated", "value" : "Αυτός ο ιστότοπος δεν έχει έργο Composer για ενημέρωση." }
+        },
+        "es" : {
+          "stringUnit" : { "state" : "translated", "value" : "Este sitio no tiene ningún proyecto de Composer que actualizar." }
+        },
+        "fa" : {
+          "stringUnit" : { "state" : "translated", "value" : "این سایت پروژهٔ Composerی برای به‌روزرسانی ندارد." }
+        },
+        "fi" : {
+          "stringUnit" : { "state" : "translated", "value" : "Tällä sivustolla ei ole päivitettävää Composer-projektia." }
+        },
+        "fr" : {
+          "stringUnit" : { "state" : "translated", "value" : "Ce site n’a pas de projet Composer à mettre à jour." }
+        },
+        "he" : {
+          "stringUnit" : { "state" : "translated", "value" : "לאתר הזה אין פרויקט Composer לעדכון." }
+        },
+        "hr" : {
+          "stringUnit" : { "state" : "translated", "value" : "Ova web-stranica nema Composer projekt za ažuriranje." }
+        },
+        "hu" : {
+          "stringUnit" : { "state" : "translated", "value" : "Ennek a webhelynek nincs frissíthető Composer-projektje." }
+        },
+        "is" : {
+          "stringUnit" : { "state" : "translated", "value" : "Þessi vefur er ekki með neitt Composer-verkefni til að uppfæra." }
+        },
+        "it" : {
+          "stringUnit" : { "state" : "translated", "value" : "Questo sito non ha un progetto Composer da aggiornare." }
+        },
+        "ja" : {
+          "stringUnit" : { "state" : "translated", "value" : "このサイトにはアップデートするComposerプロジェクトがありません。" }
+        },
+        "ko" : {
+          "stringUnit" : { "state" : "translated", "value" : "이 사이트에는 업데이트할 Composer 프로젝트가 없습니다." }
+        },
+        "nb" : {
+          "stringUnit" : { "state" : "translated", "value" : "Dette nettstedet har ikke noe Composer-prosjekt å oppdatere." }
+        },
+        "nl" : {
+          "stringUnit" : { "state" : "translated", "value" : "Deze website heeft geen Composer-project om bij te werken." }
+        },
+        "nn" : {
+          "stringUnit" : { "state" : "translated", "value" : "Denne nettstaden har ikkje noko Composer-prosjekt å oppdatere." }
+        },
+        "pl" : {
+          "stringUnit" : { "state" : "translated", "value" : "Ta witryna nie ma projektu Composer do uaktualnienia." }
+        },
+        "pt-BR" : {
+          "stringUnit" : { "state" : "translated", "value" : "Este site não tem um projeto do Composer para atualizar." }
+        },
+        "pt-PT" : {
+          "stringUnit" : { "state" : "translated", "value" : "Este site não tem um projeto do Composer para atualizar." }
+        },
+        "ro" : {
+          "stringUnit" : { "state" : "translated", "value" : "Acest site nu are un proiect Composer de actualizat." }
+        },
+        "ru" : {
+          "stringUnit" : { "state" : "translated", "value" : "У этого сайта нет проекта Composer для обновления." }
+        },
+        "sk" : {
+          "stringUnit" : { "state" : "translated", "value" : "Tento web nemá žiadny projekt Composer na aktualizáciu." }
+        },
+        "sl" : {
+          "stringUnit" : { "state" : "translated", "value" : "To spletno mesto nima projekta Composer za posodobitev." }
+        },
+        "sv" : {
+          "stringUnit" : { "state" : "translated", "value" : "Den här webbplatsen har inget Composer-projekt att uppdatera." }
+        },
+        "th" : {
+          "stringUnit" : { "state" : "translated", "value" : "เว็บไซต์นี้ไม่มีโปรเจกต์ Composer ให้อัปเดต" }
+        },
+        "tr" : {
+          "stringUnit" : { "state" : "translated", "value" : "Bu sitenin güncellenecek bir Composer projesi yok." }
+        },
+        "uk" : {
+          "stringUnit" : { "state" : "translated", "value" : "У цього сайту немає проєкту Composer для оновлення." }
+        },
+        "vi" : {
+          "stringUnit" : { "state" : "translated", "value" : "Trang web này không có dự án Composer nào để cập nhật." }
+        },
+        "zh-HK" : {
+          "stringUnit" : { "state" : "translated", "value" : "這個網站沒有可更新的Composer項目。" }
+        },
+        "zh-Hans" : {
+          "stringUnit" : { "state" : "translated", "value" : "此网站没有可更新的 Composer 项目。" }
+        },
+        "zh-Hant" : {
+          "stringUnit" : { "state" : "translated", "value" : "此網站沒有可更新的Composer專案。" }
+        }
+      }
     }
   },
   "version" : "1.0"

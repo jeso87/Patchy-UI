@@ -537,5 +537,8 @@
   "Unpair": "Párosítás megszüntetése",
   "Use a folder name without slashes that doesn’t start with a dot.": "Olyan mappanevet adjon meg, amelyben nincs perjel, és nem ponttal kezdődik.",
   "Patchy Remote can’t use that folder. Choose one inside your home folder, other than the home folder itself, Library or a hidden folder.": "A Patchy Remote nem használhatja ezt a mappát. Válasszon egy mappát a saját mappáján belül, de ne magát a saját mappát, a Könyvtárat vagy rejtett mappát.",
-  "Installing Total CMS is turned off in Patchy UI’s Settings on the Mac.": "A Total CMS telepítése ki van kapcsolva a Macen futó Patchy UI beállításaiban."
+  "Installing Total CMS is turned off in Patchy UI’s Settings on the Mac.": "A Total CMS telepítése ki van kapcsolva a Macen futó Patchy UI beállításaiban.",
+  "Start the server first, so Patchy UI knows which PHP to set up.": "Előbb indítsa el a szervert, hogy a Patchy UI tudja, melyik PHP-t kell beállítania.",
+  "That group isn’t on the Mac anymore.": "Ez a csoport már nincs a Macen.",
+  "This site has no Composer project to update.": "Ennek a webhelynek nincs frissíthető Composer-projektje."
 }

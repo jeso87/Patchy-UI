@@ -273,6 +273,110 @@ import Testing
         #expect(state.sites.count == 2)
     }
 
+    // MARK: Parity: logs, groups, Composer, faster images
+
+    @Test func readLogGivesTheTailCapped() async throws {
+        let home = try Home()
+        let log = home.url.appending(path: "error.log")
+        try (1...600).map { "line \($0)" }.joined(separator: "\n").appending("\n").write(to: log, atomically: true, encoding: .utf8)
+        let model = model(sites: ["harbor.test"])
+        model.snapshot.sites[0].errorLog = log.path
+        let commands = RemoteCommands(model: model, macName: "Mac")
+        guard case .log(let answer) = await commands.handle(.readLog(address: "harbor.test", kind: .errors, lines: 5000)) else { Issue.record("no log"); return }
+        #expect(answer.lines.count == RemoteLogs.maxLines)
+        #expect(answer.lines.last == "line 600")
+        #expect(answer.lines.first == "line 101")
+        #expect(!answer.summary.isEmpty)
+        guard case .log(let few) = await commands.handle(.readLog(address: "harbor.test", kind: .errors, lines: 3)) else { Issue.record("no log"); return }
+        #expect(few.lines == ["line 598", "line 599", "line 600"])
+        // No access log: an empty list, not a failure.
+        guard case .log(let visits) = await commands.handle(.readLog(address: "harbor.test", kind: .visits, lines: 10)) else { Issue.record("no log"); return }
+        #expect(visits.lines.isEmpty)
+        #expect(failureCode(await commands.handle(.readLog(address: "nope.test", kind: .errors, lines: 10))) == .notFound)
+    }
+
+    @Test func aLongLogDropsTheCutFirstLine() throws {
+        let home = try Home()
+        let log = home.url.appending(path: "big.log")
+        let line = String(repeating: "x", count: 99)
+        try Array(repeating: line, count: 4000).joined(separator: "\n").write(to: log, atomically: true, encoding: .utf8)
+        let tail = RemoteLogs.tail(of: log, count: 500)
+        #expect(tail.count == 500)
+        #expect(tail.allSatisfy { $0 == line })
+    }
+
+    @Test func groupsFromThePhone() async {
+        let model = model(sites: ["a.test", "b.test", "c.test"])
+        let commands = RemoteCommands(model: model, macName: "Mac")
+        #expect(await commands.handle(.createGroup(name: "  Clients ", sites: ["a.test", "gone.test"])) == .ok)
+        let group = model.groups.groups.first
+        #expect(group?.name == "Clients")
+        #expect(group?.sites == ["a.test"])
+        guard let id = group?.id else { return }
+        #expect(await commands.handle(.moveSite(address: "b.test", groupID: id)) == .ok)
+        #expect(model.groups.group(of: "b.test")?.id == id)
+        #expect(await commands.handle(.moveSite(address: "b.test", groupID: nil)) == .ok)
+        #expect(model.groups.group(of: "b.test") == nil)
+        #expect(await commands.handle(.renameGroup(id: id, name: "")) == .ok)
+        #expect(model.groups.groups.first?.name == RemoteCommands.groupName(""))
+        #expect(failureCode(await commands.handle(.renameGroup(id: UUID(), name: "x"))) == .notFound)
+        #expect(failureCode(await commands.handle(.moveSite(address: "a.test", groupID: UUID()))) == .notFound)
+        #expect(failureCode(await commands.handle(.moveSite(address: "nope.test", groupID: nil))) == .notFound)
+        #expect(await commands.handle(.deleteGroup(id: id)) == .ok)
+        #expect(model.groups.groups.isEmpty)
+        // Deleting a group only ungroups its sites.
+        #expect(model.site("a.test") != nil)
+        #expect(failureCode(await commands.handle(.deleteGroup(id: id))) == .notFound)
+    }
+
+    @Test func composerUpdateNeedsAProject() async throws {
+        let home = try Home()
+        let model = model(sites: ["harbor.test"])
+        model.snapshot.sites[0].folder = try home.folder("harbor").path
+        let commands = RemoteCommands(model: model, macName: "Mac")
+        #expect(failureCode(await commands.handle(.updateComposer(address: "harbor.test"))) == .invalid)
+        #expect(failureCode(await commands.handle(.updateComposer(address: "nope.test"))) == .notFound)
+        model.busy = Busy(steps: ["Working"])
+        #expect(failureCode(await commands.handle(.updateComposer(address: "harbor.test"))) == .busy)
+    }
+
+    func images(ready: Bool, canSetUp: Bool) -> ImageProcessing {
+        ImageProcessing(php: "8.4", ffiLoaded: canSetUp || ready, ffiEnable: ready ? "1" : "preload",
+                        scanFolder: URL(fileURLWithPath: "/tmp/patchyui-test/conf.d"), vipsInstalled: ready)
+    }
+
+    @Test func fasterImagesChecksLikeTheRow() async {
+        let model = model(trusted: false)
+        let commands = RemoteCommands(model: model, macName: "Mac")
+        model.imageProcessing = images(ready: true, canSetUp: true)
+        #expect(await commands.handle(.setUpFasterImages) == .ok)
+        model.imageProcessing = ImageProcessing(php: "8.4", ffiLoaded: false, ffiEnable: "", scanFolder: nil, vipsInstalled: false)
+        #expect(failureCode(await commands.handle(.setUpFasterImages)) == .invalid)
+        model.imageProcessing = images(ready: false, canSetUp: true)
+        // It restarts the running server, so trust off needs the password.
+        #expect(failureCode(await commands.handle(.setUpFasterImages)) == .passwordRequired)
+        model.busy = Busy(steps: ["Working"])
+        #expect(failureCode(await commands.handle(.setUpFasterImages)) == .busy)
+        #expect(model.sheet == nil)
+    }
+
+    @Test func overviewDetailsReachTheState() {
+        let model = model(sites: ["cms.test", "plain.test"])
+        model.composerProjects["cms.test"] = ComposerProject(folder: URL(fileURLWithPath: "/tmp/cms"), usesTotalCMS: true, usesVips: true)
+        model.imageProcessing = images(ready: false, canSetUp: true)
+        let state = RemoteStateBuilder.state(of: model, macName: "Mac", counts: ["cms.test": LogCounts(errors: 3, visits: 40)])
+        let cms = state.sites.first { $0.address == "cms.test" }
+        let plain = state.sites.first { $0.address == "plain.test" }
+        #expect(cms?.composerAction == AppModel.updateButtonTitle(model.composerProjects["cms.test"]!))
+        #expect(cms?.offersFasterImages == true)
+        #expect(cms?.imagesText != nil)
+        #expect(cms?.errorsToday == 3)
+        #expect(cms?.visitsToday == 40)
+        #expect(plain?.composerAction == nil)
+        #expect(plain?.imagesText == nil)
+        #expect(plain?.errorsToday == nil)
+    }
+
     // MARK: Pairing
 
     /// The host holds its model unowned, as the app's model outlives it; the tests keep it alive.

@@ -554,5 +554,8 @@
   "Unpair": "Disociați",
   "Use a folder name without slashes that doesn’t start with a dot.": "Folosiți un nume de dosar fără bare oblice, care nu începe cu punct.",
   "Patchy Remote can’t use that folder. Choose one inside your home folder, other than the home folder itself, Library or a hidden folder.": "Patchy Remote nu poate folosi acel dosar. Alegeți unul din dosarul dvs. de început, dar nu chiar dosarul de început, Bibliotecă sau un dosar ascuns.",
-  "Installing Total CMS is turned off in Patchy UI’s Settings on the Mac.": "Instalarea Total CMS este dezactivată în configurările Patchy UI de pe Mac."
+  "Installing Total CMS is turned off in Patchy UI’s Settings on the Mac.": "Instalarea Total CMS este dezactivată în configurările Patchy UI de pe Mac.",
+  "Start the server first, so Patchy UI knows which PHP to set up.": "Porniți mai întâi serverul, ca Patchy UI să știe ce PHP să configureze.",
+  "That group isn’t on the Mac anymore.": "Acel grup nu mai este pe Mac.",
+  "This site has no Composer project to update.": "Acest site nu are un proiect Composer de actualizat."
 }

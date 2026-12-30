@@ -520,5 +520,8 @@
   "Unpair": "페어링 해제",
   "Use a folder name without slashes that doesn’t start with a dot.": "슬래시가 없고 마침표로 시작하지 않는 폴더 이름을 사용하십시오.",
   "Patchy Remote can’t use that folder. Choose one inside your home folder, other than the home folder itself, Library or a hidden folder.": "Patchy Remote는 해당 폴더를 사용할 수 없습니다. 홈 폴더 자체, 라이브러리 또는 숨겨진 폴더가 아닌 홈 폴더 안의 폴더를 선택하십시오.",
-  "Installing Total CMS is turned off in Patchy UI’s Settings on the Mac.": "Mac의 Patchy UI 설정에서 Total CMS 설치가 꺼져 있습니다."
+  "Installing Total CMS is turned off in Patchy UI’s Settings on the Mac.": "Mac의 Patchy UI 설정에서 Total CMS 설치가 꺼져 있습니다.",
+  "Start the server first, so Patchy UI knows which PHP to set up.": "Patchy UI가 설정할 PHP를 알 수 있도록 먼저 서버를 시작하십시오.",
+  "That group isn’t on the Mac anymore.": "해당 그룹이 더 이상 Mac에 없습니다.",
+  "This site has no Composer project to update.": "이 사이트에는 업데이트할 Composer 프로젝트가 없습니다."
 }

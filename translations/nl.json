@@ -537,5 +537,8 @@
   "Unpair": "Ontkoppel",
   "Use a folder name without slashes that doesn’t start with a dot.": "Gebruik een mapnaam zonder schuine strepen die niet met een punt begint.",
   "Patchy Remote can’t use that folder. Choose one inside your home folder, other than the home folder itself, Library or a hidden folder.": "Patchy Remote kan die map niet gebruiken. Kies een map in je thuismap, maar niet de thuismap zelf, Bibliotheek of een verborgen map.",
-  "Installing Total CMS is turned off in Patchy UI’s Settings on the Mac.": "Total CMS installeren staat uit in de instellingen van Patchy UI op de Mac."
+  "Installing Total CMS is turned off in Patchy UI’s Settings on the Mac.": "Total CMS installeren staat uit in de instellingen van Patchy UI op de Mac.",
+  "Start the server first, so Patchy UI knows which PHP to set up.": "Start eerst de server, zodat Patchy UI weet welke PHP moet worden ingesteld.",
+  "That group isn’t on the Mac anymore.": "Die groep staat niet meer op de Mac.",
+  "This site has no Composer project to update.": "Deze website heeft geen Composer-project om bij te werken."
 }

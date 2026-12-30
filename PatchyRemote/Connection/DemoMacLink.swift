@@ -61,6 +61,35 @@ final class DemoMacLink: MacLink {
         case .unpairThisDevice:
             try? await Task.sleep(for: .milliseconds(300))
             return .ok
+        case .readLog(let address, let kind, let lines):
+            guard let site = state.site(address) else { return Self.notFound }
+            try? await Task.sleep(for: .milliseconds(250))
+            return .log(Self.log(for: site, kind: kind, lines: lines))
+        case .updateComposer(let address):
+            guard let index = state.sites.firstIndex(where: { $0.address == address }),
+                  let action = state.sites[index].composerAction else { return Self.notFound }
+            await busy(action == "Update Total CMS" ? "Updating Total CMS and its plugins…" : "Updating packages…", seconds: 3)
+        case .setUpFasterImages:
+            await busy("Setting up faster images…", seconds: 2.5)
+            for index in state.sites.indices where state.sites[index].imagesText != nil {
+                state.sites[index].imagesText = "Fast image processing"
+                state.sites[index].offersFasterImages = false
+            }
+        case .createGroup(let name, let sites):
+            let trimmed = name.trimmingCharacters(in: .whitespaces)
+            for index in state.groups.indices { state.groups[index].sites.removeAll { sites.contains($0) } }
+            state.groups.append(RemoteGroup(id: UUID(), name: trimmed.isEmpty ? "Untitled Group" : trimmed, sites: sites))
+        case .renameGroup(let id, let name):
+            guard let index = state.groups.firstIndex(where: { $0.id == id }) else { return Self.notFound }
+            let trimmed = name.trimmingCharacters(in: .whitespaces)
+            state.groups[index].name = trimmed.isEmpty ? "Untitled Group" : trimmed
+        case .deleteGroup(let id):
+            state.groups.removeAll { $0.id == id }
+        case .moveSite(let address, let groupID):
+            for index in state.groups.indices { state.groups[index].sites.removeAll { $0 == address } }
+            if let groupID, let index = state.groups.firstIndex(where: { $0.id == groupID }) {
+                state.groups[index].sites.append(address)
+            }
         case .startServer:
             await busy("Starting the server…")
             state.serverRunning = true
@@ -150,6 +179,28 @@ final class DemoMacLink: MacLink {
         return .folder(RemoteFolderListing(path: path, displayPath: String(display), parent: parent, entries: entries))
     }
 
+    private static func log(for site: RemoteSite, kind: RemoteLogKind, lines: Int) -> RemoteLog {
+        let count = kind == .errors ? (site.errorsToday ?? 0) : min(site.visitsToday ?? 0, 60)
+        let start = Date().addingTimeInterval(-Double(count) * 420)
+        let formatter = DateFormatter()
+        formatter.dateFormat = "HH:mm:ss"
+        let pages = ["/", "/about", "/blog/spring-menu", "/contact", "/assets/site.css", "/images/hero.jpg", "/tcms/admin"]
+        let errors = [
+            "PHP Warning:  Undefined array key \"slug\" in \(site.folder)/templates/post.php on line 42",
+            "PHP Deprecated:  Creation of dynamic property Cart::$total is deprecated in \(site.folder)/src/Cart.php on line 18",
+            "File does not exist: \(site.folder)/favicon.ico",
+        ]
+        let text: [String] = (0..<count).map { index in
+            let time = formatter.string(from: start.addingTimeInterval(Double(index) * 420))
+            if kind == .errors { return "\(time)  \(errors[index % errors.count])" }
+            return "\(time)  GET \(pages[index % pages.count])  200  192.168.1.\(20 + index % 9)"
+        }
+        let summary: String = kind == .errors
+            ? (count == 0 ? "No errors today" : count == 1 ? "1 error today" : "\(count) errors today")
+            : ((site.visitsToday ?? 0) == 0 ? "No visits today" : "\(site.visitsToday ?? 0) visits today")
+        return RemoteLog(address: site.address, kind: kind, lines: Array(text.suffix(lines)), summary: summary)
+    }
+
     private static func share(for site: RemoteSite, mode: RemoteShareMode, domain: String?) -> RemoteShare {
         let name = site.shareName ?? defaultShareName(for: site.address)
         func random() -> String { String((0..<8).map { _ in "abcdefghijkmnpqrstuvwxyz23456789".randomElement()! }) }
@@ -225,6 +276,19 @@ extension DemoMacLink {
             site("summer-camp.test", "Websites/summer-camp.test", www: true, days: 544),
             site("wordpress-sandbox.test", "Developer/Sandbox/wordpress", www: true, health: .error, status: "Folder is missing", exists: false),
         ]
+        for index in sites.indices {
+            sites[index].errorsToday = [0, 0, 2, 0, 1, 0, 3, 0, 0, 0, 0, 5][index % 12]
+            sites[index].visitsToday = [14, 6, 41, 3, 88, 9, 128, 22, 0, 17, 11, 4][index % 12]
+        }
+        for address in ["northwind.test", "harbor-yoga.test", "bakery-demo.test"] {
+            guard let index = sites.firstIndex(where: { $0.address == address }) else { continue }
+            sites[index].composerAction = "Update Total CMS"
+            sites[index].imagesText = "Standard image processing"
+            sites[index].offersFasterImages = true
+        }
+        if let index = sites.firstIndex(where: { $0.address == "wordpress-sandbox.test" }) {
+            sites[index].composerAction = "Update Packages"
+        }
         if let index = sites.firstIndex(where: { $0.address == "northwind.test" }) {
             sites[index].share = RemoteShare(phase: .sharing, mode: .domainWithPassword, url: "https://northwind.example.com",
                                              username: "client", password: "plum-otter-4821")

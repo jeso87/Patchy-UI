@@ -537,5 +537,8 @@
   "Unpair": "Κατάργηση σύζευξης",
   "Use a folder name without slashes that doesn’t start with a dot.": "Χρησιμοποιήστε όνομα φακέλου χωρίς καθέτους που δεν αρχίζει με τελεία.",
   "Patchy Remote can’t use that folder. Choose one inside your home folder, other than the home folder itself, Library or a hidden folder.": "Το Patchy Remote δεν μπορεί να χρησιμοποιήσει αυτόν τον φάκελο. Επιλέξτε έναν μέσα στον φάκελο αφετηρίας σας, εκτός από τον ίδιο τον φάκελο αφετηρίας, τη Βιβλιοθήκη ή έναν κρυφό φάκελο.",
-  "Installing Total CMS is turned off in Patchy UI’s Settings on the Mac.": "Η εγκατάσταση του Total CMS είναι απενεργοποιημένη στις ρυθμίσεις του Patchy UI στο Mac."
+  "Installing Total CMS is turned off in Patchy UI’s Settings on the Mac.": "Η εγκατάσταση του Total CMS είναι απενεργοποιημένη στις ρυθμίσεις του Patchy UI στο Mac.",
+  "Start the server first, so Patchy UI knows which PHP to set up.": "Ξεκινήστε πρώτα τον διακομιστή, ώστε το Patchy UI να ξέρει ποια PHP να ρυθμίσει.",
+  "That group isn’t on the Mac anymore.": "Αυτή η ομάδα δεν υπάρχει πια στο Mac.",
+  "This site has no Composer project to update.": "Αυτός ο ιστότοπος δεν έχει έργο Composer για ενημέρωση."
 }

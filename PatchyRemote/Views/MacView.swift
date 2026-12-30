@@ -12,6 +12,10 @@ struct MacView: View {
     @State private var search = ""
     @State private var confirmForget = false
     @State private var confirmRefresh = false
+    @State private var groupPrompt: GroupPrompt?
+    @State private var deletingGroup: RemoteGroup?
+    /// The site whose Move to Group choices are showing (from a swipe).
+    @State private var movingSite: String?
 
     var body: some View {
         Group {
@@ -27,6 +31,43 @@ struct MacView: View {
             Button("Forget This Mac", role: .destructive) { Task { await store.forget(link.mac.macID) } }
         } message: {
             Text(verbatim: String(localized: "This device stops controlling \(link.displayName), and the Mac forgets this device. To pair again, use Pair iPhone or iPad… in Patchy UI’s Settings on the Mac."))
+        }
+        .groupPrompt($groupPrompt, link: link)
+        .task {
+            guard store.isDemo else { return }
+            try? await Task.sleep(for: .milliseconds(900))
+            switch UserDefaults.standard.string(forKey: "PatchyRemoteDemoScreen") {
+            case "move": movingSite = "blog.test"
+            case "newgroup": groupPrompt = .new(sites: [])
+            case "deletegroup": deletingGroup = link.state?.groups.first
+            default: break
+            }
+        }
+        .confirmationDialog(Text(verbatim: String(localized: "Delete the group “\(deletingGroup?.name ?? "")”?")),
+                            isPresented: Binding(get: { deletingGroup != nil }, set: { if !$0 { deletingGroup = nil } }),
+                            titleVisibility: .visible, presenting: deletingGroup) { group in
+            Button("Delete Group", role: .destructive) {
+                send(.deleteGroup(id: group.id), failure: String(localized: "Couldn’t delete the group"))
+            }
+        } message: { _ in
+            Text("Its sites move to Other Sites. The sites themselves don’t change.")
+        }
+        .confirmationDialog(Text(verbatim: String(localized: "Move \(movingSite ?? "") to…")),
+                            isPresented: Binding(get: { movingSite != nil }, set: { if !$0 { movingSite = nil } }),
+                            titleVisibility: .visible, presenting: movingSite) { address in
+            let groups = link.state?.groups ?? []
+            let current = groups.first { $0.sites.contains(address) }?.id
+            ForEach(groups.filter { $0.id != current }) { group in
+                Button(group.name) {
+                    send(.moveSite(address: address, groupID: group.id), failure: String(localized: "Couldn’t move the site"))
+                }
+            }
+            if current != nil {
+                Button("Remove from Group") {
+                    send(.moveSite(address: address, groupID: nil), failure: String(localized: "Couldn’t move the site"))
+                }
+            }
+            Button("New Group…") { groupPrompt = .new(sites: [address]) }
         }
         .confirmationDialog("Refresh certificates?", isPresented: $confirmRefresh, titleVisibility: .visible) {
             Button("Refresh Certificates") { send(.refreshCertificates, failure: String(localized: "Couldn’t refresh certificates")) }
@@ -70,7 +111,7 @@ struct MacView: View {
                     }
                 } header: {
                     if let group = section.group {
-                        Text(verbatim: group.name)
+                        groupHeader(group)
                     } else if !state.groups.isEmpty {
                         Text("Other Sites")
                     }
@@ -82,10 +123,42 @@ struct MacView: View {
     }
 
     @ViewBuilder private func row(_ site: RemoteSite) -> some View {
-        if selection != nil {
-            SiteRow(site: site).tag(site.address)
-        } else {
-            NavigationLink(value: Route.site(link.mac.macID, site.address)) { SiteRow(site: site) }
+        Group {
+            if selection != nil {
+                SiteRow(site: site).tag(site.address)
+            } else {
+                NavigationLink(value: Route.site(link.mac.macID, site.address)) { SiteRow(site: site) }
+            }
+        }
+        .contextMenu {
+            Menu {
+                MoveToGroupItems(link: link, address: site.address, prompt: $groupPrompt)
+            } label: {
+                Label("Move to Group", systemImage: "folder")
+            }
+        }
+        .swipeActions(edge: .trailing) {
+            Button { movingSite = site.address } label: { Label("Group", systemImage: "folder") }
+                .tint(.indigo)
+        }
+    }
+
+    /// A group's name, with Rename… and Delete Group… beside it.
+    private func groupHeader(_ group: RemoteGroup) -> some View {
+        HStack {
+            Text(verbatim: group.name)
+            Spacer()
+            Menu {
+                Button { groupPrompt = .rename(group) } label: { Label("Rename…", systemImage: "pencil") }
+                Button(role: .destructive) { deletingGroup = group } label: { Label("Delete Group…", systemImage: "trash") }
+            } label: {
+                Image(systemName: "ellipsis")
+                    .font(.footnote.weight(.semibold))
+                    .frame(width: 32, height: 24)
+                    .contentShape(Rectangle())
+            }
+            .accessibilityLabel(Text(verbatim: String(localized: "Options for \(group.name)")))
+            .disabled(link.status != .connected)
         }
     }
 
@@ -107,6 +180,9 @@ struct MacView: View {
                     }
                     Divider()
                 }
+                Button { groupPrompt = .new(sites: []) } label: { Label("New Group…", systemImage: "folder.badge.plus") }
+                    .disabled(link.state == nil || link.status != .connected)
+                Divider()
                 Button { openSheet(.pair) } label: { Label("Pair Another Mac…", systemImage: "plus.viewfinder") }
                 Button(role: .destructive) { confirmForget = true } label: { Label("Forget This Mac…", systemImage: "minus.circle") }
             } label: {

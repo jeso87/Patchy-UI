@@ -520,5 +520,8 @@
   "Unpair": "ペアリングを解除",
   "Use a folder name without slashes that doesn’t start with a dot.": "スラッシュを含まず、ドットで始まらないフォルダ名にしてください。",
   "Patchy Remote can’t use that folder. Choose one inside your home folder, other than the home folder itself, Library or a hidden folder.": "Patchy Remoteはそのフォルダを使用できません。ホームフォルダ内の、ホームフォルダ自体、ライブラリ、隠しフォルダ以外のフォルダを選んでください。",
-  "Installing Total CMS is turned off in Patchy UI’s Settings on the Mac.": "MacのPatchy UIの設定で、Total CMSのインストールがオフになっています。"
+  "Installing Total CMS is turned off in Patchy UI’s Settings on the Mac.": "MacのPatchy UIの設定で、Total CMSのインストールがオフになっています。",
+  "Start the server first, so Patchy UI knows which PHP to set up.": "どのPHPを設定するかPatchy UIが判断できるよう、先にサーバを起動してください。",
+  "That group isn’t on the Mac anymore.": "そのグループはもうMacにありません。",
+  "This site has no Composer project to update.": "このサイトにはアップデートするComposerプロジェクトがありません。"
 }

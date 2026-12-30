@@ -520,5 +520,8 @@
   "Unpair": "เลิกจับคู่",
   "Use a folder name without slashes that doesn’t start with a dot.": "ใช้ชื่อโฟลเดอร์ที่ไม่มีเครื่องหมายทับและไม่ขึ้นต้นด้วยจุด",
   "Patchy Remote can’t use that folder. Choose one inside your home folder, other than the home folder itself, Library or a hidden folder.": "Patchy Remote ใช้โฟลเดอร์นั้นไม่ได้ ให้เลือกโฟลเดอร์ที่อยู่ในโฟลเดอร์เริ่มต้นของคุณ ซึ่งไม่ใช่ตัวโฟลเดอร์เริ่มต้นเอง คลัง หรือโฟลเดอร์ที่ซ่อนอยู่",
-  "Installing Total CMS is turned off in Patchy UI’s Settings on the Mac.": "การติดตั้ง Total CMS ถูกปิดอยู่ในการตั้งค่าของ Patchy UI บน Mac"
+  "Installing Total CMS is turned off in Patchy UI’s Settings on the Mac.": "การติดตั้ง Total CMS ถูกปิดอยู่ในการตั้งค่าของ Patchy UI บน Mac",
+  "Start the server first, so Patchy UI knows which PHP to set up.": "เริ่มเซิร์ฟเวอร์ก่อน เพื่อให้ Patchy UI รู้ว่าต้องตั้งค่า PHP ตัวไหน",
+  "That group isn’t on the Mac anymore.": "กลุ่มนั้นไม่อยู่บน Mac แล้ว",
+  "This site has no Composer project to update.": "เว็บไซต์นี้ไม่มีโปรเจกต์ Composer ให้อัปเดต"
 }

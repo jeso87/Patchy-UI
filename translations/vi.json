@@ -520,5 +520,8 @@
   "Unpair": "Hủy ghép đôi",
   "Use a folder name without slashes that doesn’t start with a dot.": "Dùng tên thư mục không có dấu gạch chéo và không bắt đầu bằng dấu chấm.",
   "Patchy Remote can’t use that folder. Choose one inside your home folder, other than the home folder itself, Library or a hidden folder.": "Patchy Remote không thể dùng thư mục đó. Hãy chọn một thư mục bên trong thư mục người dùng của bạn, không phải chính thư mục người dùng, Thư viện hay một thư mục ẩn.",
-  "Installing Total CMS is turned off in Patchy UI’s Settings on the Mac.": "Tính năng cài Total CMS đang tắt trong phần cài đặt của Patchy UI trên máy Mac."
+  "Installing Total CMS is turned off in Patchy UI’s Settings on the Mac.": "Tính năng cài Total CMS đang tắt trong phần cài đặt của Patchy UI trên máy Mac.",
+  "Start the server first, so Patchy UI knows which PHP to set up.": "Hãy khởi động máy chủ trước để Patchy UI biết cần thiết lập PHP nào.",
+  "That group isn’t on the Mac anymore.": "Nhóm đó không còn trên máy Mac nữa.",
+  "This site has no Composer project to update.": "Trang web này không có dự án Composer nào để cập nhật."
 }

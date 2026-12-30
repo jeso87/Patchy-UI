@@ -537,5 +537,8 @@
   "Unpair": "Afpara",
   "Use a folder name without slashes that doesn’t start with a dot.": "Notaðu möppuheiti án skástrika sem byrjar ekki á punkti.",
   "Patchy Remote can’t use that folder. Choose one inside your home folder, other than the home folder itself, Library or a hidden folder.": "Patchy Remote getur ekki notað þessa möppu. Veldu möppu innan heimamöppunnar þinnar, en ekki heimamöppuna sjálfa, Library eða falda möppu.",
-  "Installing Total CMS is turned off in Patchy UI’s Settings on the Mac.": "Slökkt er á uppsetningu Total CMS í stillingum Patchy UI á Mac-tölvunni."
+  "Installing Total CMS is turned off in Patchy UI’s Settings on the Mac.": "Slökkt er á uppsetningu Total CMS í stillingum Patchy UI á Mac-tölvunni.",
+  "Start the server first, so Patchy UI knows which PHP to set up.": "Ræstu vefþjóninn fyrst, svo Patchy UI viti hvaða PHP á að setja upp.",
+  "That group isn’t on the Mac anymore.": "Sá hópur er ekki lengur á Mac-tölvunni.",
+  "This site has no Composer project to update.": "Þessi vefur er ekki með neitt Composer-verkefni til að uppfæra."
 }

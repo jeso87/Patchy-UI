@@ -571,5 +571,8 @@
   "Unpair": "Prekliči seznanitev",
   "Use a folder name without slashes that doesn’t start with a dot.": "Uporabite ime mape brez poševnic, ki se ne začne s piko.",
   "Patchy Remote can’t use that folder. Choose one inside your home folder, other than the home folder itself, Library or a hidden folder.": "Patchy Remote te mape ne more uporabiti. Izberite mapo v svoji domači mapi, vendar ne same domače mape, Knjižnice ali skrite mape.",
-  "Installing Total CMS is turned off in Patchy UI’s Settings on the Mac.": "Nameščanje Total CMS je v nastavitvah Patchy UI na Macu izklopljeno."
+  "Installing Total CMS is turned off in Patchy UI’s Settings on the Mac.": "Nameščanje Total CMS je v nastavitvah Patchy UI na Macu izklopljeno.",
+  "Start the server first, so Patchy UI knows which PHP to set up.": "Najprej zaženite strežnik, da Patchy UI ve, kateri PHP naj nastavi.",
+  "That group isn’t on the Mac anymore.": "Te skupine ni več na Macu.",
+  "This site has no Composer project to update.": "To spletno mesto nima projekta Composer za posodobitev."
 }

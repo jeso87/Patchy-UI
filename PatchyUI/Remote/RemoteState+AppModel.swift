@@ -43,10 +43,11 @@ enum RemoteStateBuilder {
     nonisolated static var macName: String { Host.current().localizedName ?? "Mac" }
 
     /// Everything the phone shows, from what the Mac's window shows.
-    static func state(of model: AppModel, macName: String = macName) -> RemoteState {
+    /// `counts` are today's error and visit counts by site, which RemoteHost reads while a phone is connected.
+    static func state(of model: AppModel, macName: String = macName, counts: [String: LogCounts] = [:]) -> RemoteState {
         let sections = model.groups.sections(for: model.addresses)
         let order = sections.groups.flatMap(\.sites) + sections.ungrouped
-        let sites = order.compactMap { model.site($0) }.map { site(site: $0, in: model) }
+        let sites = order.compactMap { model.site($0) }.map { site(site: $0, in: model, counts: counts[$0.address]) }
         let groups = sections.groups.map {
             RemoteGroup(id: $0.group.id, name: $0.group.name, sites: $0.sites, isCollapsed: $0.group.isCollapsed)
         }
@@ -85,16 +86,26 @@ enum RemoteStateBuilder {
         return model.banner?.text
     }
 
-    static func site(site: Site, in model: AppModel) -> RemoteSite {
+    static func site(site: Site, in model: AppModel, counts: LogCounts? = nil) -> RemoteSite {
         let status = model.status(of: site)
         var shareName: String?
         if let domain = model.sharingDomain {
             shareName = String(ShareCopy.host(for: site, sharingDomain: domain).dropLast(domain.count + 1))
         }
-        return RemoteSite(address: site.address, aliases: site.aliases, folder: site.folder,
-                          folderExists: site.folderExists, health: RemoteSite.Health(status.severity),
-                          statusText: status.summary, share: share(of: site.address, in: model),
-                          shareName: shareName)
+        var remote = RemoteSite(address: site.address, aliases: site.aliases, folder: site.folder,
+                                folderExists: site.folderExists, health: RemoteSite.Health(status.severity),
+                                statusText: status.summary, share: share(of: site.address, in: model),
+                                shareName: shareName)
+        let project = model.composerProjects[site.address]
+        remote.composerAction = project.map(AppModel.updateButtonTitle)
+        // The overview's Images row: only for projects with the libvips package, once PHP has answered.
+        if project?.usesVips == true, let images = model.imageProcessing {
+            remote.imagesText = images.ready ? String(localized: "Fast image processing") : String(localized: "Standard image processing")
+            remote.offersFasterImages = !images.ready && images.canSetUp
+        }
+        remote.errorsToday = counts?.errors
+        remote.visitsToday = counts?.visits
+        return remote
     }
 
     static func share(of address: String, in model: AppModel) -> RemoteShare? {

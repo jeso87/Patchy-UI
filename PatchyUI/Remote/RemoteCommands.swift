@@ -13,6 +13,8 @@ struct RemoteCommands {
     var macName: String = RemoteStateBuilder.macName
     /// The only folder tree a phone may browse or use; tests swap in a scratch one.
     var home: URL = RemoteFiles.home
+    /// Today's log counts by site, as RemoteHost last read them.
+    var counts: [String: LogCounts] = [:]
 
     func handle(_ command: RemoteCommand) async -> RemoteResult {
         switch command {
@@ -35,6 +37,29 @@ struct RemoteCommands {
             return .ok
         case .share(let address, let mode):
             return await share(address, mode: mode)
+        case .readLog(let address, let kind, let lines):
+            guard let site = model.site(address) else { return .failure(Self.notFound(address)) }
+            return .log(await RemoteLogs.read(site: site, kind: kind, lines: lines))
+        case .createGroup(let name, let sites):
+            model.groups.createGroup(named: Self.groupName(name), sites: sites.filter { model.site($0) != nil })
+            return .ok
+        case .renameGroup(let id, let name):
+            guard model.groups.groups.contains(where: { $0.id == id }) else { return .failure(Self.groupMissing) }
+            model.groups.rename(id, to: Self.groupName(name))
+            return .ok
+        case .deleteGroup(let id):
+            guard let group = model.groups.groups.first(where: { $0.id == id }) else { return .failure(Self.groupMissing) }
+            model.deleteGroup(group)
+            return .ok
+        case .moveSite(let address, let groupID):
+            guard model.site(address) != nil else { return .failure(Self.notFound(address)) }
+            if let groupID, !model.groups.groups.contains(where: { $0.id == groupID }) { return .failure(Self.groupMissing) }
+            model.moveSite(address, to: groupID)
+            return .ok
+        case .updateComposer(let address):
+            return await updateComposer(address)
+        case .setUpFasterImages:
+            return await setUpFasterImages()
         case .unpairThisDevice:
             // RemoteHost handles this: it needs the device's identity.
             return .failure(RemoteFailure(code: .invalid, message: ""))
@@ -43,7 +68,7 @@ struct RemoteCommands {
         }
     }
 
-    var state: RemoteState { RemoteStateBuilder.state(of: model, macName: macName) }
+    var state: RemoteState { RemoteStateBuilder.state(of: model, macName: macName, counts: counts) }
 
     // MARK: Changes that run Patchy
 
@@ -152,6 +177,50 @@ struct RemoteCommands {
         return .success(draft)
     }
 
+    /// Runs a change with sudo never asking on the Mac, and turns its failure into an answer.
+    private func refusingPasswords(_ body: () async -> ErrorInfo?) async -> RemoteResult {
+        model.refusesPasswordPrompts = true
+        model.passwordWasRefused = false
+        defer { model.refusesPasswordPrompts = false }
+        guard let failure = await body() else { return .ok }
+        if model.passwordWasRefused { return .failure(Self.passwordRequired) }
+        return .failure(Self.failure(failure))
+    }
+
+    // MARK: Composer and faster images
+
+    private func updateComposer(_ address: String) async -> RemoteResult {
+        if let refusal = readyRefusal() { return .failure(refusal) }
+        guard let site = model.site(address) else { return .failure(Self.notFound(address)) }
+        if model.composerProjects[address] == nil { await model.loadComposerProject(for: site) }
+        guard model.composerProjects[address] != nil, model.environment != nil else {
+            return .failure(RemoteFailure(code: .invalid, message: String(localized: "This site has no Composer project to update.", comment: "Patchy Remote: shown on the phone when it asks to update a site without a composer.json.")))
+        }
+        if model.isBusy { return .failure(Self.busy) }
+        return await refusingPasswords { await model.performUpdatePackages(site) }
+    }
+
+    private func setUpFasterImages() async -> RemoteResult {
+        if let refusal = readyRefusal() { return .failure(refusal) }
+        if model.imageProcessing == nil { await model.loadImageProcessing() }
+        guard let images = model.imageProcessing else {
+            return .failure(RemoteFailure(code: .invalid, message: String(localized: "Start the server first, so Patchy UI knows which PHP to set up.", comment: "Patchy Remote: shown on the phone when Set Up Faster Images can’t tell the server’s PHP.")))
+        }
+        if images.ready { return .ok }
+        guard images.canSetUp, !model.debugImageProcessing else {
+            return .failure(RemoteFailure(code: .invalid, message: String(localized: "This PHP can’t load libvips, so Total CMS uses its standard image tools.")))
+        }
+        if model.isBusy { return .failure(Self.busy) }
+        // Setting it up restarts a running server, which touches routing.
+        if model.serverRunning, !model.trustEnabled { return .failure(Self.passwordRequired) }
+        return await refusingPasswords { await model.performSetUpFasterImages() }
+    }
+
+    private func readyRefusal() -> RemoteFailure? {
+        guard model.phase == .ready else { return RemoteFailure(code: .invalid, message: state.problem ?? "") }
+        return model.isBusy ? Self.busy : nil
+    }
+
     // MARK: Sharing
 
     private func share(_ address: String, mode: RemoteShareMode) async -> RemoteResult {
@@ -202,6 +271,17 @@ struct RemoteCommands {
 
     static var unsupportedVersion: RemoteFailure {
         RemoteFailure(code: .unsupportedVersion, message: String(localized: "Patchy Remote and Patchy UI need updating to work together. Update both, then try again.", comment: "Patchy Remote: shown when the phone and Mac apps speak different versions."))
+    }
+
+    /// A group name as the window's dialog takes it: trimmed, "Untitled Group" when empty, kept short.
+    static func groupName(_ raw: String) -> String {
+        let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        let name = trimmed.isEmpty ? String(localized: "Untitled Group", comment: "Name given to a sidebar group left unnamed.") : trimmed
+        return String(name.prefix(100))
+    }
+
+    static var groupMissing: RemoteFailure {
+        RemoteFailure(code: .notFound, message: String(localized: "That group isn’t on the Mac anymore.", comment: "Patchy Remote: shown on the phone when a group it named was deleted on the Mac."))
     }
 
     static var addFailureFallback: String { AppModel.addFailureMessage(code: nil) }

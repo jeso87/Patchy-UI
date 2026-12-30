@@ -520,5 +520,8 @@
   "Unpair": "取消配对",
   "Use a folder name without slashes that doesn’t start with a dot.": "请使用不含斜杠且不以句点开头的文件夹名称。",
   "Patchy Remote can’t use that folder. Choose one inside your home folder, other than the home folder itself, Library or a hidden folder.": "Patchy Remote 无法使用该文件夹。请在你的个人文件夹中选择一个文件夹，但不能是个人文件夹本身、“资源库”或隐藏文件夹。",
-  "Installing Total CMS is turned off in Patchy UI’s Settings on the Mac.": "Mac 上 Patchy UI 的设置中已关闭安装 Total CMS。"
+  "Installing Total CMS is turned off in Patchy UI’s Settings on the Mac.": "Mac 上 Patchy UI 的设置中已关闭安装 Total CMS。",
+  "Start the server first, so Patchy UI knows which PHP to set up.": "请先启动服务器，以便 Patchy UI 知道要设置哪个 PHP。",
+  "That group isn’t on the Mac anymore.": "该群组已不在这台 Mac 上。",
+  "This site has no Composer project to update.": "此网站没有可更新的 Composer 项目。"
 }

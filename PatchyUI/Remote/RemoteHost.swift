@@ -1,6 +1,7 @@
 import AppKit
 import Foundation
 import Observation
+import PatchyKit
 import PatchyRemoteKit
 
 /// Patchy Remote's side on the Mac: owns the listener while Remote is on, keeps the paired
@@ -37,6 +38,8 @@ final class RemoteHost: RemoteServerDelegate {
     private(set) var invite: RemotePairingInvite?
     private(set) var pairingRequest: PairingRequest?
     private(set) var server: RemoteServer?
+    /// Today's error and visit counts by site, read while a phone is connected.
+    private(set) var logCounts: [String: LogCounts] = [:]
 
     /// Demo mode shows the tab with made-up devices and never listens, unless `-PatchyDebugRemote YES`.
     @ObservationIgnored let isDemo: Bool
@@ -49,6 +52,9 @@ final class RemoteHost: RemoteServerDelegate {
     @ObservationIgnored private let coalescer = BroadcastCoalescer()
     @ObservationIgnored private var lastSent: RemoteState?
     @ObservationIgnored private var observing = false
+    @ObservationIgnored private var detailsTask: Task<Void, Never>?
+    /// How often the details only the overview reads (Composer, images, today's counts) are re-read.
+    static let detailsInterval: Duration = .seconds(10)
 
     init(model: AppModel, store: RemoteDeviceStore? = nil, defaults: UserDefaults = .standard,
          macName: String = RemoteStateBuilder.macName) {
@@ -169,6 +175,7 @@ final class RemoteHost: RemoteServerDelegate {
         connected = []
         lastSent = nil
         model.remoteKeepsFresh = false
+        followDetails()
     }
 
     // MARK: Pairing
@@ -316,7 +323,7 @@ final class RemoteHost: RemoteServerDelegate {
             }
             return .ok
         }
-        let result = await RemoteCommands(model: model, macName: macName).handle(command)
+        let result = await RemoteCommands(model: model, macName: macName, counts: logCounts).handle(command)
         stateChanged()
         return result
     }
@@ -334,8 +341,41 @@ final class RemoteHost: RemoteServerDelegate {
         let arrived = !devices.subtracting(connected).isEmpty
         connected = devices
         model.remoteKeepsFresh = !devices.isEmpty
+        followDetails()
         if devices.isEmpty { lastSent = nil }
         if arrived { stateChanged() }
+    }
+
+    // MARK: Overview details
+
+    /// While a phone is connected, keeps what only the window's overview reads up to date for every
+    /// site: Composer projects, the Images row's PHP check, and today's error and visit counts.
+    private func followDetails() {
+        guard !connected.isEmpty else {
+            detailsTask?.cancel()
+            detailsTask = nil
+            return
+        }
+        guard detailsTask == nil else { return }
+        detailsTask = Task { [weak self] in
+            while !Task.isCancelled {
+                await self?.readDetails()
+                try? await Task.sleep(for: Self.detailsInterval)
+            }
+        }
+    }
+
+    func readDetails() async {
+        let sites = model.sites
+        let projects = await RemoteLogs.composerProjects(for: sites)
+        for site in sites where model.composerProjects[site.address] != projects[site.address] {
+            model.composerProjects[site.address] = projects[site.address]
+        }
+        if projects.values.contains(where: \.usesVips), model.imageProcessing?.php != model.snapshot.activePHP {
+            await model.loadImageProcessing()
+        }
+        let counts = await RemoteLogs.counts(for: sites)
+        if counts != logCounts { logCounts = counts }
     }
 
     // MARK: Sending state
@@ -346,7 +386,7 @@ final class RemoteHost: RemoteServerDelegate {
         guard !observing else { return }
         observing = true
         _ = withObservationTracking {
-            RemoteStateBuilder.state(of: model, macName: macName)
+            RemoteStateBuilder.state(of: model, macName: macName, counts: logCounts)
         } onChange: { [weak self] in
             Task { @MainActor in
                 self?.observing = false
@@ -365,7 +405,7 @@ final class RemoteHost: RemoteServerDelegate {
         guard let server else { return }
         observeState()
         guard !connected.isEmpty else { return }
-        let state = RemoteStateBuilder.state(of: model, macName: macName)
+        let state = RemoteStateBuilder.state(of: model, macName: macName, counts: logCounts)
         guard state != lastSent else { return }
         lastSent = state
         server.broadcast(state)

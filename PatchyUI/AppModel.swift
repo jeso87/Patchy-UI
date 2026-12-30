@@ -1460,43 +1460,45 @@ final class AppModel {
     }
 
     func updatePackages(_ site: Site) {
-        guard !isBusy, let project = composerProjects[site.address], let environment else { return }
+        guard !isBusy, composerProjects[site.address] != nil, environment != nil else { return }
+        Task { if let failure = await performUpdatePackages(site) { sheet = .error(failure) } }
+    }
+
+    /// Runs Composer's update for a site with a composer.json, installing Composer first if needed.
+    func performUpdatePackages(_ site: Site) async -> ErrorInfo? {
+        guard let project = composerProjects[site.address], let environment else { return nil }
         guard let php = snapshot.activePHP else {
-            sheet = .error(ErrorInfo(title: String(localized: "Couldn’t update \(site.address)", comment: "Title of an error sheet."),
-                                     message: String(localized: "Start the server first, so Patchy UI knows which PHP to update with."),
-                                     details: ""))
-            return
+            return ErrorInfo(title: String(localized: "Couldn’t update \(site.address)", comment: "Title of an error sheet."),
+                             message: String(localized: "Start the server first, so Patchy UI knows which PHP to update with."),
+                             details: "")
         }
         let address = site.address
         let command = ComposerCommand.update(project: project.folder, php: php, in: environment)
         let step = project.usesTotalCMS ? String(localized: "Updating Total CMS and its plugins", comment: "Progress step shown while a change runs.")
                                          : String(localized: "Updating packages", comment: "Progress step shown while a change runs.")
-        Task {
-            if !environment.composerInstalled {
-                let install = String(localized: "Installing Composer", comment: "Progress step shown while a change runs.")
-                let result = await runTask(step: install, steps: [install, step], refresh: false) { client, _, output in
-                    await client.installComposer(onOutput: output)
-                }
-                guard environment.composerInstalled else {
-                    sheet = .error(ErrorInfo(title: String(localized: "Couldn’t install Composer", comment: "Title of an error sheet."),
-                                             message: String(localized: "Nothing was changed. Show Details has the exact message from Homebrew.", comment: "Message in an error sheet."),
-                                             details: "$ brew install composer\n" + result.output))
-                    return
-                }
+        if !environment.composerInstalled {
+            let install = String(localized: "Installing Composer", comment: "Progress step shown while a change runs.")
+            let result = await runTask(step: install, steps: [install, step], refresh: false) { client, _, output in
+                await client.installComposer(onOutput: output)
             }
-            let result = await runTask(step: step, refresh: false) { client, _, output in
-                await client.run(command, onOutput: output)
-            }
-            if result.succeeded {
-                banner = Banner(severity: .ok, text: project.usesTotalCMS
-                                ? String(localized: "Total CMS and its plugins are up to date.", comment: "Banner under the toolbar.")
-                                : String(localized: "Packages are up to date.", comment: "Banner under the toolbar."))
-            } else {
-                sheet = .error(ErrorInfo(title: String(localized: "Couldn’t update \(address)", comment: "Title of an error sheet."),
-                                         message: String(localized: "Nothing else was changed. Show Details has the exact message from Composer."),
-                                         details: command.displayLine + "\n" + result.output))
+            guard environment.composerInstalled else {
+                return ErrorInfo(title: String(localized: "Couldn’t install Composer", comment: "Title of an error sheet."),
+                                 message: String(localized: "Nothing was changed. Show Details has the exact message from Homebrew.", comment: "Message in an error sheet."),
+                                 details: "$ brew install composer\n" + result.output)
             }
         }
+        let result = await runTask(step: step, refresh: false) { client, _, output in
+            await client.run(command, onOutput: output)
+        }
+        guard result.succeeded else {
+            return ErrorInfo(title: String(localized: "Couldn’t update \(address)", comment: "Title of an error sheet."),
+                             message: String(localized: "Nothing else was changed. Show Details has the exact message from Composer."),
+                             details: command.displayLine + "\n" + result.output)
+        }
+        banner = Banner(severity: .ok, text: project.usesTotalCMS
+                        ? String(localized: "Total CMS and its plugins are up to date.", comment: "Banner under the toolbar.")
+                        : String(localized: "Packages are up to date.", comment: "Banner under the toolbar."))
+        return nil
     }
 
     // MARK: Faster images (libvips)
@@ -1517,7 +1519,14 @@ final class AppModel {
     /// Installs libvips if needed, turns on `ffi.enable` for the active PHP with a file in its
     /// `conf.d`, and restarts a running server so Apache's PHP reads it. Judged by asking PHP again.
     func setUpFasterImages() {
-        guard !isBusy, !debugImageProcessing, let environment, let state = imageProcessing, state.canSetUp else { return }
+        guard !isBusy, !debugImageProcessing, environment != nil, imageProcessing?.canSetUp == true else { return }
+        Task { if let failure = await performSetUpFasterImages() { sheet = .error(failure) } }
+    }
+
+    /// Installs libvips if needed, turns on `ffi.enable` for the active PHP and restarts a running
+    /// server. Nil when PHP can use libvips afterwards (or nothing could be set up).
+    func performSetUpFasterImages() async -> ErrorInfo? {
+        guard !debugImageProcessing, let environment, let state = imageProcessing, state.canSetUp else { return nil }
         let install = String(localized: "Installing libvips", comment: "Progress step shown while a change runs. libvips is an image library; keep the name.")
         let enable = String(localized: "Turning on libvips for PHP \(state.php)", comment: "Progress step shown while a change runs. libvips is an image library; keep the name.")
         let restart = String(localized: "Restarting the server…", comment: "Progress step shown while a change runs.")
@@ -1525,47 +1534,43 @@ final class AppModel {
         let needsRestart = serverRunning
         let steps = (needsInstall ? [install] : []) + [enable] + (needsRestart ? [restart] : [])
         let title = String(localized: "Couldn’t set up faster images", comment: "Title of an error sheet.")
-        Task {
-            if needsInstall {
-                let result = await runTask(step: install, steps: steps, refresh: false) { client, _, output in
-                    await client.installVips(onOutput: output)
-                }
-                guard environment.vipsInstalled else {
-                    sheet = .error(ErrorInfo(title: title,
-                                             message: String(localized: "libvips couldn’t be installed, so nothing was changed. Show Details has the exact message from Homebrew.", comment: "Message in an error sheet. libvips is an image library; keep the name."),
-                                             details: "$ brew install vips\n" + result.output))
-                    return
-                }
+        if needsInstall {
+            let result = await runTask(step: install, steps: steps, refresh: false) { client, _, output in
+                await client.installVips(onOutput: output)
             }
-            let written = await runTask(step: enable, steps: steps, refresh: false) { _, _, _ in
-                do {
-                    try state.writeSetting()
-                    return CommandResult(exitCode: 0, output: "")
-                } catch {
-                    return CommandResult(exitCode: 1, output: error.localizedDescription)
-                }
-            }
-            guard written.succeeded else {
-                sheet = .error(ErrorInfo(title: title,
-                                         message: String(localized: "Patchy UI couldn’t save the PHP setting. Show Details has the exact message.", comment: "Message in an error sheet."),
-                                         details: "\(state.settingFile()?.path ?? "")\n\(written.output)"))
-                return
-            }
-            var restartResult = CommandResult(exitCode: 0, output: "")
-            if needsRestart {
-                restartResult = await runTask(step: restart, steps: steps) { client, askpass, output in
-                    await client.restart(askpass: askpass, onOutput: output)
-                }
-            }
-            await loadImageProcessing()
-            if imageProcessing?.ready == true {
-                banner = Banner(severity: .ok, text: String(localized: "Faster images are on. Total CMS now uses libvips.", comment: "Banner under the toolbar. libvips is an image library; keep the name."))
-            } else {
-                sheet = .error(ErrorInfo(title: title,
-                                         message: String(localized: "The setup finished, but PHP still can’t use libvips. Show Details has what PHP reports.", comment: "Message in an error sheet. libvips is an image library; keep the name."),
-                                         details: (imageProcessing?.summary ?? "") + "\n\n" + restartResult.details))
+            guard environment.vipsInstalled else {
+                return ErrorInfo(title: title,
+                                 message: String(localized: "libvips couldn’t be installed, so nothing was changed. Show Details has the exact message from Homebrew.", comment: "Message in an error sheet. libvips is an image library; keep the name."),
+                                 details: "$ brew install vips\n" + result.output)
             }
         }
+        let written = await runTask(step: enable, steps: steps, refresh: false) { _, _, _ in
+            do {
+                try state.writeSetting()
+                return CommandResult(exitCode: 0, output: "")
+            } catch {
+                return CommandResult(exitCode: 1, output: error.localizedDescription)
+            }
+        }
+        guard written.succeeded else {
+            return ErrorInfo(title: title,
+                             message: String(localized: "Patchy UI couldn’t save the PHP setting. Show Details has the exact message.", comment: "Message in an error sheet."),
+                             details: "\(state.settingFile()?.path ?? "")\n\(written.output)")
+        }
+        var restartResult = CommandResult(exitCode: 0, output: "")
+        if needsRestart {
+            restartResult = await runTask(step: restart, steps: steps) { client, askpass, output in
+                await client.restart(askpass: askpass, onOutput: output)
+            }
+        }
+        await loadImageProcessing()
+        guard imageProcessing?.ready == true else {
+            return ErrorInfo(title: title,
+                             message: String(localized: "The setup finished, but PHP still can’t use libvips. Show Details has what PHP reports.", comment: "Message in an error sheet. libvips is an image library; keep the name."),
+                             details: (imageProcessing?.summary ?? "") + "\n\n" + restartResult.details)
+        }
+        banner = Banner(severity: .ok, text: String(localized: "Faster images are on. Total CMS now uses libvips.", comment: "Banner under the toolbar. libvips is an image library; keep the name."))
+        return nil
     }
 
     // MARK: Site shortcuts
