@@ -221,8 +221,8 @@ struct SidebarView: View {
             .padding(.top, 16)
     }
 
-    @ViewBuilder private var footer: some View {
-        if !model.footerText.isEmpty || !model.trustEnabled || model.groupSuggestion != nil {
+    /// Always shown, so the Settings gear has a home at the bottom of the sidebar (as in Sarcio and Kopya).
+    private var footer: some View {
             VStack(alignment: .leading, spacing: 8) {
                 if let suggestion = model.groupSuggestion {
                     GroupSuggestionCard(suggestion: suggestion)
@@ -239,8 +239,20 @@ struct SidebarView: View {
                         .fontWeight(.medium)
                     }
                 }
-                if !model.footerText.isEmpty {
-                    Text(model.footerText)
+                HStack(spacing: 8) {
+                    SettingsLink {
+                        Label("Settings…", systemImage: "gearshape")
+                            .labelStyle(.iconOnly)
+                            .font(.system(size: 15))
+                            .frame(width: 22, height: 22)
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.borderless)
+                    .help(String(localized: "Settings…"))
+                    if !model.footerText.isEmpty {
+                        Text(model.footerText)
+                            .lineLimit(1)
+                    }
                 }
             }
             .font(.system(size: 11.5))
@@ -250,7 +262,6 @@ struct SidebarView: View {
             .padding(.top, 10)
             .padding(.bottom, 12)
             .overlay(alignment: .top) { Divider() }
-        }
     }
 }
 
