@@ -75,6 +75,10 @@ public enum RemoteCommand: Codable, Sendable, Equatable {
     case listFolder(path: String?)
     /// Makes a folder named `name` inside `parent` and answers with the new folder's listing.
     case createFolder(parent: String, name: String)
+
+    /// The phone's Forget This Mac: the Mac deletes this device's key and drops its connections.
+    /// Answers `.ok` before the connection closes.
+    case unpairThisDevice
 }
 
 public struct RemoteHello: Codable, Sendable, Equatable {
