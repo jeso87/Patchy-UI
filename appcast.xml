@@ -3,6 +3,22 @@
     <channel>
         <title>Patchy UI</title>
         <item>
+            <title>1.5.1.5</title>
+            <pubDate>Wed, 30 Dec 2026 13:51:51 -0500</pubDate>
+            <sparkle:version>17</sparkle:version>
+            <sparkle:shortVersionString>1.5.1.5</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[### New
+
+- **Shared sites come back after a restart.** With **Open Patchy UI when I log in** turned on in Settings › General, the sites you were sharing when Patchy UI quit are shared again when it next opens, at the same addresses, so links you've already sent keep working. It waits for the server to start, and tries again for a couple of minutes if the network isn't ready yet. A link with a password comes back with a new password, and Patchy UI tells you so. Random and trycloudflare.com links aren't brought back, since they'd get new addresses. Stopping a share, or stopping the server, means it won't come back. To keep Open at Login without this, turn off **Share sites again when Patchy UI opens** just below it.
+- **Faster images for the Total CMS 3 beta.** Total CMS sites built on its PHP 8.4 releases can process images with libvips, which is faster and adds JPEG XL. Their overview now shows an **Images** row, and **Set Up Faster Images** installs libvips and turns it on for the server's PHP.
+- **Settings from the sidebar.** A gear at the bottom of the sidebar opens Settings, next to the site count.
+
+Still made for **Patchy 1.5.1**.
+]]></description>
+            <enclosure url="https://github.com/jeso87/Patchy-UI/releases/download/v1.5.1.5/PatchyUI-1.5.1.5.dmg" length="3179747" type="application/octet-stream" sparkle:edSignature="JWDBKX1LDfyIisewpDaG8WWdJZK+sVzNyi322otki1ITncQ1oO2UiTtRqTTClcYHXFKH2nLXxq8YyuFnKBsgBw=="/>
+        </item>
+        <item>
             <title>1.5.1.4</title>
             <pubDate>Wed, 30 Dec 2026 05:36:44 -0500</pubDate>
             <sparkle:version>16</sparkle:version>
@@ -31,21 +47,6 @@ Still made for **Patchy 1.5.1**.
 Still made for **Patchy 1.5.1**.
 ]]></description>
             <enclosure url="https://github.com/jeso87/Patchy-UI/releases/download/v1.5.1.3/PatchyUI-1.5.1.3.dmg" length="3037845" type="application/octet-stream" sparkle:edSignature="8XreF5Oseg5n8jb66AU55K7A1q3Mq4guCcZwz2K8eojBbcc65KuNAn9aBxwv4f+vurJtWcoPXD+rahJZ6tccCw=="/>
-        </item>
-        <item>
-            <title>1.5.1.2</title>
-            <pubDate>Thu, 12 Nov 2026 18:19:32 -0500</pubDate>
-            <sparkle:version>14</sparkle:version>
-            <sparkle:shortVersionString>1.5.1.2</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <description sparkle:format="markdown"><![CDATA[### New
-
-- **Your own Total CMS defaults.** Settings › General has a new **New Total CMS sites start with** section: pick the layout, starter, frontend tools and whether templates are kept in Git, and New Site starts with your choices. You can still change them for each site.
-- **Keep templates in Git** is now off by default.
-
-Still made for **Patchy 1.5.1**.
-]]></description>
-            <enclosure url="https://github.com/jeso87/Patchy-UI/releases/download/v1.5.1.2/PatchyUI-1.5.1.2.dmg" length="3033811" type="application/octet-stream" sparkle:edSignature="4g9R2XKhURKIMSJUDa6+KJSitcxtO2sQDENGUSfLFjK392jGW2Rt8op2Ozn6uLEAmrvz+dd8IdImoZVRwkP8CQ=="/>
         </item>
     </channel>
 </rss>
