@@ -221,7 +221,8 @@ final class AppModel {
     /// times, since the network is often still coming up right after login.
     @ObservationIgnored private var restoreAttempts: [String: Int] = [:]
     @ObservationIgnored private var shareSavingDisabled = false
-    @ObservationIgnored private let shareStore = SavedShareStore.standard
+    @ObservationIgnored private let shareStore = AppModel.runsUnderTests
+        ? SavedShareStore(file: AppModel.testDataFolder.appending(path: "shares.json")) : SavedShareStore.standard
 
     var compatibilityDismissed = false
 
@@ -238,7 +239,16 @@ final class AppModel {
     var groupNameDialogShown = false
     var groupNameDialogIsRename = false
     var groupNameDraft = ""
-    @ObservationIgnored private let groupStore = SiteGroupStore.standard
+    @ObservationIgnored let groupStore = AppModel.runsUnderTests
+        ? SiteGroupStore(file: AppModel.testDataFolder.appending(path: "groups.json")) : SiteGroupStore.standard
+
+    /// True inside the hosted app tests. The app's own files (groups, saved shares) then live in a
+    /// scratch folder, so a test can never overwrite the person's data. A test once emptied the
+    /// real groups.json, 2026-12-30.
+    nonisolated static let runsUnderTests = ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil
+        || ProcessInfo.processInfo.environment["XCTestBundlePath"] != nil
+    nonisolated static let testDataFolder = FileManager.default.temporaryDirectory
+        .appending(path: "PatchyUITests-\(ProcessInfo.processInfo.processIdentifier)", directoryHint: .isDirectory)
 
     /// Created on first use so `--dump-state` never starts Sparkle.
     @ObservationIgnored lazy var updater = AppUpdater()
