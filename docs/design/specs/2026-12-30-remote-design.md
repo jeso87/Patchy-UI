@@ -1,0 +1,148 @@
+# Patchy Remote: control Patchy UI from an iPhone or iPad
+
+Status: approved design, 2026-12-30. Branch `remote`.
+
+## Goal
+
+A companion app, **Patchy Remote** (iOS/iPadOS 17+), that does from a phone what a person can do in
+Patchy UI's window on the Mac: see every site and its health, start, stop and restart the server,
+switch PHP, share a site (every share choice the Mac offers), stop sharing, copy or send the link
+and password, add a site (browsing the Mac's folders and creating new ones), change a site's
+folder, remove a site, and refresh certificates. It needs pairing, and it must never give a
+stranger on the network control of the Mac.
+
+The audience is the same as Patchy UI's: people who don't use Terminal. Copy is plain language;
+technical terms appear only behind Show Details.
+
+## Decisions
+
+**Patchy UI is the server; the phone never runs Patchy.** Every command goes through `AppModel`,
+the same code path as a click in the window, so status, busy handling, password-free checks and
+error explanations stay identical. Patchy's `--json` contract is untouched.
+
+**Direct connection, not iCloud.** Kopya's phone link uses the private CloudKit database through
+ApprovalKit. That isn't reused here:
+- ApprovalKit requires macOS 26 and Patchy UI supports macOS 14.
+- CloudKit for this Developer ID app needs an iCloud container registered in the developer portal
+  (Joshua's Apple login), and round trips of 1–3 s would make folder browsing feel broken.
+
+Instead, the same shape Apple uses in its peer-to-peer sample ("Building a custom peer-to-peer
+protocol"): Bonjour on the local network, **TLS 1.2 with pre-shared keys** (Network.framework),
+WebSocket framing, JSON messages. It works on the same Wi-Fi with no setup, and away from home
+over Tailscale or any VPN, because the invite carries the Mac's addresses and port and the phone
+tries them after Bonjour. Nothing is exposed to the internet, and there is no relay to run.
+
+**Off by default.** Remote listens only after the person turns on *Allow Patchy Remote* in
+Settings › Remote. Turning it off stops the listener and drops connections.
+
+**Pairing needs presence at the Mac.**
+1. Settings › Remote › *Pair iPhone or iPad…* shows a QR code (`RemotePairingInvite`): Mac ID and
+   name, Bonjour name, addresses, port, and a fresh 32-byte secret, valid five minutes, one use.
+2. The phone scans it (or pastes the code text) and connects with the secret as the TLS PSK
+   (identity `pairing`). It sends `hello` with its device ID and name.
+3. The Mac shows "*Device name* wants to control Patchy UI. **Pair** / **Don't Pair**". Only a click
+   pairs. The Mac generates a new random 32-byte key for that device, stores it in its Keychain,
+   answers `.paired(grant)`, and retires the invite.
+4. The phone stores `RemotePairedMac` (with its key) in its Keychain and reconnects with
+   identity = device ID, PSK = its key. A pairing connection can do nothing but pair.
+
+Unpairing on either side deletes the key; the Mac drops the device's connections at once.
+
+**What a phone can't do.** Anything that needs the Mac password. With password-free mode off, the
+commands that change routing answer `passwordRequired`, and the phone says to set up password-free
+mode on the Mac. A phone never sees or sends the Mac password. Setup, trust, Composer updates and
+"Set Up Faster Images" stay Mac-only in v1.
+
+**Files.** `listFolder` and `createFolder` are limited to the home folder (paths are standardized
+and symlinks resolved before the check), hide dot-files, list folders before files, and mark a
+folder that a site already uses.
+
+## Layout
+
+| Piece | Where | Owner |
+|---|---|---|
+| Contract: messages, state, pairing types | `PatchyRemoteKit/Sources/PatchyRemoteKit/RemoteProtocol.swift` | fixed (lead) |
+| Transport: `RemoteServer`, `RemoteClient`, TLS-PSK, Bonjour, WebSocket | `PatchyRemoteKit/Sources/PatchyRemoteKit/` (all other files) + its tests | transport agent |
+| Mac host: `RemoteHost`, state mapping, command handling, Keychain, Settings › Remote | `PatchyUI/Remote/`, small hooks in `AppModel.swift` and `SettingsView.swift`, translations | mac agent |
+| iOS app | `PatchyRemote/` | ios agent |
+| `project.yml`, CLAUDE.md, README | repo root | lead |
+
+`RemoteTransport.swift` fixes the public API of the transport (signatures with empty bodies) so
+the apps build against it while it's written. Don't rename or remove anything in it; adding
+parameters with defaults is fine.
+
+## Transport (PatchyRemoteKit)
+
+- `NWListener` with TLS (PSK) + `NWProtocolWebSocket`, advertising `NWListener.Service(name:
+  serviceName, type: "_patchyui._tcp")`. The port is fixed once chosen (Patchy UI stores it) so the
+  invite's `port` and Tailscale addresses keep working.
+- TLS 1.2, PSK ciphersuite only (`TLS_PSK_WITH_AES_128_GCM_SHA256`), as in Apple's sample. The
+  server picks the key with `sec_protocol_options_set_pre_shared_key_selection_block`: identity
+  `pairing` → the current invite secret; identity = a device UUID string → that device's key;
+  anything else → no key (handshake fails).
+- **Bind the connection to the device.** After TLS, the first message must be `hello`, and its
+  `deviceID` must be the identity whose key completed the handshake. If Network.framework doesn't
+  expose which identity was used, add an application-level challenge: the server sends a nonce,
+  the phone answers with HMAC-SHA256(key, nonce ‖ deviceID), the server checks it. Either way, a
+  connection is never treated as device X without proof of X's key.
+- `RemoteMessage` JSON per WebSocket text message. Limits: 4 MB per message, 30 s per request
+  (120 s for pairing approval), at most 3 pairing attempts per invite, then it's retired.
+- Server: keeps paired connections, `broadcast(state)` to all of them, `disconnect(deviceID:)`,
+  reports `connectedDevicesChanged`. Handles requests concurrently but answers each by `id`.
+- Client: `@Observable`, connects via Bonjour service name first, then each `hosts` entry with
+  `port`; reconnects with backoff (1, 2, 5, 10 s) while connected is wanted; `send` waits for the
+  matching response; `.state` messages update `state`. `pair(invite:hello:)` does the pairing flow.
+- Tests (`swift test` on macOS, in-process loopback on 127.0.0.1): pairing approved and declined,
+  paired command round trip, wrong key or unknown device rejected, a pairing connection can't send
+  commands, broadcast reaches clients, `disconnect(deviceID:)` drops a client, an expired invite
+  fails.
+
+## Mac host (PatchyUI/Remote)
+
+- `RemoteHost` (`@MainActor @Observable`), created by `AppModel` at launch when Remote is on.
+  Implements `RemoteServerDelegate`.
+- Storage: paired devices (`RemotePairedDevice`) in the login Keychain, service
+  `com.87dash.PatchyUI.remote`; the Mac ID and port in UserDefaults (`RemoteMacID`, `RemotePort`);
+  `RemoteEnabled` (off by default). Keys are never logged.
+- State: `RemoteState` built from `AppModel` (sites in sidebar order with `SiteStatus` text and
+  health, shares with link/username/password, groups, server text, PHP versions, trust, busy text,
+  banner). Broadcast after every snapshot or share change, coalesced to at most one per 250 ms.
+  While a device is connected, the poll runs at the fast (3 s) rate.
+- Commands call AppModel's existing actions without UI: no confirmation dialogs (the phone
+  confirms), no sheets. Add Site follows the Add Site sheet's logic (`AddDraft`, Total CMS install
+  when asked and Composer is available), returning the same plain explanations. Busy → `.busy`;
+  needs password with trust off → `.passwordRequired`; unknown site → `.notFound`.
+- Settings › Remote (new tab): *Allow Patchy Remote* switch with a one-line explanation; *Pair
+  iPhone or iPad…* showing the QR code (CoreImage) and a countdown; the pending pairing request
+  with Pair / Don't Pair (also brought forward as an alert in the main window, so a person standing
+  at the Mac sees it); paired devices with last seen and Unpair; the addresses the phone can use
+  away from home (Tailscale) shown behind Show Details.
+- Every new string goes into all 35 language files (see CLAUDE.md, Localization).
+
+## iOS app (PatchyRemote)
+
+- SwiftUI, iOS 17, iPhone and iPad. `NavigationSplitView` on iPad, stack on iPhone.
+- First run: what it is, then *Pair with Patchy UI* → camera scanner (VisionKit
+  `DataScannerViewController`, AVFoundation fallback) or *Paste Code*. Then "Waiting for you to click
+  Pair on your Mac…", then the Mac.
+- Several Macs can be paired; a list when more than one.
+- Mac screen: server status line (Running · PHP 8.4) with Start / Stop / Restart and a PHP menu;
+  sites grouped like the Mac's sidebar, with health marks and a link mark when shared; search.
+- Site screen: status, folder, share card (link, username/password, Copy Link, Copy Address and
+  Password, Share… sheet, Stop Sharing); Share menu with the same choices as the Mac's
+  (`ShareCopy.choices`: the site's address open or with a password, Change Address…, a random address
+  with or without a password, a trycloudflare link; without a domain, one Share button); Change
+  Folder…; Remove Site (confirmation).
+- Add Site: name field (".test" hint, like the Mac), folder picker that browses the Mac
+  (`listFolder`) with New Folder (`createFolder`), www switch, Install Total CMS 3 switch.
+- Errors are the Mac's messages. `passwordRequired` explains password-free mode is set up on the Mac.
+  Connection lost shows a calm banner and reconnects.
+- `-PatchyRemoteDemo YES` runs against an in-app fake Mac (made-up sites, like the Mac's demo mode),
+  for layout checks and screenshots without a Mac. English only in v1.
+
+## Done when
+
+- `swift test` passes in PatchyKit and PatchyRemoteKit; the app tests pass; both apps build.
+- Live: the Debug Mac app with Remote on, and the iOS app in the Simulator, pair through the QR
+  text, list the real sites, share and stop sharing a throwaway site, add and remove a throwaway site
+  in a new folder created from the phone, and restart the server.

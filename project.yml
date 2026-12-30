@@ -3,11 +3,14 @@ options:
   bundleIdPrefix: com.87dash
   deploymentTarget:
     macOS: "14.0"
+    iOS: "17.0"
   createIntermediateGroups: true
   developmentLanguage: en
 packages:
   PatchyKit:
     path: PatchyKit
+  PatchyRemoteKit:
+    path: PatchyRemoteKit
   Sparkle:
     url: https://github.com/sparkle-project/Sparkle
     from: "2.6.0"
@@ -19,6 +22,7 @@ targets:
       - PatchyUI
     dependencies:
       - package: PatchyKit
+      - package: PatchyRemoteKit
       - package: Sparkle
     info:
       path: PatchyUI/Info.plist
@@ -59,6 +63,41 @@ targets:
                         zh-HK]
         CODE_SIGN_STYLE: Automatic
         DEVELOPMENT_TEAM: LY424U3HLD
+  # The iPhone and iPad remote. Talks to Patchy UI on a Mac through PatchyRemoteKit; never runs Patchy.
+  Patchy Remote:
+    type: application
+    platform: iOS
+    sources:
+      - PatchyRemote
+    dependencies:
+      - package: PatchyRemoteKit
+    info:
+      path: PatchyRemote/Info.plist
+      properties:
+        CFBundleDisplayName: Patchy Remote
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: true
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        UISupportedInterfaceOrientations~ipad: [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        NSLocalNetworkUsageDescription: Patchy Remote finds Patchy UI on your Mac over the local network.
+        NSBonjourServices: [_patchyui._tcp]
+        NSCameraUsageDescription: Patchy Remote scans the pairing code that Patchy UI shows on your Mac.
+        ITSAppUsesNonExemptEncryption: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.87dash.PatchyRemote
+        PRODUCT_NAME: Patchy Remote
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: LY424U3HLD
   PatchyUITests:
     type: bundle.unit-test
     platform: macOS
@@ -79,6 +118,14 @@ targets:
         TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Patchy UI.app/Contents/MacOS/Patchy UI"
         BUNDLE_LOADER: "$(TEST_HOST)"
 schemes:
+  Patchy Remote:
+    build:
+      targets:
+        Patchy Remote: all
+    run:
+      config: Debug
+    archive:
+      config: Release
   Patchy UI:
     build:
       targets:
