@@ -10,7 +10,7 @@ import Testing
         let folder = FileManager.default.temporaryDirectory.appending(path: "patchyui-shares-\(UUID().uuidString)")
         defer { try? FileManager.default.removeItem(at: folder) }
         let store = SavedShareStore(file: folder.appending(path: "shares.json"))
-        let shares = modes.enumerated().map { SavedShare(address: "site\($0.offset).test", mode: $0.element) }
+        let shares = modes.enumerated().map { SavedShare(address: "site\($0.offset).test", mode: $0.element, domain: "example.com") }
         store.save(shares)
         #expect(store.load() == shares)
     }
@@ -19,7 +19,7 @@ import Testing
         let folder = FileManager.default.temporaryDirectory.appending(path: "patchyui-shares-\(UUID().uuidString)")
         defer { try? FileManager.default.removeItem(at: folder) }
         let store = SavedShareStore(file: folder.appending(path: "shares.json"))
-        store.save([SavedShare(address: "a.test", mode: .standard)])
+        store.save([SavedShare(address: "a.test", mode: .standard, domain: "example.com")])
         #expect(FileManager.default.fileExists(atPath: store.file.path))
         store.save([])
         #expect(!FileManager.default.fileExists(atPath: store.file.path))
@@ -42,15 +42,25 @@ import Testing
     }
 
     @Test func restoreWaitsForTheServerAndForgetsMissingSites() {
-        let share = SavedShare(address: "acme.test", mode: .domainWithPassword)
+        let share = SavedShare(address: "acme.test", mode: .domainWithPassword, domain: "example.com")
         var snapshot = PatchySnapshot()
         snapshot.sites = [Site(address: "acme.test", folder: "/tmp/acme")]
-        #expect(ShareRestore.decision(for: share, snapshot: snapshot, domainConnected: true) == .wait)
+        #expect(ShareRestore.decision(for: share, snapshot: snapshot, domain: "example.com") == .wait)
         snapshot.serverRunning = true
-        #expect(ShareRestore.decision(for: share, snapshot: snapshot, domainConnected: true) == .start)
-        #expect(ShareRestore.decision(for: share, snapshot: snapshot, domainConnected: false) == .forget)
+        #expect(ShareRestore.decision(for: share, snapshot: snapshot, domain: "example.com") == .start)
+        #expect(ShareRestore.decision(for: share, snapshot: snapshot, domain: nil) == .forget)
         snapshot.sites = []
-        #expect(ShareRestore.decision(for: share, snapshot: snapshot, domainConnected: true) == .forget)
+        #expect(ShareRestore.decision(for: share, snapshot: snapshot, domain: "example.com") == .forget)
+    }
+
+    @Test func aShareComesBackOnlyOnItsOwnDomain() {
+        var snapshot = PatchySnapshot()
+        snapshot.serverRunning = true
+        snapshot.sites = [Site(address: "acme.test", folder: "/tmp/acme")]
+        let share = SavedShare(address: "acme.test", mode: .standard, domain: "example.com")
+        #expect(ShareRestore.decision(for: share, snapshot: snapshot, domain: "other.com") == .forget)
+        let unknown = SavedShare(address: "acme.test", mode: .standard, domain: nil)
+        #expect(ShareRestore.decision(for: unknown, snapshot: snapshot, domain: "example.com") == .forget)
     }
 
     @Test func retriesStopAfterAFewTries() {

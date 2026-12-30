@@ -214,9 +214,9 @@ final class AppModel {
     @ObservationIgnored private var serverSeenDown = false
     /// Shares at a fixed address, by site, kept in `shares.json` so the next launch can start them
     /// again. Stop Sharing forgets one; quitting the app or shutting down the Mac doesn't.
-    @ObservationIgnored private var savedShares: [String: ShareMode] = [:]
+    @ObservationIgnored private var savedShares: [String: SavedShare] = [:]
     /// Saved shares still to start again, once the server is running.
-    @ObservationIgnored private var pendingRestores: [String: ShareMode] = [:]
+    @ObservationIgnored private var pendingRestores: [String: SavedShare] = [:]
     /// Restored shares not yet working, with the number of tries so far. A failure retries a few
     /// times, since the network is often still coming up right after login.
     @ObservationIgnored private var restoreAttempts: [String: Int] = [:]
@@ -1131,9 +1131,12 @@ final class AppModel {
         case .starting:
             if shareSessions[address] != nil { shares[address] = state }
         case .sharing(let access):
-            guard let session = shareSessions[address] else { return }
+            // A link that comes up after Stop was clicked is on its way down; saving it would
+            // bring back a share the person stopped.
+            guard let session = shareSessions[address], !stoppingShares.contains(address) else { return }
             shares[address] = state
-            saveShare(address, SavedShare.isWorthRestoring(access) ? session.mode : nil)
+            saveShare(address, SavedShare.isWorthRestoring(access)
+                ? SavedShare(address: address, mode: session.mode, domain: sharingDomain) : nil)
             if restoreAttempts.removeValue(forKey: address) != nil, session.mode.asksForPassword {
                 banner = Banner(severity: .info, text: String(localized: "\(address) is shared again, with a new password. Use Copy Address and Password to send it.", comment: "Banner under the toolbar, after Patchy UI opened and shared a site again that it was sharing when it quit. “Copy Address and Password” is a button."))
             }
@@ -1163,21 +1166,20 @@ final class AppModel {
             shareStore.save([])
             return
         }
-        for share in shareStore.load() { savedShares[share.address] = share.mode }
+        for share in shareStore.load() { savedShares[share.address] = share }
         pendingRestores = savedShares
     }
 
-    private func saveShare(_ address: String, _ mode: ShareMode?) {
-        guard savedShares[address] != mode, !shareSavingDisabled else { return }
-        savedShares[address] = mode
-        shareStore.save(savedShares.map { SavedShare(address: $0.key, mode: $0.value) })
+    private func saveShare(_ address: String, _ share: SavedShare?) {
+        guard savedShares[address] != share, !shareSavingDisabled else { return }
+        savedShares[address] = share
+        shareStore.save(Array(savedShares.values))
     }
 
     /// Starts saved shares again once Patchy reports the server running. Called after every read.
     private func restorePendingShares() {
-        for (address, mode) in pendingRestores.sorted(by: { $0.key < $1.key }) {
-            switch ShareRestore.decision(for: SavedShare(address: address, mode: mode), snapshot: snapshot,
-                                         domainConnected: sharingDomain != nil) {
+        for (address, saved) in pendingRestores.sorted(by: { $0.key < $1.key }) {
+            switch ShareRestore.decision(for: saved, snapshot: snapshot, domain: sharingDomain) {
             case .wait:
                 continue
             case .forget:
@@ -1187,7 +1189,7 @@ final class AppModel {
                 pendingRestores[address] = nil
                 guard shareSessions[address] == nil, let site = site(address) else { continue }
                 restoreAttempts[address] = 1
-                share(site, mode: mode)
+                share(site, mode: saved.mode)
             }
         }
     }
@@ -1246,6 +1248,8 @@ final class AppModel {
             }
             if sharingDomain == nil {
                 for address in savedShares.keys { saveShare(address, nil) }
+                pendingRestores.removeAll()
+                restoreAttempts.removeAll()
                 banner = (result.result?.warnings.contains { $0.code == PatchyError.tunnelDeleteFailed } ?? false)
                     ? Banner(severity: .warning, text: String(localized: "Disconnected \(domain). Some tunnels are still on Cloudflare; you can delete them in the Cloudflare dashboard under Networks › Tunnels.", comment: "Banner under the toolbar. The placeholder is a domain like example.com. “Networks › Tunnels” is a place in Cloudflare's dashboard."))
                     : Banner(severity: .ok, text: String(localized: "Disconnected \(domain). Share now makes public links on trycloudflare.com.", comment: "Banner under the toolbar. The placeholder is a domain like example.com."))

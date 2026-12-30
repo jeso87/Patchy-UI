@@ -5,10 +5,14 @@ import Foundation
 public struct SavedShare: Codable, Equatable, Sendable {
     public var address: String
     public var mode: ShareMode
+    /// The sharing domain the link was on. A share only comes back on the same domain, so a
+    /// domain changed while the app was closed never publishes a site somewhere new.
+    public var domain: String?
 
-    public init(address: String, mode: ShareMode) {
+    public init(address: String, mode: ShareMode, domain: String?) {
         self.address = address
         self.mode = mode
+        self.domain = domain
     }
 
     /// Only links at a fixed address are worth bringing back. A random or trycloudflare link
@@ -29,9 +33,9 @@ public enum RestoreDecision: Equatable, Sendable {
 }
 
 public enum ShareRestore {
-    public static func decision(for share: SavedShare, snapshot: PatchySnapshot, domainConnected: Bool) -> RestoreDecision {
+    public static func decision(for share: SavedShare, snapshot: PatchySnapshot, domain: String?) -> RestoreDecision {
         guard snapshot.serverRunning else { return .wait }
-        guard domainConnected, snapshot.sites.contains(where: { $0.address == share.address }) else { return .forget }
+        guard let domain, share.domain == domain, snapshot.sites.contains(where: { $0.address == share.address }) else { return .forget }
         return .start
     }
 
