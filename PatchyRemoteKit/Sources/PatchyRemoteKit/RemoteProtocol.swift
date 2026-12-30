@@ -79,7 +79,25 @@ public enum RemoteCommand: Codable, Sendable, Equatable {
     /// The phone's Forget This Mac: the Mac deletes this device's key and drops its connections.
     /// Answers `.ok` before the connection closes.
     case unpairThisDevice
+
+    // Added for parity with the Mac window (protocol 1, newer Macs only; an older Mac answers
+    // `.failure(.invalid)` because it can't decode the command).
+
+    /// The newest lines of a site's error or access log, as the Errors and Visits tabs show them.
+    case readLog(address: String, kind: RemoteLogKind, lines: Int)
+    /// Update Total CMS / Update Packages: `composer update` with the server's PHP.
+    case updateComposer(address: String)
+    /// Set Up Faster Images for the server's PHP (libvips + ffi.enable).
+    case setUpFasterImages
+    case createGroup(name: String, sites: [String])
+    case renameGroup(id: UUID, name: String)
+    /// Deletes the group only; its sites become ungrouped.
+    case deleteGroup(id: UUID)
+    /// nil moves the site out of any group.
+    case moveSite(address: String, groupID: UUID?)
 }
+
+public enum RemoteLogKind: String, Codable, Sendable { case errors, visits }
 
 public struct RemoteHello: Codable, Sendable, Equatable {
     public var protocolVersion: Int
@@ -104,6 +122,24 @@ public enum RemoteResult: Codable, Sendable, Equatable {
     /// Pairing was approved on the Mac. The phone stores the key and reconnects with it.
     case paired(RemotePairingGrant)
     case failure(RemoteFailure)
+    /// The answer to `readLog`.
+    case log(RemoteLog)
+}
+
+public struct RemoteLog: Codable, Sendable, Equatable {
+    public var address: String
+    public var kind: RemoteLogKind
+    /// Oldest first, already shortened the way the Mac's tab shows them.
+    public var lines: [String]
+    /// Plain summary, such as "3 errors today" or "No visits today".
+    public var summary: String
+
+    public init(address: String, kind: RemoteLogKind, lines: [String], summary: String) {
+        self.address = address
+        self.kind = kind
+        self.lines = lines
+        self.summary = summary
+    }
 }
 
 public struct RemoteFailure: Codable, Sendable, Equatable, Error {
@@ -216,6 +252,15 @@ public struct RemoteSite: Codable, Sendable, Equatable, Identifiable, Hashable {
     public var share: RemoteShare?
     /// The name chosen with Change Address…, remembered per site.
     public var shareName: String?
+    /// "Update Total CMS" or "Update Packages" when the site has a composer.json; nil otherwise.
+    public var composerAction: String?
+    /// The Images row for a Total CMS site that can use libvips: its status text, and whether
+    /// Set Up Faster Images is offered. nil when the row isn't shown.
+    public var imagesText: String?
+    public var offersFasterImages: Bool?
+    /// Today's counts, as the overview's Today section shows them.
+    public var errorsToday: Int?
+    public var visitsToday: Int?
 
     public var id: String { address }
 
