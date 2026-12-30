@@ -53,6 +53,8 @@ commands for you. It is free, open source, and not affiliated with Joe Workman.
   link with a password comes back with a new password. Random and
   trycloudflare.com links aren't brought back, since they'd get new addresses.
   Stop Sharing, or stopping the server, means the site isn't shared again.
+  To keep Open at Login but not share again, turn off Share sites again when
+  Patchy UI opens, just below it.
   Sharing needs Cloudflare's free `cloudflared`; the app offers to install it.
 - **Start a Total CMS 3 site** (on by default; turn it off in
   Settings › General). New Site then offers to install Total CMS 3 with
@@ -170,7 +172,8 @@ against a signing key built into the app before they are installed.
 are the only network requests Patchy UI makes on its own. When you share a
 site, Patchy runs Cloudflare's `cloudflared`, and visitors to the link reach
 your site through Cloudflare until you stop sharing or quit the app (with Open
-at Login on, the app shares those sites again when it next opens). Installing
+at Login on, the app shares those sites again when it next opens, unless
+Share sites again when Patchy UI opens is off). Installing
 Total CMS or clicking Update runs Composer, which downloads packages from
 Packagist and GitHub (and Total CMS's servers). It has no
 analytics, no accounts and no telemetry.

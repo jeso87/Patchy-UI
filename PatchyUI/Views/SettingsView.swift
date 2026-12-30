@@ -51,6 +51,7 @@ struct GeneralSettings: View {
     @Environment(AppModel.self) private var model
     @AppStorage(AppDelegate.showDockIconKey) private var showDockIcon = true
     @AppStorage(AppModel.offerTotalCMSKey) private var offerTotalCMS = AppModel.offerTotalCMSDefault
+    @AppStorage(AppModel.restoreSharesKey) private var restoreShares = AppModel.restoreSharesDefault
     @State private var tcmsDefaults = TotalCMSOptions.saved(in: .standard)
     @State private var openAtLogin = SMAppService.mainApp.status == .enabled
     @State private var loginError: String?
@@ -70,6 +71,9 @@ struct GeneralSettings: View {
                 }
             if let loginError { SettingsNote(verbatim: loginError) }
             if model.canShare {
+                Toggle("Share sites again when Patchy UI opens", isOn: $restoreShares)
+                    .disabled(!openAtLogin)
+                    .onChange(of: restoreShares) { model.restoreSharesChanged() }
                 SettingsNote("When it opens, Patchy UI also shares again the sites you were sharing when it quit, at the same addresses. Random and trycloudflare links aren’t brought back, since they would get new addresses.")
             }
 

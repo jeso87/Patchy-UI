@@ -481,5 +481,6 @@
   "With libvips, Total CMS resizes photos several times faster and can make JPEG XL images. Setting it up takes a minute and restarts the server.": "libvipsを使うと、Total CMSは写真を数倍速くリサイズでき、JPEG XL画像も作成できます。セットアップには1分ほどかかり、サーバが再起動します。",
   "libvips couldn’t be installed, so nothing was changed. Show Details has the exact message from Homebrew.": "libvipsをインストールできなかったため、何も変更されていません。Homebrewからの正確なメッセージは「詳細を表示」で確認できます。",
   "%@ is shared again, with a new password. Use Copy Address and Password to send it.": "%@を新しいパスワードで再び共有しました。「アドレスとパスワードをコピー」で送れます。",
-  "When it opens, Patchy UI also shares again the sites you were sharing when it quit, at the same addresses. Random and trycloudflare links aren’t brought back, since they would get new addresses.": "Patchy UIは起動時に、終了したときに共有していたサイトを同じアドレスで再び共有します。ランダムなリンクとtrycloudflareのリンクは新しいアドレスになるため、元に戻しません。"
+  "When it opens, Patchy UI also shares again the sites you were sharing when it quit, at the same addresses. Random and trycloudflare links aren’t brought back, since they would get new addresses.": "Patchy UIは起動時に、終了したときに共有していたサイトを同じアドレスで再び共有します。ランダムなリンクとtrycloudflareのリンクは新しいアドレスになるため、元に戻しません。",
+  "Share sites again when Patchy UI opens": "Patchy UIを開いたときにサイトを再び共有"
 }

@@ -1162,7 +1162,7 @@ final class AppModel {
         #else
         let forced = false
         #endif
-        guard forced || SMAppService.mainApp.status == .enabled else {
+        guard forced || SMAppService.mainApp.status == .enabled, restoresShares else {
             shareStore.save([])
             return
         }
@@ -1170,10 +1170,32 @@ final class AppModel {
         pendingRestores = savedShares
     }
 
+    /// The Settings switch under Open at Login: share sites again when the app opens. On by default.
+    static let restoreSharesKey = "RestoreShares"
+    static let restoreSharesDefault = true
+
+    private var restoresShares: Bool {
+        settings.object(forKey: Self.restoreSharesKey) as? Bool ?? Self.restoreSharesDefault
+    }
+
+    /// The switch was flipped. Off forgets the file and anything still waiting to start; on writes
+    /// the shares running now, so they come back next time.
+    func restoreSharesChanged() {
+        guard !shareSavingDisabled else { return }
+        if restoresShares {
+            shareStore.save(Array(savedShares.values))
+        } else {
+            shareStore.save([])
+            pendingRestores = [:]
+        }
+    }
+
+    /// Keeps the list in memory either way, so turning the switch on later can save what's shared;
+    /// the file is written only while the switch is on.
     private func saveShare(_ address: String, _ share: SavedShare?) {
         guard savedShares[address] != share, !shareSavingDisabled else { return }
         savedShares[address] = share
-        shareStore.save(Array(savedShares.values))
+        if restoresShares { shareStore.save(Array(savedShares.values)) }
     }
 
     /// Starts saved shares again once Patchy reports the server running. Called after every read.

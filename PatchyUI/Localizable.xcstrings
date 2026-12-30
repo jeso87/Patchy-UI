@@ -56916,6 +56916,119 @@
           "stringUnit" : { "state" : "translated", "value" : "Patchy UI開啟時，會以相同網址再次分享結束時正在分享的網站。隨機連結和trycloudflare連結不會恢復，因為它們會得到新網址。" }
         }
       }
+    },
+    "Share sites again when Patchy UI opens" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : { "state" : "translated", "value" : "Share sites again when Patchy UI opens" }
+        },
+        "ar" : {
+          "stringUnit" : { "state" : "translated", "value" : "مشاركة المواقع مجددًا عند فتح Patchy UI" }
+        },
+        "ca" : {
+          "stringUnit" : { "state" : "translated", "value" : "Torna a compartir els llocs quan s’obre Patchy UI" }
+        },
+        "cs" : {
+          "stringUnit" : { "state" : "translated", "value" : "Při otevření Patchy UI znovu sdílet weby" }
+        },
+        "da" : {
+          "stringUnit" : { "state" : "translated", "value" : "Del websteder igen, når Patchy UI åbner" }
+        },
+        "de" : {
+          "stringUnit" : { "state" : "translated", "value" : "Websites beim Öffnen von Patchy UI wieder teilen" }
+        },
+        "el" : {
+          "stringUnit" : { "state" : "translated", "value" : "Επανάληψη κοινής χρήσης ιστοτόπων όταν ανοίγει το Patchy UI" }
+        },
+        "es" : {
+          "stringUnit" : { "state" : "translated", "value" : "Volver a compartir los sitios al abrir Patchy UI" }
+        },
+        "fa" : {
+          "stringUnit" : { "state" : "translated", "value" : "اشتراک‌گذاری دوباره سایت‌ها هنگام باز شدن Patchy UI" }
+        },
+        "fi" : {
+          "stringUnit" : { "state" : "translated", "value" : "Jaa sivustot uudelleen, kun Patchy UI avautuu" }
+        },
+        "fr" : {
+          "stringUnit" : { "state" : "translated", "value" : "Partager à nouveau les sites à l’ouverture de Patchy UI" }
+        },
+        "he" : {
+          "stringUnit" : { "state" : "translated", "value" : "שיתוף האתרים מחדש כש־Patchy UI נפתח" }
+        },
+        "hr" : {
+          "stringUnit" : { "state" : "translated", "value" : "Ponovno dijeli web-mjesta kad se Patchy UI otvori" }
+        },
+        "hu" : {
+          "stringUnit" : { "state" : "translated", "value" : "Webhelyek újbóli megosztása a Patchy UI megnyitásakor" }
+        },
+        "is" : {
+          "stringUnit" : { "state" : "translated", "value" : "Deila vefjum aftur þegar Patchy UI opnast" }
+        },
+        "it" : {
+          "stringUnit" : { "state" : "translated", "value" : "Condividi di nuovo i siti all’apertura di Patchy UI" }
+        },
+        "ja" : {
+          "stringUnit" : { "state" : "translated", "value" : "Patchy UIを開いたときにサイトを再び共有" }
+        },
+        "ko" : {
+          "stringUnit" : { "state" : "translated", "value" : "Patchy UI가 열릴 때 사이트 다시 공유" }
+        },
+        "nb" : {
+          "stringUnit" : { "state" : "translated", "value" : "Del nettstedene igjen når Patchy UI åpnes" }
+        },
+        "nl" : {
+          "stringUnit" : { "state" : "translated", "value" : "Sites opnieuw delen als Patchy UI opent" }
+        },
+        "nn" : {
+          "stringUnit" : { "state" : "translated", "value" : "Del nettstadene att når Patchy UI vert opna" }
+        },
+        "pl" : {
+          "stringUnit" : { "state" : "translated", "value" : "Ponownie udostępniaj witryny po otwarciu Patchy UI" }
+        },
+        "pt-BR" : {
+          "stringUnit" : { "state" : "translated", "value" : "Compartilhar os sites de novo quando o Patchy UI abrir" }
+        },
+        "pt-PT" : {
+          "stringUnit" : { "state" : "translated", "value" : "Voltar a partilhar os sites quando o Patchy UI abrir" }
+        },
+        "ro" : {
+          "stringUnit" : { "state" : "translated", "value" : "Partajați din nou site-urile când se deschide Patchy UI" }
+        },
+        "ru" : {
+          "stringUnit" : { "state" : "translated", "value" : "Снова открывать общий доступ к сайтам при запуске Patchy UI" }
+        },
+        "sk" : {
+          "stringUnit" : { "state" : "translated", "value" : "Pri otvorení Patchy UI znova zdieľať weby" }
+        },
+        "sl" : {
+          "stringUnit" : { "state" : "translated", "value" : "Znova deli spletna mesta, ko se odpre Patchy UI" }
+        },
+        "sv" : {
+          "stringUnit" : { "state" : "translated", "value" : "Dela webbplatserna igen när Patchy UI öppnas" }
+        },
+        "th" : {
+          "stringUnit" : { "state" : "translated", "value" : "แชร์ไซต์อีกครั้งเมื่อเปิด Patchy UI" }
+        },
+        "tr" : {
+          "stringUnit" : { "state" : "translated", "value" : "Patchy UI açıldığında siteleri yeniden paylaş" }
+        },
+        "uk" : {
+          "stringUnit" : { "state" : "translated", "value" : "Знову відкривати спільний доступ до сайтів під час запуску Patchy UI" }
+        },
+        "vi" : {
+          "stringUnit" : { "state" : "translated", "value" : "Chia sẻ lại các trang web khi mở Patchy UI" }
+        },
+        "zh-HK" : {
+          "stringUnit" : { "state" : "translated", "value" : "開啟Patchy UI時再次分享網站" }
+        },
+        "zh-Hans" : {
+          "stringUnit" : { "state" : "translated", "value" : "打开 Patchy UI 时重新共享网站" }
+        },
+        "zh-Hant" : {
+          "stringUnit" : { "state" : "translated", "value" : "打開Patchy UI時再次分享網站" }
+        }
+      }
     }
   },
   "version" : "1.0"

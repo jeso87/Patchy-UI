@@ -481,5 +481,6 @@
   "With libvips, Total CMS resizes photos several times faster and can make JPEG XL images. Setting it up takes a minute and restarts the server.": "Với libvips, Total CMS đổi kích thước ảnh nhanh hơn nhiều lần và có thể tạo ảnh JPEG XL. Việc thiết lập mất khoảng một phút và sẽ khởi động lại máy chủ.",
   "libvips couldn’t be installed, so nothing was changed. Show Details has the exact message from Homebrew.": "Không thể cài đặt libvips nên không có gì thay đổi. “Hiển thị chi tiết” có thông báo chính xác từ Homebrew.",
   "%@ is shared again, with a new password. Use Copy Address and Password to send it.": "%@ đã được chia sẻ lại, với mật khẩu mới. Dùng Sao chép địa chỉ và mật khẩu để gửi đi.",
-  "When it opens, Patchy UI also shares again the sites you were sharing when it quit, at the same addresses. Random and trycloudflare links aren’t brought back, since they would get new addresses.": "Khi mở, Patchy UI sẽ chia sẻ lại các trang bạn đang chia sẻ lúc nó thoát, ở cùng địa chỉ. Liên kết ngẫu nhiên và liên kết trycloudflare không được khôi phục, vì chúng sẽ có địa chỉ mới."
+  "When it opens, Patchy UI also shares again the sites you were sharing when it quit, at the same addresses. Random and trycloudflare links aren’t brought back, since they would get new addresses.": "Khi mở, Patchy UI sẽ chia sẻ lại các trang bạn đang chia sẻ lúc nó thoát, ở cùng địa chỉ. Liên kết ngẫu nhiên và liên kết trycloudflare không được khôi phục, vì chúng sẽ có địa chỉ mới.",
+  "Share sites again when Patchy UI opens": "Chia sẻ lại các trang web khi mở Patchy UI"
 }

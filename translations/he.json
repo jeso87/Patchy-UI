@@ -515,5 +515,6 @@
   "With libvips, Total CMS resizes photos several times faster and can make JPEG XL images. Setting it up takes a minute and restarts the server.": "בעזרת libvips אפשר ל-Total CMS לשנות את גודל התמונות מהר פי כמה וליצור תמונות JPEG XL. ההגדרה לוקחת דקה ומפעילה מחדש את השרת.",
   "libvips couldn’t be installed, so nothing was changed. Show Details has the exact message from Homebrew.": "לא ניתן היה להתקין את libvips, ולכן שום דבר לא שונה. ב״הצגת פרטים״ מופיעה ההודעה המדויקת מ-Homebrew.",
   "%@ is shared again, with a new password. Use Copy Address and Password to send it.": "‏%@ משותף שוב, עם סיסמה חדשה. אפשר לשלוח אותו בעזרת ״העתקת הכתובת והסיסמה״.",
-  "When it opens, Patchy UI also shares again the sites you were sharing when it quit, at the same addresses. Random and trycloudflare links aren’t brought back, since they would get new addresses.": "כשהוא נפתח, Patchy UI משתף שוב את האתרים ששיתפת כשהוא נסגר, באותן כתובות. קישורים אקראיים וקישורי trycloudflare לא חוזרים, כי הם היו מקבלים כתובות חדשות."
+  "When it opens, Patchy UI also shares again the sites you were sharing when it quit, at the same addresses. Random and trycloudflare links aren’t brought back, since they would get new addresses.": "כשהוא נפתח, Patchy UI משתף שוב את האתרים ששיתפת כשהוא נסגר, באותן כתובות. קישורים אקראיים וקישורי trycloudflare לא חוזרים, כי הם היו מקבלים כתובות חדשות.",
+  "Share sites again when Patchy UI opens": "שיתוף האתרים מחדש כש־Patchy UI נפתח"
 }
