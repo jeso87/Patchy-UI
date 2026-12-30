@@ -110,15 +110,25 @@ struct HealthGlyph: View {
         case .error: (RemoteTheme.red, "xmark")
         case .off: (RemoteTheme.grey, "minus")
         }
-        Circle()
-            .fill(fill)
-            .frame(width: size, height: size)
-            .overlay(
-                Image(systemName: symbol)
-                    .font(.system(size: size * 0.55, weight: .bold))
-                    .foregroundStyle(kind == .warning ? RemoteTheme.onWarning : .white)
-            )
-            .accessibilityHidden(true)
+        // Drawn in a Canvas, so nothing of it reaches VoiceOver: its row says the status in words. An
+        // SF Symbol view here was exposed on its own ("checkmark", read as "Selected") even when hidden.
+        let mark = kind == .warning ? RemoteTheme.onWarning : Color.white
+        Canvas { context, canvasSize in
+            let rect = CGRect(origin: .zero, size: canvasSize)
+            context.fill(Path(ellipseIn: rect), with: .color(fill))
+            let config = UIImage.SymbolConfiguration(pointSize: canvasSize.width * 0.55, weight: .bold)
+            let uiImage = UIImage(systemName: symbol, withConfiguration: config)?.withRenderingMode(.alwaysTemplate) ?? UIImage()
+            var symbolImage = context.resolve(Image(uiImage: uiImage).renderingMode(.template))
+            symbolImage.shading = .color(mark)
+            let side = canvasSize.width * 0.55
+            let natural = symbolImage.size
+            let scale = min(side / max(natural.width, 1), side / max(natural.height, 1))
+            let drawn = CGSize(width: natural.width * scale, height: natural.height * scale)
+            context.draw(symbolImage, in: CGRect(x: (canvasSize.width - drawn.width) / 2, y: (canvasSize.height - drawn.height) / 2,
+                                                 width: drawn.width, height: drawn.height))
+        }
+        .frame(width: size, height: size)
+        .accessibilityHidden(true)
     }
 }
 

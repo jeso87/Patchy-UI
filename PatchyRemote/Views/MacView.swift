@@ -227,10 +227,14 @@ struct SiteRow: View {
             if site.isShared {
                 Image(systemName: "link")
                     .foregroundStyle(.tint)
-                    .accessibilityLabel("Shared")
+                    .accessibilityHidden(true)
             }
         }
-        .accessibilityElement(children: .combine)
+        // One plain label for the row: "northwind.test, Secure · 233 days left, Shared".
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text(verbatim: site.isShared
+            ? "\(site.address), \(site.statusText), \(String(localized: "Shared"))"
+            : "\(site.address), \(site.statusText)"))
     }
 }
 
@@ -261,7 +265,8 @@ struct ServerCard: View {
                 }
                 Spacer(minLength: 0)
             }
-            .accessibilityElement(children: .combine)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(Text(verbatim: "\(state.busy ?? (state.serverText.isEmpty ? fallbackText : state.serverText)), \(siteCount(state.sites.count))"))
 
             HStack(spacing: 10) {
                 if state.serverRunning {
