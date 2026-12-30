@@ -1,6 +1,7 @@
 import AppKit
 import Observation
 import PatchyKit
+import ServiceManagement
 
 enum DetailTab: String, CaseIterable, Identifiable {
     case overview, errors, visits
@@ -211,6 +212,16 @@ final class AppModel {
     @ObservationIgnored private var failedShareModes: [String: ShareMode] = [:]
     /// Whether the previous read found the server stopped; see `sharesToStop`.
     @ObservationIgnored private var serverSeenDown = false
+    /// Shares at a fixed address, by site, kept in `shares.json` so the next launch can start them
+    /// again. Stop Sharing forgets one; quitting the app or shutting down the Mac doesn't.
+    @ObservationIgnored private var savedShares: [String: ShareMode] = [:]
+    /// Saved shares still to start again, once the server is running.
+    @ObservationIgnored private var pendingRestores: [String: ShareMode] = [:]
+    /// Restored shares not yet working, with the number of tries so far. A failure retries a few
+    /// times, since the network is often still coming up right after login.
+    @ObservationIgnored private var restoreAttempts: [String: Int] = [:]
+    @ObservationIgnored private var shareSavingDisabled = false
+    @ObservationIgnored private let shareStore = SavedShareStore.standard
 
     var compatibilityDismissed = false
 
@@ -400,9 +411,11 @@ final class AppModel {
         guard pollTask == nil, !Self.isRunningTests else { return }
         _ = updater
         groups = groupStore.load()
-        // Links shouldn't outlive the app. Patchy stops cloudflared when asked.
+        loadSavedShares()
+        // Links shouldn't outlive the app. Patchy stops cloudflared when asked. They stay saved,
+        // so with Open at Login on they come back next time.
         NotificationCenter.default.addObserver(forName: NSApplication.willTerminateNotification, object: nil, queue: .main) { [weak self] _ in
-            MainActor.assumeIsolated { self?.stopAllSharing() }
+            MainActor.assumeIsolated { self?.stopAllSharing(forget: false) }
         }
         NotificationCenter.default.addObserver(forName: NSApplication.didBecomeActiveNotification, object: nil, queue: .main) { [weak self] _ in
             MainActor.assumeIsolated { self?.refreshSoon() }
@@ -490,6 +503,12 @@ final class AppModel {
             shares[address] = nil
             failedShareModes[address] = nil
         }
+        if snapshot.serverRunning {
+            for address in savedShares.keys where site(address) == nil && pendingRestores[address] == nil {
+                saveShare(address, nil)
+            }
+        }
+        restorePendingShares()
         if selection == nil || !sites.contains(where: { $0.address == selection }) {
             selection = sites.first?.address
         }
@@ -1106,12 +1125,94 @@ final class AppModel {
                 shares[address] = nil
                 sheet = .installCloudflared(address, mode: mode)
                 openMainWindow?()
-            } else {
+            } else if !retryRestoredShare(address, mode: mode) {
                 shareFailed(address, failure, mode: mode)
             }
-        case .starting, .sharing:
+        case .starting:
             if shareSessions[address] != nil { shares[address] = state }
+        case .sharing(let access):
+            guard let session = shareSessions[address] else { return }
+            shares[address] = state
+            saveShare(address, SavedShare.isWorthRestoring(access) ? session.mode : nil)
+            if restoreAttempts.removeValue(forKey: address) != nil, session.mode.asksForPassword {
+                banner = Banner(severity: .info, text: String(localized: "\(address) is shared again, with a new password. Use Copy Address and Password to send it.", comment: "Banner under the toolbar, after Patchy UI opened and shared a site again that it was sharing when it quit. “Copy Address and Password” is a button."))
+            }
         }
+    }
+
+    /// Reads the saved shares. They're started again only when Patchy UI opens at login (Settings ›
+    /// General); otherwise the list starts empty.
+    private func loadSavedShares() {
+        #if DEBUG
+        let defaults = UserDefaults.standard
+        if defaults.bool(forKey: "PatchyDebugDemo") || defaults.string(forKey: "PatchyDebugShare") != nil {
+            shareSavingDisabled = true
+            return
+        }
+        // A Debug build shares Application Support with the installed app but isn't the login
+        // item, so it leaves the file alone unless asked to restore.
+        let forced = defaults.bool(forKey: "PatchyDebugRestoreShares")
+        if !forced {
+            shareSavingDisabled = true
+            return
+        }
+        #else
+        let forced = false
+        #endif
+        guard forced || SMAppService.mainApp.status == .enabled else {
+            shareStore.save([])
+            return
+        }
+        for share in shareStore.load() { savedShares[share.address] = share.mode }
+        pendingRestores = savedShares
+    }
+
+    private func saveShare(_ address: String, _ mode: ShareMode?) {
+        guard savedShares[address] != mode, !shareSavingDisabled else { return }
+        savedShares[address] = mode
+        shareStore.save(savedShares.map { SavedShare(address: $0.key, mode: $0.value) })
+    }
+
+    /// Starts saved shares again once Patchy reports the server running. Called after every read.
+    private func restorePendingShares() {
+        for (address, mode) in pendingRestores.sorted(by: { $0.key < $1.key }) {
+            switch ShareRestore.decision(for: SavedShare(address: address, mode: mode), snapshot: snapshot,
+                                         domainConnected: sharingDomain != nil) {
+            case .wait:
+                continue
+            case .forget:
+                pendingRestores[address] = nil
+                saveShare(address, nil)
+            case .start:
+                pendingRestores[address] = nil
+                guard shareSessions[address] == nil, let site = site(address) else { continue }
+                restoreAttempts[address] = 1
+                share(site, mode: mode)
+            }
+        }
+    }
+
+    /// A restored share that failed tries again after a pause, showing as starting meanwhile.
+    /// Returns false once it has run out of tries, so the failure is shown as usual.
+    private func retryRestoredShare(_ address: String, mode: ShareMode) -> Bool {
+        guard let attempt = restoreAttempts[address] else { return false }
+        guard let delay = ShareRestore.retryDelay(afterAttempt: attempt) else {
+            restoreAttempts[address] = nil
+            return false
+        }
+        restoreAttempts[address] = attempt + 1
+        shares[address] = .starting
+        Task { [weak self] in
+            try? await Task.sleep(for: .seconds(delay))
+            guard let self, self.restoreAttempts[address] != nil, self.shareSessions[address] == nil else { return }
+            guard let site = self.site(address), self.serverRunning else {
+                self.restoreAttempts[address] = nil
+                self.shares[address] = nil
+                return
+            }
+            self.share(site, mode: mode)
+        }
+        return true
     }
 
     func shareFailed(_ address: String, _ failure: ShareFailure, mode: ShareMode) {
@@ -1144,6 +1245,7 @@ final class AppModel {
                 await client.resetSharing(onOutput: output)
             }
             if sharingDomain == nil {
+                for address in savedShares.keys { saveShare(address, nil) }
                 banner = (result.result?.warnings.contains { $0.code == PatchyError.tunnelDeleteFailed } ?? false)
                     ? Banner(severity: .warning, text: String(localized: "Disconnected \(domain). Some tunnels are still on Cloudflare; you can delete them in the Cloudflare dashboard under Networks › Tunnels.", comment: "Banner under the toolbar. The placeholder is a domain like example.com. “Networks › Tunnels” is a place in Cloudflare's dashboard."))
                     : Banner(severity: .ok, text: String(localized: "Disconnected \(domain). Share now makes public links on trycloudflare.com.", comment: "Banner under the toolbar. The placeholder is a domain like example.com."))
@@ -1155,14 +1257,28 @@ final class AppModel {
         }
     }
 
-    func stopSharing(_ address: String) {
+    /// Stops a share. `forget` also drops it from the shares started again at the next launch;
+    /// only quitting the app keeps them.
+    func stopSharing(_ address: String, forget: Bool = true) {
+        if forget {
+            saveShare(address, nil)
+            pendingRestores[address] = nil
+        }
+        if restoreAttempts.removeValue(forKey: address) != nil, shareSessions[address] == nil {
+            // Waiting to try a restored share again: there's nothing running to stop.
+            shares[address] = nil
+            return
+        }
         guard let session = shareSessions[address] else { return }
         stoppingShares.insert(address)
         session.stop()
     }
 
-    func stopAllSharing() {
-        for address in shareSessions.keys { stopSharing(address) }
+    func stopAllSharing(forget: Bool = true) {
+        for address in shareSessions.keys { stopSharing(address, forget: forget) }
+        if forget {
+            for address in Array(restoreAttempts.keys) { stopSharing(address) }
+        }
     }
 
     func retryShare(_ address: String) {
@@ -1175,6 +1291,7 @@ final class AppModel {
     func dismissShareProblem(_ address: String) {
         if case .failed? = shares[address] { shares[address] = nil }
         failedShareModes[address] = nil
+        saveShare(address, nil)
     }
 
     func showShareProblem(_ address: String) {

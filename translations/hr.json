@@ -513,5 +513,7 @@
   "Total CMS resizes photos with libvips and can make JPEG XL images.": "Total CMS mijenja veličinu fotografija pomoću biblioteke libvips i može izrađivati slike JPEG XL.",
   "Turning on libvips for PHP %@": "Uključivanje biblioteke libvips za PHP %@",
   "With libvips, Total CMS resizes photos several times faster and can make JPEG XL images. Setting it up takes a minute and restarts the server.": "Uz biblioteku libvips Total CMS mijenja veličinu fotografija nekoliko puta brže i može izrađivati slike JPEG XL. Postavljanje traje minutu i ponovno pokreće poslužitelj.",
-  "libvips couldn’t be installed, so nothing was changed. Show Details has the exact message from Homebrew.": "Biblioteku libvips nije moguće instalirati pa ništa nije promijenjeno. Pod “Prikaži detalje” nalazi se točna poruka od Homebrewa."
+  "libvips couldn’t be installed, so nothing was changed. Show Details has the exact message from Homebrew.": "Biblioteku libvips nije moguće instalirati pa ništa nije promijenjeno. Pod “Prikaži detalje” nalazi se točna poruka od Homebrewa.",
+  "%@ is shared again, with a new password. Use Copy Address and Password to send it.": "%@ se ponovno dijeli, s novom lozinkom. Pošaljite je pomoću Kopiraj adresu i lozinku.",
+  "When it opens, Patchy UI also shares again the sites you were sharing when it quit, at the same addresses. Random and trycloudflare links aren’t brought back, since they would get new addresses.": "Kad se otvori, Patchy UI ponovno dijeli stranice koje ste dijelili kad se zatvorio, na istim adresama. Nasumične i trycloudflare poveznice se ne vraćaju jer bi dobile nove adrese."
 }

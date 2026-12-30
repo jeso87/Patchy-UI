@@ -496,5 +496,7 @@
   "Total CMS resizes photos with libvips and can make JPEG XL images.": "Total CMS redimensiona les fotos amb libvips i pot crear imatges JPEG XL.",
   "Turning on libvips for PHP %@": "S’està activant libvips per a PHP %@",
   "With libvips, Total CMS resizes photos several times faster and can make JPEG XL images. Setting it up takes a minute and restarts the server.": "Amb libvips, Total CMS redimensiona les fotos diverses vegades més ràpid i pot crear imatges JPEG XL. Configurar-ho triga un minut i reinicia el servidor.",
-  "libvips couldn’t be installed, so nothing was changed. Show Details has the exact message from Homebrew.": "No s’ha pogut instal·lar libvips, així que no s’ha canviat res. A “Mostra els detalls” hi ha el missatge exacte de Homebrew."
+  "libvips couldn’t be installed, so nothing was changed. Show Details has the exact message from Homebrew.": "No s’ha pogut instal·lar libvips, així que no s’ha canviat res. A “Mostra els detalls” hi ha el missatge exacte de Homebrew.",
+  "%@ is shared again, with a new password. Use Copy Address and Password to send it.": "%@ es torna a compartir, amb una contrasenya nova. Fes servir «Copia l’adreça i la contrasenya» per enviar-la.",
+  "When it opens, Patchy UI also shares again the sites you were sharing when it quit, at the same addresses. Random and trycloudflare links aren’t brought back, since they would get new addresses.": "Quan s’obre, Patchy UI torna a compartir els llocs que comparties quan es va tancar, a les mateixes adreces. Els enllaços aleatoris i de trycloudflare no es recuperen, perquè tindrien adreces noves."
 }

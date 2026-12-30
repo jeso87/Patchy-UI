@@ -496,5 +496,7 @@
   "Total CMS resizes photos with libvips and can make JPEG XL images.": "Total CMS breytir stærð mynda með libvips og getur búið til JPEG XL-myndir.",
   "Turning on libvips for PHP %@": "Kveiki á libvips fyrir PHP %@",
   "With libvips, Total CMS resizes photos several times faster and can make JPEG XL images. Setting it up takes a minute and restarts the server.": "Með libvips breytir Total CMS stærð mynda margfalt hraðar og getur búið til JPEG XL-myndir. Uppsetningin tekur um mínútu og endurræsir vefþjóninn.",
-  "libvips couldn’t be installed, so nothing was changed. Show Details has the exact message from Homebrew.": "Ekki tókst að setja upp libvips, svo engu var breytt. Undir „Sýna upplýsingar“ eru nákvæm skilaboð frá Homebrew."
+  "libvips couldn’t be installed, so nothing was changed. Show Details has the exact message from Homebrew.": "Ekki tókst að setja upp libvips, svo engu var breytt. Undir „Sýna upplýsingar“ eru nákvæm skilaboð frá Homebrew.",
+  "%@ is shared again, with a new password. Use Copy Address and Password to send it.": "%@ er deilt aftur, með nýju lykilorði. Notaðu Afrita veffang og lykilorð til að senda það.",
+  "When it opens, Patchy UI also shares again the sites you were sharing when it quit, at the same addresses. Random and trycloudflare links aren’t brought back, since they would get new addresses.": "Þegar Patchy UI opnast deilir það aftur vefjunum sem þú varst að deila þegar því var lokað, á sömu veffangum. Handahófskenndir tenglar og trycloudflare-tenglar koma ekki aftur, því þeir fengju ný veffang."
 }

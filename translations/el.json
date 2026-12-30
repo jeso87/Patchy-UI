@@ -496,5 +496,7 @@
   "Total CMS resizes photos with libvips and can make JPEG XL images.": "Το Total CMS αλλάζει το μέγεθος των φωτογραφιών με το libvips και μπορεί να δημιουργεί εικόνες JPEG XL.",
   "Turning on libvips for PHP %@": "Ενεργοποίηση του libvips για την PHP %@",
   "With libvips, Total CMS resizes photos several times faster and can make JPEG XL images. Setting it up takes a minute and restarts the server.": "Με το libvips, το Total CMS αλλάζει το μέγεθος των φωτογραφιών αρκετές φορές πιο γρήγορα και μπορεί να δημιουργεί εικόνες JPEG XL. Η ρύθμιση διαρκεί ένα λεπτό και επανεκκινεί τον διακομιστή.",
-  "libvips couldn’t be installed, so nothing was changed. Show Details has the exact message from Homebrew.": "Δεν ήταν δυνατή η εγκατάσταση του libvips, οπότε δεν άλλαξε τίποτα. Η «Εμφάνιση λεπτομερειών» περιέχει το ακριβές μήνυμα του Homebrew."
+  "libvips couldn’t be installed, so nothing was changed. Show Details has the exact message from Homebrew.": "Δεν ήταν δυνατή η εγκατάσταση του libvips, οπότε δεν άλλαξε τίποτα. Η «Εμφάνιση λεπτομερειών» περιέχει το ακριβές μήνυμα του Homebrew.",
+  "%@ is shared again, with a new password. Use Copy Address and Password to send it.": "Το %@ κοινοποιείται ξανά, με νέο κωδικό. Χρησιμοποιήστε την «Αντιγραφή διεύθυνσης και κωδικού» για να το στείλετε.",
+  "When it opens, Patchy UI also shares again the sites you were sharing when it quit, at the same addresses. Random and trycloudflare links aren’t brought back, since they would get new addresses.": "Όταν ανοίγει, το Patchy UI κοινοποιεί ξανά τους ιστότοπους που κοινοποιούσατε όταν έκλεισε, στις ίδιες διευθύνσεις. Οι τυχαίοι σύνδεσμοι και οι σύνδεσμοι trycloudflare δεν επανέρχονται, αφού θα έπαιρναν νέες διευθύνσεις."
 }

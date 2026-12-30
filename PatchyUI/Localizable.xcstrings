@@ -56689,6 +56689,233 @@
           "stringUnit" : { "state" : "translated", "value" : "使用libvips後，Total CMS調整照片大小的速度可快上數倍，並可製作JPEG XL影像。設定約需一分鐘，並會重新啟動伺服器。" }
         }
       }
+    },
+    "%@ is shared again, with a new password. Use Copy Address and Password to send it." : {
+      "comment" : "Banner under the toolbar, after Patchy UI opened and shared a site again that it was sharing when it quit. “Copy Address and Password” is a button.",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : { "state" : "translated", "value" : "%@ is shared again, with a new password. Use Copy Address and Password to send it." }
+        },
+        "ar" : {
+          "stringUnit" : { "state" : "translated", "value" : "‏%@ مُشارك من جديد بكلمة سر جديدة. استخدم «نسخ العنوان وكلمة السر» لإرساله." }
+        },
+        "ca" : {
+          "stringUnit" : { "state" : "translated", "value" : "%@ es torna a compartir, amb una contrasenya nova. Fes servir «Copia l’adreça i la contrasenya» per enviar-la." }
+        },
+        "cs" : {
+          "stringUnit" : { "state" : "translated", "value" : "%@ je znovu sdílen, s novým heslem. Pošlete ho pomocí Zkopírovat adresu a heslo." }
+        },
+        "da" : {
+          "stringUnit" : { "state" : "translated", "value" : "%@ deles igen med en ny adgangskode. Brug Kopier adresse og adgangskode for at sende den." }
+        },
+        "de" : {
+          "stringUnit" : { "state" : "translated", "value" : "%@ wird wieder geteilt, mit einem neuen Passwort. Mit „Adresse und Passwort kopieren“ kannst du es weitergeben." }
+        },
+        "el" : {
+          "stringUnit" : { "state" : "translated", "value" : "Το %@ κοινοποιείται ξανά, με νέο κωδικό. Χρησιμοποιήστε την «Αντιγραφή διεύθυνσης και κωδικού» για να το στείλετε." }
+        },
+        "es" : {
+          "stringUnit" : { "state" : "translated", "value" : "%@ se comparte de nuevo, con una contraseña nueva. Usa Copiar dirección y contraseña para enviarla." }
+        },
+        "fa" : {
+          "stringUnit" : { "state" : "translated", "value" : "‏%@ دوباره با یک رمز تازه هم‌رسانی شد. برای فرستادنش از «کپی نشانی و رمز» استفاده کنید." }
+        },
+        "fi" : {
+          "stringUnit" : { "state" : "translated", "value" : "%@ jaetaan taas, uudella salasanalla. Lähetä se Kopioi osoite ja salasana -painikkeella." }
+        },
+        "fr" : {
+          "stringUnit" : { "state" : "translated", "value" : "%@ est de nouveau partagé, avec un nouveau mot de passe. Utilisez Copier l’adresse et le mot de passe pour l’envoyer." }
+        },
+        "he" : {
+          "stringUnit" : { "state" : "translated", "value" : "‏%@ משותף שוב, עם סיסמה חדשה. אפשר לשלוח אותו בעזרת ״העתקת הכתובת והסיסמה״." }
+        },
+        "hr" : {
+          "stringUnit" : { "state" : "translated", "value" : "%@ se ponovno dijeli, s novom lozinkom. Pošaljite je pomoću Kopiraj adresu i lozinku." }
+        },
+        "hu" : {
+          "stringUnit" : { "state" : "translated", "value" : "A(z) %@ újra meg van osztva, új jelszóval. A Cím és jelszó másolása gombbal küldheti el." }
+        },
+        "is" : {
+          "stringUnit" : { "state" : "translated", "value" : "%@ er deilt aftur, með nýju lykilorði. Notaðu Afrita veffang og lykilorð til að senda það." }
+        },
+        "it" : {
+          "stringUnit" : { "state" : "translated", "value" : "%@ è di nuovo condiviso, con una nuova password. Usa Copia indirizzo e password per inviarla." }
+        },
+        "ja" : {
+          "stringUnit" : { "state" : "translated", "value" : "%@を新しいパスワードで再び共有しました。「アドレスとパスワードをコピー」で送れます。" }
+        },
+        "ko" : {
+          "stringUnit" : { "state" : "translated", "value" : "%@이(가) 새 암호로 다시 공유됩니다. ‘주소 및 암호 복사하기’로 보낼 수 있습니다." }
+        },
+        "nb" : {
+          "stringUnit" : { "state" : "translated", "value" : "%@ deles igjen, med et nytt passord. Bruk Kopier adresse og passord for å sende det." }
+        },
+        "nl" : {
+          "stringUnit" : { "state" : "translated", "value" : "%@ wordt weer gedeeld, met een nieuw wachtwoord. Gebruik Kopieer adres en wachtwoord om het te versturen." }
+        },
+        "nn" : {
+          "stringUnit" : { "state" : "translated", "value" : "%@ blir delt igjen, med eit nytt passord. Bruk Kopier adressa og passordet for å senda det." }
+        },
+        "pl" : {
+          "stringUnit" : { "state" : "translated", "value" : "%@ jest znowu udostępniana, z nowym hasłem. Wyślij je za pomocą Kopiuj adres i hasło." }
+        },
+        "pt-BR" : {
+          "stringUnit" : { "state" : "translated", "value" : "%@ está compartilhado de novo, com uma senha nova. Use Copiar Endereço e Senha para enviá-la." }
+        },
+        "pt-PT" : {
+          "stringUnit" : { "state" : "translated", "value" : "%@ voltou a ser partilhado, com uma palavra-passe nova. Use Copiar endereço e palavra-passe para a enviar." }
+        },
+        "ro" : {
+          "stringUnit" : { "state" : "translated", "value" : "%@ este partajat din nou, cu o parolă nouă. Folosiți Copiați adresa și parola pentru a o trimite." }
+        },
+        "ru" : {
+          "stringUnit" : { "state" : "translated", "value" : "%@ снова открыт для доступа, с новым паролем. Отправьте его кнопкой «Скопировать адрес и пароль»." }
+        },
+        "sk" : {
+          "stringUnit" : { "state" : "translated", "value" : "%@ sa znova zdieľa, s novým heslom. Pošlite ho pomocou Kopírovať adresu a heslo." }
+        },
+        "sl" : {
+          "stringUnit" : { "state" : "translated", "value" : "%@ je znova deljen, z novim geslom. Pošljite ga z gumbom Kopiraj naslov in geslo." }
+        },
+        "sv" : {
+          "stringUnit" : { "state" : "translated", "value" : "%@ delas igen, med ett nytt lösenord. Använd Kopiera adress och lösenord för att skicka det." }
+        },
+        "th" : {
+          "stringUnit" : { "state" : "translated", "value" : "%@ แชร์อีกครั้งแล้ว พร้อมรหัสผ่านใหม่ ใช้ “คัดลอกที่อยู่และรหัสผ่าน” เพื่อส่งต่อ" }
+        },
+        "tr" : {
+          "stringUnit" : { "state" : "translated", "value" : "%@ yeni bir parolayla yeniden paylaşılıyor. Göndermek için Adresi ve Parolayı Kopyala’yı kullanın." }
+        },
+        "uk" : {
+          "stringUnit" : { "state" : "translated", "value" : "%@ знову відкрито для доступу, з новим паролем. Надішліть його кнопкою «Скопіювати адресу й пароль»." }
+        },
+        "vi" : {
+          "stringUnit" : { "state" : "translated", "value" : "%@ đã được chia sẻ lại, với mật khẩu mới. Dùng Sao chép địa chỉ và mật khẩu để gửi đi." }
+        },
+        "zh-HK" : {
+          "stringUnit" : { "state" : "translated", "value" : "已用新密碼再次分享%@。用「複製網址和密碼」傳送。" }
+        },
+        "zh-Hans" : {
+          "stringUnit" : { "state" : "translated", "value" : "已用新密码再次共享 %@。使用“拷贝地址和密码”发送。" }
+        },
+        "zh-Hant" : {
+          "stringUnit" : { "state" : "translated", "value" : "已用新密碼再次分享%@。使用「拷貝網址和密碼」傳送。" }
+        }
+      }
+    },
+    "When it opens, Patchy UI also shares again the sites you were sharing when it quit, at the same addresses. Random and trycloudflare links aren’t brought back, since they would get new addresses." : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : { "state" : "translated", "value" : "When it opens, Patchy UI also shares again the sites you were sharing when it quit, at the same addresses. Random and trycloudflare links aren’t brought back, since they would get new addresses." }
+        },
+        "ar" : {
+          "stringUnit" : { "state" : "translated", "value" : "عند فتحه، يشارك Patchy UI من جديد المواقع التي كنت تشاركها عند إغلاقه، بالعناوين نفسها. لا تُستعاد الروابط العشوائية وروابط trycloudflare، لأنها ستحصل على عناوين جديدة." }
+        },
+        "ca" : {
+          "stringUnit" : { "state" : "translated", "value" : "Quan s’obre, Patchy UI torna a compartir els llocs que comparties quan es va tancar, a les mateixes adreces. Els enllaços aleatoris i de trycloudflare no es recuperen, perquè tindrien adreces noves." }
+        },
+        "cs" : {
+          "stringUnit" : { "state" : "translated", "value" : "Po otevření Patchy UI znovu sdílí weby, které jste sdíleli, když se ukončil, na stejných adresách. Náhodné odkazy a odkazy trycloudflare se neobnovují, protože by dostaly nové adresy." }
+        },
+        "da" : {
+          "stringUnit" : { "state" : "translated", "value" : "Når Patchy UI åbner, deler det igen de websteder, du delte, da det blev lukket, på de samme adresser. Tilfældige links og trycloudflare-links kommer ikke tilbage, da de ville få nye adresser." }
+        },
+        "de" : {
+          "stringUnit" : { "state" : "translated", "value" : "Beim Öffnen teilt Patchy UI die Websites wieder, die beim Beenden geteilt waren, unter denselben Adressen. Zufällige und trycloudflare-Links kommen nicht zurück, da sie neue Adressen bekämen." }
+        },
+        "el" : {
+          "stringUnit" : { "state" : "translated", "value" : "Όταν ανοίγει, το Patchy UI κοινοποιεί ξανά τους ιστότοπους που κοινοποιούσατε όταν έκλεισε, στις ίδιες διευθύνσεις. Οι τυχαίοι σύνδεσμοι και οι σύνδεσμοι trycloudflare δεν επανέρχονται, αφού θα έπαιρναν νέες διευθύνσεις." }
+        },
+        "es" : {
+          "stringUnit" : { "state" : "translated", "value" : "Al abrirse, Patchy UI vuelve a compartir los sitios que compartías cuando se cerró, en las mismas direcciones. Los enlaces aleatorios y de trycloudflare no se recuperan, porque tendrían direcciones nuevas." }
+        },
+        "fa" : {
+          "stringUnit" : { "state" : "translated", "value" : "Patchy UI هنگام باز شدن، سایت‌هایی را که هنگام بسته شدنش هم‌رسانی می‌کردید، با همان نشانی‌ها دوباره هم‌رسانی می‌کند. پیوندهای تصادفی و trycloudflare برنمی‌گردند، چون نشانی تازه می‌گرفتند." }
+        },
+        "fi" : {
+          "stringUnit" : { "state" : "translated", "value" : "Avautuessaan Patchy UI jakaa taas sivustot, joita jaoit sen sulkeutuessa, samoissa osoitteissa. Satunnaisia ja trycloudflare-linkkejä ei palauteta, koska ne saisivat uudet osoitteet." }
+        },
+        "fr" : {
+          "stringUnit" : { "state" : "translated", "value" : "À son ouverture, Patchy UI partage de nouveau les sites que vous partagiez quand il a été fermé, aux mêmes adresses. Les liens aléatoires et trycloudflare ne sont pas rétablis, car ils auraient de nouvelles adresses." }
+        },
+        "he" : {
+          "stringUnit" : { "state" : "translated", "value" : "כשהוא נפתח, Patchy UI משתף שוב את האתרים ששיתפת כשהוא נסגר, באותן כתובות. קישורים אקראיים וקישורי trycloudflare לא חוזרים, כי הם היו מקבלים כתובות חדשות." }
+        },
+        "hr" : {
+          "stringUnit" : { "state" : "translated", "value" : "Kad se otvori, Patchy UI ponovno dijeli stranice koje ste dijelili kad se zatvorio, na istim adresama. Nasumične i trycloudflare poveznice se ne vraćaju jer bi dobile nove adrese." }
+        },
+        "hu" : {
+          "stringUnit" : { "state" : "translated", "value" : "Megnyitáskor a Patchy UI újra megosztja azokat a webhelyeket, amelyeket a bezáráskor megosztott, ugyanazokon a címeken. A véletlenszerű és a trycloudflare-linkek nem térnek vissza, mert új címet kapnának." }
+        },
+        "is" : {
+          "stringUnit" : { "state" : "translated", "value" : "Þegar Patchy UI opnast deilir það aftur vefjunum sem þú varst að deila þegar því var lokað, á sömu veffangum. Handahófskenndir tenglar og trycloudflare-tenglar koma ekki aftur, því þeir fengju ný veffang." }
+        },
+        "it" : {
+          "stringUnit" : { "state" : "translated", "value" : "All’apertura, Patchy UI condivide di nuovo i siti che stavi condividendo quando è stato chiuso, agli stessi indirizzi. I link casuali e trycloudflare non vengono ripristinati, perché avrebbero nuovi indirizzi." }
+        },
+        "ja" : {
+          "stringUnit" : { "state" : "translated", "value" : "Patchy UIは起動時に、終了したときに共有していたサイトを同じアドレスで再び共有します。ランダムなリンクとtrycloudflareのリンクは新しいアドレスになるため、元に戻しません。" }
+        },
+        "ko" : {
+          "stringUnit" : { "state" : "translated", "value" : "Patchy UI는 열릴 때 종료 시점에 공유 중이던 사이트를 같은 주소로 다시 공유합니다. 무작위 링크와 trycloudflare 링크는 새 주소가 되므로 되살리지 않습니다." }
+        },
+        "nb" : {
+          "stringUnit" : { "state" : "translated", "value" : "Når Patchy UI åpnes, deler det igjen nettstedene du delte da det ble avsluttet, på de samme adressene. Tilfeldige lenker og trycloudflare-lenker kommer ikke tilbake, siden de ville fått nye adresser." }
+        },
+        "nl" : {
+          "stringUnit" : { "state" : "translated", "value" : "Bij het openen deelt Patchy UI de sites die je deelde toen het stopte opnieuw, op dezelfde adressen. Willekeurige en trycloudflare-links komen niet terug, omdat ze nieuwe adressen zouden krijgen." }
+        },
+        "nn" : {
+          "stringUnit" : { "state" : "translated", "value" : "Når Patchy UI opnar, deler det igjen nettstadene du delte då det vart avslutta, på dei same adressene. Tilfeldige lenkjer og trycloudflare-lenkjer kjem ikkje tilbake, sidan dei ville fått nye adresser." }
+        },
+        "pl" : {
+          "stringUnit" : { "state" : "translated", "value" : "Po otwarciu Patchy UI znowu udostępnia witryny, które były udostępniane, gdy zostało zamknięte, pod tymi samymi adresami. Losowe linki i linki trycloudflare nie wracają, bo dostałyby nowe adresy." }
+        },
+        "pt-BR" : {
+          "stringUnit" : { "state" : "translated", "value" : "Ao abrir, o Patchy UI volta a compartilhar os sites que você estava compartilhando quando ele foi fechado, nos mesmos endereços. Links aleatórios e do trycloudflare não voltam, porque teriam endereços novos." }
+        },
+        "pt-PT" : {
+          "stringUnit" : { "state" : "translated", "value" : "Ao abrir, o Patchy UI volta a partilhar os sites que estava a partilhar quando foi fechado, nos mesmos endereços. As ligações aleatórias e do trycloudflare não voltam, porque teriam endereços novos." }
+        },
+        "ro" : {
+          "stringUnit" : { "state" : "translated", "value" : "La deschidere, Patchy UI partajează din nou site-urile pe care le partajați când a fost închis, la aceleași adrese. Linkurile aleatorii și cele trycloudflare nu revin, deoarece ar primi adrese noi." }
+        },
+        "ru" : {
+          "stringUnit" : { "state" : "translated", "value" : "При открытии Patchy UI снова открывает доступ к сайтам, к которым он был открыт при выходе, по тем же адресам. Случайные ссылки и ссылки trycloudflare не возвращаются: у них были бы новые адреса." }
+        },
+        "sk" : {
+          "stringUnit" : { "state" : "translated", "value" : "Po otvorení Patchy UI znova zdieľa weby, ktoré ste zdieľali, keď sa ukončil, na rovnakých adresách. Náhodné odkazy a odkazy trycloudflare sa neobnovujú, pretože by dostali nové adresy." }
+        },
+        "sl" : {
+          "stringUnit" : { "state" : "translated", "value" : "Ko se odpre, Patchy UI znova deli spletna mesta, ki ste jih delili, ko se je zaprl, na istih naslovih. Naključne povezave in povezave trycloudflare se ne vrnejo, ker bi dobile nove naslove." }
+        },
+        "sv" : {
+          "stringUnit" : { "state" : "translated", "value" : "När Patchy UI öppnas delar det igen de webbplatser du delade när det avslutades, på samma adresser. Slumpmässiga länkar och trycloudflare-länkar kommer inte tillbaka, eftersom de skulle få nya adresser." }
+        },
+        "th" : {
+          "stringUnit" : { "state" : "translated", "value" : "เมื่อเปิดขึ้น Patchy UI จะแชร์ไซต์ที่คุณแชร์อยู่ตอนที่ปิดไปอีกครั้ง ที่ที่อยู่เดิม ลิงก์แบบสุ่มและลิงก์ trycloudflare จะไม่กลับมา เพราะจะได้ที่อยู่ใหม่" }
+        },
+        "tr" : {
+          "stringUnit" : { "state" : "translated", "value" : "Patchy UI açıldığında, kapandığı sırada paylaştığınız siteleri aynı adreslerle yeniden paylaşır. Rastgele bağlantılar ve trycloudflare bağlantıları yeni adres alacağı için geri getirilmez." }
+        },
+        "uk" : {
+          "stringUnit" : { "state" : "translated", "value" : "Під час відкриття Patchy UI знову відкриває доступ до сайтів, до яких він був відкритий на момент виходу, за тими самими адресами. Випадкові посилання й посилання trycloudflare не повертаються, бо отримали б нові адреси." }
+        },
+        "vi" : {
+          "stringUnit" : { "state" : "translated", "value" : "Khi mở, Patchy UI sẽ chia sẻ lại các trang bạn đang chia sẻ lúc nó thoát, ở cùng địa chỉ. Liên kết ngẫu nhiên và liên kết trycloudflare không được khôi phục, vì chúng sẽ có địa chỉ mới." }
+        },
+        "zh-HK" : {
+          "stringUnit" : { "state" : "translated", "value" : "Patchy UI開啟時，會以相同網址再次分享結束時正在分享的網站。隨機連結和trycloudflare連結不會恢復，因為它們會得到新網址。" }
+        },
+        "zh-Hans" : {
+          "stringUnit" : { "state" : "translated", "value" : "Patchy UI 打开时，会以相同地址再次共享退出时正在共享的网站。随机链接和 trycloudflare 链接不会恢复，因为它们会获得新地址。" }
+        },
+        "zh-Hant" : {
+          "stringUnit" : { "state" : "translated", "value" : "Patchy UI開啟時，會以相同網址再次分享結束時正在分享的網站。隨機連結和trycloudflare連結不會恢復，因為它們會得到新網址。" }
+        }
+      }
     }
   },
   "version" : "1.0"

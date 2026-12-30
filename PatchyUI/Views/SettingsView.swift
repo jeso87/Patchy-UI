@@ -69,6 +69,9 @@ struct GeneralSettings: View {
                     }
                 }
             if let loginError { SettingsNote(verbatim: loginError) }
+            if model.canShare {
+                SettingsNote("When it opens, Patchy UI also shares again the sites you were sharing when it quit, at the same addresses. Random and trycloudflare links aren’t brought back, since they would get new addresses.")
+            }
 
             Toggle("Show Patchy UI in the Dock", isOn: $showDockIcon)
                 .onChange(of: showDockIcon) { AppDelegate.applyDockIconPreference() }
