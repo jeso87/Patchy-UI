@@ -45,7 +45,13 @@ struct AddSiteView: View {
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() }.disabled(adding) }
                     ToolbarItem(placement: .confirmationAction) {
-                        Button("Add Site") { Task { await submit() } }.disabled(!canSubmit)
+                        Button { Task { await submit() } } label: {
+                            // Readable while disabled: the toolbar's own disabled grey is too faint in dark mode.
+                            Text("Add Site")
+                                .fontWeight(.semibold)
+                                .foregroundStyle(canSubmit ? RemoteTheme.link : RemoteTheme.secondaryText)
+                        }
+                        .disabled(!canSubmit)
                     }
                 }
                 .navigationDestination(for: String.self) { path in
@@ -76,16 +82,17 @@ struct AddSiteView: View {
                         .focused($nameFocused)
                         .submitLabel(.done)
                     if !name.isEmpty, !name.contains(".") {
-                        Text(verbatim: ".test").font(.title3).foregroundStyle(.secondary)
+                        Text(verbatim: ".test").font(.title3).foregroundStyle(RemoteTheme.secondaryText)
                     }
                 }
             } footer: {
                 if let problem {
-                    Text(verbatim: problem).foregroundStyle(RemoteTheme.red)
+                    Text(verbatim: problem).foregroundStyle(RemoteTheme.redText)
                 } else {
                     Text("Type a name and Patchy adds .test. Or type a full address, like mysite.local.")
                 }
             }
+.listRowBackground(RemoteTheme.sheetRow)
 
             Section {
                 NavigationLink(value: "~") {
@@ -94,11 +101,11 @@ struct AddSiteView: View {
                             Text(verbatim: (folder.path as NSString).lastPathComponent).fontWeight(.semibold)
                             Text(verbatim: folder.displayPath)
                                 .font(.footnote)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(RemoteTheme.secondaryText)
                                 .lineLimit(1)
                                 .truncationMode(.head)
                         } else {
-                            Text("No folder chosen yet").foregroundStyle(.secondary)
+                            Text("No folder chosen yet").foregroundStyle(RemoteTheme.secondaryText)
                         }
                     }
                 }
@@ -106,11 +113,12 @@ struct AddSiteView: View {
                 Text("Files live in")
             } footer: {
                 if let folderProblem {
-                    Text(verbatim: folderProblem).foregroundStyle(RemoteTheme.red)
+                    Text(verbatim: folderProblem).foregroundStyle(RemoteTheme.redText)
                 } else if folder == nil {
                     Text(installsTotalCMS ? "Choose an empty folder for the project, or make a new one." : "Choose the folder that holds this site’s files, or make a new one.")
                 }
             }
+.listRowBackground(RemoteTheme.sheetRow)
 
             Section {
                 if RemoteAddressRules.offersWWW(address) {
@@ -134,6 +142,7 @@ struct AddSiteView: View {
                     Text("Your Mac installs Total CMS 3 into the folder, then serves its public folder. Addresses ending in .test get every Total CMS Pro feature without a license.")
                 }
             }
+.listRowBackground(RemoteTheme.sheetRow)
 
             if isReal {
                 Section {
@@ -146,8 +155,10 @@ struct AddSiteView: View {
                     } icon: { HealthGlyph(kind: .warning) }
                     Toggle("I understand. Use this address.", isOn: $confirmedReal)
                 }
+.listRowBackground(RemoteTheme.sheetRow)
             }
         }
+        .themedList(sheet: true)
         .disabled(adding)
         .overlay {
             if adding {
@@ -158,7 +169,7 @@ struct AddSiteView: View {
                         .multilineTextAlignment(.center)
                     Text(installsTotalCMS ? "Installing Total CMS can take a minute." : "This takes a few seconds.")
                         .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(RemoteTheme.secondaryText)
                 }
                 .padding(28)
                 .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 18, style: .continuous))

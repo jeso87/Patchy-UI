@@ -26,6 +26,8 @@ struct MacView: View {
             }
         }
         .navigationTitle(Text(verbatim: link.displayName))
+        // In the iPad sidebar a large title sits under the buttons instead of crowding them.
+        .navigationBarTitleDisplayMode(.large)
         .toolbar { toolbar }
         .confirmationDialog(Text(verbatim: String(localized: "Forget \(link.displayName)?")), isPresented: $confirmForget, titleVisibility: .visible) {
             Button("Forget This Mac", role: .destructive) { Task { await store.forget(link.mac.macID) } }
@@ -91,17 +93,22 @@ struct MacView: View {
                     Label { Text(verbatim: banner) } icon: { HealthGlyph(kind: .warning, size: 14) }
                 }
             }
+.listRowBackground(selection == nil
+    ? AnyView(RemoteTheme.row)
+    : AnyView(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(RemoteTheme.row).padding(.horizontal, 10).padding(.vertical, 2)))
 
             if state.sites.isEmpty {
                 Section {
                     Text("No sites yet. Tap Add Site to make the first one.")
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(RemoteTheme.secondaryText)
                 }
+.listRowBackground(RemoteTheme.row)
             } else if sections.isEmpty {
                 Section {
                     Text(verbatim: String(localized: "No sites match “\(search)”."))
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(RemoteTheme.secondaryText)
                 }
+.listRowBackground(RemoteTheme.row)
             }
 
             ForEach(sections, id: \.group?.id) { section in
@@ -116,8 +123,11 @@ struct MacView: View {
                         Text("Other Sites")
                     }
                 }
+.listRowBackground(RemoteTheme.row)
             }
         }
+        .scrollContentBackground(.hidden)
+        .background(selection == nil ? RemoteTheme.background : RemoteTheme.sidebar)
         .searchable(text: $search, prompt: Text("Search sites"))
         .refreshable { _ = try? await link.send(.getState) }
     }
@@ -130,6 +140,8 @@ struct MacView: View {
                 NavigationLink(value: Route.site(link.mac.macID, site.address)) { SiteRow(site: site) }
             }
         }
+        // The iPad sidebar's rows sit on the sidebar, with the Mac's soft amber for the selection.
+        .listRowBackground(selection.map { $0.wrappedValue == site.address ? RemoteTheme.accentSoft : Color.clear } ?? RemoteTheme.row)
         .contextMenu {
             Menu {
                 MoveToGroupItems(link: link, address: site.address, prompt: $groupPrompt)
@@ -154,7 +166,7 @@ struct MacView: View {
             } label: {
                 Image(systemName: "ellipsis")
                     .font(.footnote.weight(.semibold))
-                    .frame(width: 32, height: 24)
+                    .frame(width: 44, height: 44)
                     .contentShape(Rectangle())
             }
             .accessibilityLabel(Text(verbatim: String(localized: "Options for \(group.name)")))
@@ -208,7 +220,7 @@ struct SiteRow: View {
                     .truncationMode(.middle)
                 Text(verbatim: site.statusText)
                     .font(.subheadline)
-                    .foregroundStyle(site.health == .ok ? Color.secondary : (site.health == .error ? RemoteTheme.red : Color.primary))
+                    .foregroundStyle(site.health == .ok ? RemoteTheme.secondaryText : (site.health == .error ? RemoteTheme.redText : Color.primary))
                     .lineLimit(1)
             }
             Spacer(minLength: 4)
@@ -245,7 +257,7 @@ struct ServerCard: View {
                         .font(.headline)
                     Text(verbatim: siteCount(state.sites.count))
                         .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(RemoteTheme.secondaryText)
                 }
                 Spacer(minLength: 0)
             }
@@ -257,19 +269,21 @@ struct ServerCard: View {
                         send(.restartServer, failure: String(localized: "Couldn’t restart the server"))
                     } label: {
                         Label("Restart", systemImage: "arrow.clockwise").labelStyle(StackedLabelStyle())
+                            .serverTile()
                     }
                     Button {
                         confirmStop = true
                     } label: {
                         Label("Stop", systemImage: "stop.fill").labelStyle(StackedLabelStyle())
+                            .serverTile()
                     }
                 } else {
                     Button {
                         send(.startServer, failure: String(localized: "Couldn’t start the server"))
                     } label: {
                         Label("Start Server", systemImage: "play.fill").labelStyle(StackedLabelStyle())
+                            .serverTile(prominent: true)
                     }
-                    .buttonStyle(.borderedProminent)
                 }
                 Menu {
                     if state.installedPHP.count > 1 {
@@ -289,10 +303,10 @@ struct ServerCard: View {
                 } label: {
                     Label(state.activePHP.map { "PHP \($0)" } ?? "PHP", systemImage: "chevron.up.chevron.down")
                         .labelStyle(StackedLabelStyle())
+                        .serverTile()
                 }
             }
-            .buttonStyle(.bordered)
-            .controlSize(.large)
+            .buttonStyle(.plain)
             .disabled(waiting || !state.patchyReady)
         }
         .confirmationDialog("Stop the server?", isPresented: $confirmStop, titleVisibility: .visible) {
@@ -314,12 +328,42 @@ struct ServerCard: View {
 /// Icon over a one-line title, so three buttons fit side by side on the narrowest iPhone.
 struct StackedLabelStyle: LabelStyle {
     func makeBody(configuration: Configuration) -> some View {
-        VStack(spacing: 4) {
-            configuration.icon.font(.body.weight(.semibold))
-            configuration.title.font(.footnote.weight(.medium)).lineLimit(1).minimumScaleFactor(0.8)
+        VStack(spacing: 5) {
+            // Every icon gets the same box, so the titles line up whatever the symbol's shape.
+            configuration.icon
+                .font(.system(size: 17, weight: .semibold))
+                .imageScale(.medium)
+                .frame(width: 28, height: 22)
+            configuration.title
+                .font(.footnote.weight(.medium))
+                .lineLimit(1)
+                .minimumScaleFactor(0.75)
         }
-        .frame(maxWidth: .infinity, minHeight: 44)
+        .frame(maxWidth: .infinity)
     }
+}
+
+/// A server control: a rounded tile of equal width and at least 56 points high, so the three
+/// read as buttons in the iPhone card and the narrow iPad sidebar alike.
+private struct ServerTile: ViewModifier {
+    @Environment(\.isEnabled) private var isEnabled
+    var prominent: Bool
+
+    func body(content: Content) -> some View {
+        let shape = RoundedRectangle(cornerRadius: 12, style: .continuous)
+        content
+            .foregroundStyle(!isEnabled ? RemoteTheme.secondaryText : (prominent ? RemoteTheme.onAccent : RemoteTheme.link))
+            .padding(.vertical, 8)
+            .padding(.horizontal, 4)
+            .frame(maxWidth: .infinity, minHeight: 56)
+            .background(prominent && isEnabled ? RemoteTheme.accent : RemoteTheme.control, in: shape)
+            .overlay(shape.strokeBorder(RemoteTheme.controlBorder, lineWidth: prominent && isEnabled ? 0 : 0.5))
+            .contentShape(shape)
+    }
+}
+
+extension View {
+    func serverTile(prominent: Bool = false) -> some View { modifier(ServerTile(prominent: prominent)) }
 }
 
 /// A calm line while the connection is down, above the last state the Mac sent.
@@ -344,10 +388,12 @@ struct ConnectionBanner: View {
                 Label { Text(verbatim: reason) } icon: { Image(systemName: "wifi.exclamationmark") }
                 Button("Try Again") { store.reconnect(link) }
                     .font(.footnote.weight(.semibold))
+                    .frame(minHeight: 44)
+                    .contentShape(Rectangle())
             }
             .textCase(nil)
             .font(.footnote)
-            .foregroundStyle(.secondary)
+            .foregroundStyle(RemoteTheme.secondaryText)
             .padding(.bottom, 6)
         }
     }
@@ -367,15 +413,17 @@ struct ConnectingView: View {
                 Text(verbatim: reason)
             } actions: {
                 Button("Try Again") { store.reconnect(link) }
-                    .buttonStyle(.borderedProminent)
+                    .buttonStyle(.remoteProminent)
             }
+            .background(RemoteTheme.background)
         default:
             VStack(spacing: 12) {
                 ProgressView()
                 Text(verbatim: String(localized: "Connecting to \(link.displayName)…"))
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(RemoteTheme.secondaryText)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background(RemoteTheme.background)
         }
     }
 }

@@ -31,6 +31,7 @@ struct FolderLevelView: View {
                     Text(verbatim: failure)
                 } actions: {
                     Button("Try Again") { Task { await load() } }
+                        .buttonStyle(.remoteBordered)
                 }
             } else {
                 ProgressView().frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -40,15 +41,25 @@ struct FolderLevelView: View {
         .navigationBarTitleDisplayMode(.inline)
         .task { if listing == nil { await load() } }
         .toolbar {
-            ToolbarItemGroup(placement: .bottomBar) {
-                Button { newName = ""; askingName = true } label: { Label("New Folder", systemImage: "folder.badge.plus") }
-                    .labelStyle(.titleAndIcon)
-                    .disabled(listing == nil)
-                Spacer()
-                Button(chooseTitle) { if let listing { onChoose(listing) } }
-                    .buttonStyle(.borderedProminent)
-                    .disabled(listing == nil || listing.map(problem) != nil)
+        }
+        // A bar of our own rather than the system bottom toolbar, which dims custom buttons.
+        .safeAreaInset(edge: .bottom) {
+            HStack(spacing: 12) {
+                Button { newName = ""; askingName = true } label: {
+                    Label("New Folder", systemImage: "folder.badge.plus").frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.remoteBordered)
+                .disabled(listing == nil)
+                Button { if let listing { onChoose(listing) } } label: {
+                    Text(verbatim: chooseTitle).frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.remoteProminent)
+                .disabled(!canChoose)
             }
+            .padding(.horizontal, 16)
+            .padding(.top, 10)
+            .padding(.bottom, 6)
+            .background(.bar)
         }
         .alert("New Folder", isPresented: $askingName) {
             TextField("Folder name", text: $newName)
@@ -58,6 +69,12 @@ struct FolderLevelView: View {
         } message: {
             Text(verbatim: String(localized: "Made inside \(listing?.displayPath ?? "~") on your Mac."))
         }
+    }
+
+    /// Whether Use This Folder can be tapped: a listing is loaded and the caller sees no problem with it.
+    private var canChoose: Bool {
+        guard let listing else { return false }
+        return problem(listing) == nil
     }
 
     private var title: String {
@@ -78,7 +95,7 @@ struct FolderLevelView: View {
                                     if let site = entry.siteAddress {
                                         Text(verbatim: String(localized: "Used by \(site)"))
                                             .font(.caption)
-                                            .foregroundStyle(.secondary)
+                                            .foregroundStyle(RemoteTheme.secondaryText)
                                     }
                                 }
                                 Spacer()
@@ -90,11 +107,11 @@ struct FolderLevelView: View {
                         .tint(.primary)
                     } else {
                         Label { Text(verbatim: entry.name) } icon: { Image(systemName: "doc") }
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(RemoteTheme.secondaryText)
                     }
                 }
                 if listing.entries.isEmpty {
-                    Text("This folder is empty.").foregroundStyle(.secondary)
+                    Text("This folder is empty.").foregroundStyle(RemoteTheme.secondaryText)
                 }
             } header: {
                 Text(verbatim: listing.displayPath)
@@ -106,14 +123,26 @@ struct FolderLevelView: View {
                     Text(verbatim: reason)
                 }
             }
+.listRowBackground(RemoteTheme.sheetRow)
         }
+        .themedList(sheet: true)
         .refreshable { await load() }
     }
 
     private func load() async {
+        // Right after launch or a reconnect the Mac may still be on its way; wait a moment for it.
+        for _ in 0..<20 where link.status != .connected {
+            try? await Task.sleep(for: .milliseconds(250))
+        }
         do {
             listing = try await link.listFolder(path)
             failure = nil
+            // Demo check for the choose path: `-PatchyRemoteDemoChoose <path>` presses Use This Folder
+            // when this level shows that folder, but only if the button is enabled.
+            if store.isDemo, let listing, listing.path == UserDefaults.standard.string(forKey: "PatchyRemoteDemoChoose") {
+                try? await Task.sleep(for: .milliseconds(600))
+                if canChoose { onChoose(listing) }
+            }
         } catch {
             failure = RemoteStore.explanation(for: error)
         }
@@ -153,8 +182,12 @@ struct ChangeFolderView: View {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
             }
         }
-        .onAppear {
+        .task {
             guard !ready else { return }
+            // The Mac's state may still be on its way right after launch or a reconnect.
+            for _ in 0..<20 where link.state?.site(address) == nil {
+                try? await Task.sleep(for: .milliseconds(250))
+            }
             // Start where the site's folder is, so the right one is a tap away.
             if let folder = link.state?.site(address)?.folder {
                 let parent = (folder as NSString).deletingLastPathComponent
@@ -184,7 +217,7 @@ struct ChangeFolderView: View {
     private var explanation: some View {
         Text(verbatim: String(localized: "Change folder for \(address). The address stays the same. Patchy serves files from the new folder instead. Nothing is moved or deleted."))
             .font(.footnote)
-            .foregroundStyle(.secondary)
+            .foregroundStyle(RemoteTheme.secondaryText)
             .padding(.horizontal, 20)
             .padding(.vertical, 8)
             .frame(maxWidth: .infinity, alignment: .leading)

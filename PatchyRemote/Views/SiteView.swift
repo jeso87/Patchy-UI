@@ -52,7 +52,7 @@ struct SiteView: View {
                         shareButton(site, state: state)
                     }
                 }
-                .buttonStyle(.bordered)
+                .buttonStyle(.remoteBordered)
                 .controlSize(.large)
                 .listRowInsets(EdgeInsets(top: 4, leading: 16, bottom: 14, trailing: 16))
                 .listRowSeparator(.hidden)
@@ -63,9 +63,11 @@ struct SiteView: View {
                     Text("Start the server to share this site.")
                 }
             }
+.listRowBackground(RemoteTheme.row)
 
             if let share = site.share {
                 Section("Shared") { shareCard(site, share: share) }
+.listRowBackground(RemoteTheme.row)
             }
 
             if site.errorsToday != nil || site.visitsToday != nil {
@@ -75,7 +77,7 @@ struct SiteView: View {
                         NavigationLink { LogView(link: link, address: site.address, kind: .errors) } label: {
                             LabeledContent("Errors") {
                                 Text(verbatim: TodayCopy.errors(errors))
-                                    .foregroundStyle(errors > 0 ? RemoteTheme.red : .secondary)
+                                    .foregroundStyle(errors > 0 ? RemoteTheme.redText : .secondary)
                                     .fontWeight(errors > 0 ? .medium : .regular)
                             }
                         }
@@ -86,11 +88,12 @@ struct SiteView: View {
                         }
                     }
                 }
+.listRowBackground(RemoteTheme.row)
             }
 
             Section {
                 VStack(alignment: .leading, spacing: 6) {
-                    Text("Folder").font(.subheadline).foregroundStyle(.secondary)
+                    Text("Folder").font(.subheadline).foregroundStyle(RemoteTheme.secondaryText)
                     Text(verbatim: site.displayFolder)
                         .textSelection(.enabled)
                     if !site.folderExists {
@@ -98,7 +101,7 @@ struct SiteView: View {
                             Text("This folder isn’t there anymore. Put it back, or tap Change Folder… to point the site at the right folder.")
                         } icon: { HealthGlyph(kind: .error, size: 14) }
                             .font(.footnote)
-                            .foregroundStyle(RemoteTheme.red)
+                            .foregroundStyle(RemoteTheme.redText)
                             .padding(.top, 2)
                     }
                 }
@@ -106,18 +109,25 @@ struct SiteView: View {
                 Button("Change Folder…") { openSheet(.changeFolder(link.mac.macID, site.address)) }
                     .disabled(waiting)
             }
+.listRowBackground(RemoteTheme.row)
 
             Section {
                 Menu {
                     MoveToGroupItems(link: link, address: site.address, prompt: $groupPrompt)
                 } label: {
                     LabeledContent("Group") {
-                        Text(verbatim: state.groups.first { $0.sites.contains(site.address) }?.name ?? String(localized: "None"))
+                        HStack(spacing: 4) {
+                            Text(verbatim: state.groups.first { $0.sites.contains(site.address) }?.name ?? String(localized: "None"))
+                            Image(systemName: "chevron.up.chevron.down").font(.caption.weight(.semibold))
+                        }
+                        .foregroundStyle(RemoteTheme.secondaryText)
                     }
+                    .frame(minHeight: 44)
                 }
                 .tint(.primary)
                 .disabled(link.status != .connected)
             }
+.listRowBackground(RemoteTheme.row)
 
             if site.composerAction != nil || site.imagesText != nil {
                 Section {
@@ -129,12 +139,12 @@ struct SiteView: View {
                     }
                     if let images = site.imagesText {
                         VStack(alignment: .leading, spacing: 4) {
-                            Text("Images").font(.subheadline).foregroundStyle(.secondary)
+                            Text("Images").font(.subheadline).foregroundStyle(RemoteTheme.secondaryText)
                             Text(verbatim: images)
                             if site.offersFasterImages == true {
                                 Text("With libvips, Total CMS resizes photos several times faster and can make JPEG XL images. Setting it up takes a minute and restarts the server.")
                                     .font(.footnote)
-                                    .foregroundStyle(.secondary)
+                                    .foregroundStyle(RemoteTheme.secondaryText)
                             }
                         }
                         .padding(.vertical, 2)
@@ -146,6 +156,7 @@ struct SiteView: View {
                         }
                     }
                 }
+.listRowBackground(RemoteTheme.row)
             }
 
             if site.isRealAddress {
@@ -155,14 +166,17 @@ struct SiteView: View {
                             .font(.footnote)
                     } icon: { HealthGlyph(kind: .warning, size: 16) }
                 }
+.listRowBackground(RemoteTheme.row)
             }
 
             Section {
                 Button("Remove Site…", role: .destructive) { confirmRemove = true }
                     .disabled(waiting)
             }
+.listRowBackground(RemoteTheme.row)
         }
         .listStyle(.insetGrouped)
+        .themedList()
         .task {
             guard store.isDemo, UserDefaults.standard.string(forKey: "PatchyRemoteDemoScreen") == "sitebottom" else { return }
             try? await Task.sleep(for: .milliseconds(400))
@@ -215,7 +229,7 @@ struct SiteView: View {
         if running == key {
             HStack(spacing: 10) {
                 ProgressView()
-                Text(verbatim: state.busy ?? title).foregroundStyle(.secondary)
+                Text(verbatim: state.busy ?? title).foregroundStyle(RemoteTheme.secondaryText)
             }
         } else {
             Label { Text(verbatim: title) } icon: { Image(systemName: systemImage) }
@@ -246,12 +260,12 @@ struct SiteView: View {
             if let www = site.wwwAlias {
                 Text(verbatim: String(localized: "Also answers at \(www)"))
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(RemoteTheme.secondaryText)
             }
             HStack(spacing: 8) {
                 HealthGlyph(site.health)
                 Text(verbatim: site.statusText)
-                    .foregroundStyle(site.health == .error ? RemoteTheme.red : .primary)
+                    .foregroundStyle(site.health == .error ? RemoteTheme.redText : .primary)
             }
             .padding(.top, 4)
             if site.isRealAddress {
@@ -259,7 +273,8 @@ struct SiteView: View {
                     .font(.caption.weight(.semibold))
                     .padding(.horizontal, 7)
                     .padding(.vertical, 2)
-                    .background(RemoteTheme.warning.opacity(0.25), in: RoundedRectangle(cornerRadius: 5))
+                    .foregroundStyle(RemoteTheme.realTagText)
+                    .background(RemoteTheme.realTagBackground, in: RoundedRectangle(cornerRadius: 5))
             }
         }
     }
@@ -317,16 +332,16 @@ struct SiteView: View {
                             .textSelection(.enabled)
                             .lineLimit(2)
                             .truncationMode(.middle)
-                    } icon: { Image(systemName: "link").foregroundStyle(.secondary) }
+                    } icon: { Image(systemName: "link").foregroundStyle(RemoteTheme.secondaryText) }
                 }
                 if let username = share.username, let password = share.password {
                     Grid(alignment: .leading, horizontalSpacing: 12, verticalSpacing: 4) {
                         GridRow {
-                            Text("Username").foregroundStyle(.secondary)
+                            Text("Username").foregroundStyle(RemoteTheme.secondaryText)
                             Text(verbatim: username).monospaced().textSelection(.enabled)
                         }
                         GridRow {
-                            Text("Password").foregroundStyle(.secondary)
+                            Text("Password").foregroundStyle(RemoteTheme.secondaryText)
                             Text(verbatim: password).monospaced().textSelection(.enabled)
                         }
                     }
@@ -335,15 +350,15 @@ struct SiteView: View {
                 }
                 Text(RemoteShareCopy.notice(for: share))
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(RemoteTheme.secondaryText)
                 if share.isTemporary {
                     Text("Sites with a fixed web address, like WordPress, may send visitors to the local address instead.")
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(RemoteTheme.secondaryText)
                 }
                 Text("New links can take a few seconds to start working.")
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(RemoteTheme.secondaryText)
             }
             .padding(.vertical, 4)
             if let url = share.url {
@@ -406,7 +421,7 @@ struct ShareNameView: View {
                             .textInputAutocapitalization(.never)
                             .autocorrectionDisabled()
                             .keyboardType(.URL)
-                        Text(verbatim: ".\(domain)").foregroundStyle(.secondary)
+                        Text(verbatim: ".\(domain)").foregroundStyle(RemoteTheme.secondaryText)
                     }
                 } header: {
                     Text(verbatim: String(localized: "Change the shared address for \(address).") + " " + String(localized: "Choose the name before \(domain). Patchy remembers it, so this site is shared at the same address every time."))
@@ -414,15 +429,18 @@ struct ShareNameView: View {
                 } footer: {
                     if !cleaned.isEmpty, !valid {
                         Text("Use lowercase letters, numbers and hyphens, without a hyphen at the start or end.")
-                            .foregroundStyle(RemoteTheme.red)
+                            .foregroundStyle(RemoteTheme.redText)
                     }
                 }
+.listRowBackground(RemoteTheme.sheetRow)
                 Section {
                     Toggle("Ask visitors for a password", isOn: $password)
                 } footer: {
                     Text("A new password is made each time you share.")
                 }
+.listRowBackground(RemoteTheme.sheetRow)
             }
+            .themedList(sheet: true)
             .navigationTitle("Change Address")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

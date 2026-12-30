@@ -37,7 +37,9 @@ struct RootView: View {
         }
         .environment(\.openRootSheet, OpenRootSheet { sheet = $0 })
         .sheet(item: $sheet) { sheet in
-            sheetContent(sheet).problemAlert()
+            sheetContent(sheet)
+                .problemAlert()
+                .presentationBackground(RemoteTheme.sheetBackground)
         }
         // Under a sheet, the sheet shows the alert instead.
         .problemAlert(enabled: sheet == nil)
@@ -82,6 +84,7 @@ struct RootView: View {
                         .id(address)
                 } else {
                     ContentUnavailableView("Select a site to see its details.", systemImage: "rectangle.stack")
+                        .background(RemoteTheme.background)
                 }
             }
         }
@@ -161,8 +164,10 @@ struct MacsListView: View {
                 NavigationLink(value: Route.mac(link.mac.macID)) {
                     MacRow(link: link)
                 }
+                .listRowBackground(RemoteTheme.row)
             }
         }
+        .themedList()
         .navigationTitle("Macs")
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
@@ -179,13 +184,13 @@ struct MacRow: View {
         HStack(spacing: 12) {
             Image(systemName: "desktopcomputer")
                 .font(.title2)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(RemoteTheme.secondaryText)
                 .frame(width: 34)
             VStack(alignment: .leading, spacing: 2) {
                 Text(verbatim: link.displayName).font(.headline)
                 Text(subtitle)
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(RemoteTheme.secondaryText)
                     .lineLimit(1)
             }
         }

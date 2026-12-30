@@ -31,11 +31,13 @@ struct LogView: View {
                     Text(verbatim: failure)
                 } actions: {
                     Button("Try Again") { Task { await load() } }
+                        .buttonStyle(.remoteBordered)
                 }
             } else {
                 ProgressView().frame(maxWidth: .infinity, maxHeight: .infinity)
             }
         }
+        .background(RemoteTheme.logBackground)
         .navigationTitle(kind == .errors ? Text("Errors") : Text("Visits"))
         .navigationBarTitleDisplayMode(.inline)
         .task { await load() }
@@ -47,7 +49,7 @@ struct LogView: View {
                 LazyVStack(alignment: .leading, spacing: 6) {
                     Text(verbatim: log.summary)
                         .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(RemoteTheme.secondaryText)
                         .padding(.bottom, 4)
                     ForEach(Array(log.lines.enumerated()), id: \.offset) { index, line in
                         Text(verbatim: line)
@@ -62,6 +64,7 @@ struct LogView: View {
                 .padding(16)
             }
             .defaultScrollAnchor(.bottom)
+            .background(RemoteTheme.logBackground)
             .refreshable { await load() }
             .onChange(of: log.lines.count) { _, count in
                 withAnimation { proxy.scrollTo(count - 1, anchor: .bottom) }

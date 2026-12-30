@@ -64,7 +64,7 @@ struct PairingView: View {
                         .font(.largeTitle.weight(.bold))
                     Text("See your local sites from this device, start and stop the server, share a site, and add new ones, all on the Mac where Patchy UI runs.")
                         .font(.body)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(RemoteTheme.secondaryText)
                 }
 
                 VStack(alignment: .leading, spacing: 14) {
@@ -73,7 +73,7 @@ struct PairingView: View {
                     step(3, "Scan the code here, then click Pair on your Mac.")
                 }
                 .padding(18)
-                .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                .background(RemoteTheme.row, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
 
                 if let codeProblem {
                     Label { Text(verbatim: codeProblem) } icon: { HealthGlyph(kind: .error, size: 16) }
@@ -87,7 +87,7 @@ struct PairingView: View {
                     } label: {
                         Label("Pair with Patchy UI", systemImage: "qrcode.viewfinder").frame(maxWidth: .infinity)
                     }
-                    .buttonStyle(.borderedProminent)
+                    .buttonStyle(.remoteProminent)
                     Button {
                         codeProblem = nil
                         pasted = ""
@@ -95,19 +95,19 @@ struct PairingView: View {
                     } label: {
                         Label("Paste Code", systemImage: "doc.on.clipboard").frame(maxWidth: .infinity)
                     }
-                    .buttonStyle(.bordered)
+                    .buttonStyle(.remoteBordered)
                 }
                 .controlSize(.large)
 
                 Text("Your Mac and this device talk directly, over your Wi‑Fi or a VPN such as Tailscale. Nothing goes through the internet, and this device never sees your Mac password.")
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(RemoteTheme.secondaryText)
             }
             .padding(24)
             .frame(maxWidth: 560)
             .frame(maxWidth: .infinity)
         }
-        .background(Color(.systemGroupedBackground))
+        .background(RemoteTheme.background)
     }
 
     private func step(_ number: Int, _ text: LocalizedStringKey) -> some View {
@@ -129,17 +129,18 @@ struct PairingView: View {
                 .font(.title3.weight(.semibold))
                 .multilineTextAlignment(.center)
             Text(verbatim: String(localized: "\(macName) is asking whether to let this device control Patchy UI. Click Pair there."))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(RemoteTheme.secondaryText)
                 .multilineTextAlignment(.center)
             if !isSheet {
                 Button("Cancel") { cancel() }
-                    .buttonStyle(.bordered)
+                    .buttonStyle(.remoteBordered)
                     .padding(.top, 6)
             }
         }
         .padding(32)
         .frame(maxWidth: 480)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(RemoteTheme.background)
     }
 
     private func failed(_ reason: String) -> some View {
@@ -149,7 +150,7 @@ struct PairingView: View {
             Text(verbatim: reason)
         } actions: {
             Button("Try Again") { store.cancelPairing() }
-                .buttonStyle(.borderedProminent)
+                .buttonStyle(.remoteProminent)
         }
     }
 
@@ -168,7 +169,9 @@ struct PairingView: View {
                 } footer: {
                     Text("In Patchy UI’s Settings › Remote, click Pair iPhone or iPad…, then Copy Code, and paste it here. The code works once, for five minutes.")
                 }
+.listRowBackground(RemoteTheme.sheetRow)
             }
+            .themedList(sheet: true)
             .navigationTitle("Paste Code")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
