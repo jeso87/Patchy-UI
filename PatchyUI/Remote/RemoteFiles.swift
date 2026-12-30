@@ -33,11 +33,19 @@ enum RemoteFiles {
         url.path.dropFirst(root.path.count).split(separator: "/").contains { $0.hasPrefix(".") }
     }
 
-    /// A folder that exists inside the home folder and isn't hidden: what a phone may list.
+    /// True for ~/Library and anything inside it (any letter case). Its folder names describe the
+    /// person's apps and accounts, so a phone never browses there.
+    static func isInLibrary(_ url: URL, root: URL) -> Bool {
+        let library = root.appending(path: "Library").path.lowercased()
+        let lower = url.path.lowercased()
+        return lower == library || lower.hasPrefix(library + "/")
+    }
+
+    /// A folder that exists inside the home folder, isn't hidden and isn't in ~/Library: what a phone may list.
     static func existingFolder(_ path: String, home: URL = home) -> Result<URL, RemoteFailure> {
         guard let url = resolve(path, home: home) else { return .failure(outsideHome) }
         let root = home.standardizedFileURL.resolvingSymlinksInPath()
-        if hasHiddenComponent(url, root: root) { return .failure(notAllowed) }
+        if hasHiddenComponent(url, root: root) || isInLibrary(url, root: root) { return .failure(notAllowed) }
         var isFolder: ObjCBool = false
         guard FileManager.default.fileExists(atPath: url.path, isDirectory: &isFolder), isFolder.boolValue else {
             return .failure(folderMissing)
@@ -111,6 +119,7 @@ enum RemoteFiles {
             guard !name.hasPrefix(".") else { return nil }
             let values = try? url.resourceValues(forKeys: Set(keys))
             if values?.isHidden == true { return nil }
+            if isInLibrary(url.standardizedFileURL.resolvingSymlinksInPath(), root: root) { return nil }
             let isFolder = values?.isDirectory == true && values?.isPackage != true
             let path = url.standardizedFileURL.path
             return RemoteFolderEntry(name: name, path: path, isFolder: isFolder, siteAddress: isFolder ? used[path] : nil)

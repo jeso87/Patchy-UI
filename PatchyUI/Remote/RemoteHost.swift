@@ -89,6 +89,23 @@ final class RemoteHost: RemoteServerDelegate {
         if isDemo, UserDefaults.standard.bool(forKey: "PatchyDebugRemoteInvite") { startPairing() }
         #endif
         if enabled { startListening() }
+        #if DEBUG
+        // Live end-to-end tests: `-PatchyDebugRemoteInviteFile <path>` makes an invite once listening
+        // and writes its code to the file, as Copy Code would.
+        if !isDemo, let path = UserDefaults.standard.string(forKey: "PatchyDebugRemoteInviteFile") {
+            Task { [weak self] in
+                for _ in 0..<100 {
+                    guard let self else { return }
+                    if self.port != nil {
+                        self.startPairing()
+                        if let code = self.invite?.encoded { try? code.write(toFile: path, atomically: true, encoding: .utf8) }
+                        return
+                    }
+                    try? await Task.sleep(for: .milliseconds(100))
+                }
+            }
+        }
+        #endif
     }
 
     func setEnabled(_ on: Bool) {
@@ -241,6 +258,15 @@ final class RemoteHost: RemoteServerDelegate {
         let request = PairingRequest(hello: hello, name: Self.displayName(hello.deviceName))
         pairingRequest = request
         bringRequestForward()
+        #if DEBUG
+        // Live end-to-end tests only: `-PatchyDebugRemoteAutoApprove YES` clicks Pair after a second.
+        if !isDemo, UserDefaults.standard.bool(forKey: "PatchyDebugRemoteAutoApprove") {
+            Task { [weak self] in
+                try? await Task.sleep(for: .seconds(1))
+                if self?.pairingRequest?.id == request.id { self?.answerPairing(true) }
+            }
+        }
+        #endif
         // The listener gives up after 120 s and cancels this; the alert goes away then.
         return await withTaskCancellationHandler {
             await withCheckedContinuation { continuation in

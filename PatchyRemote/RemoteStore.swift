@@ -43,6 +43,12 @@ final class RemoteStore {
             links = PairedMacStore.load().map { LiveMacLink(mac: $0) }
         }
         selectedMacID = links.first?.mac.macID
+        #if DEBUG
+        // Live end-to-end tests in the Simulator: `-PatchyRemotePairCode <code>` pairs as Paste Code would.
+        if !isDemo, let code = defaults.string(forKey: "PatchyRemotePairCode"), let invite = RemotePairingInvite(encoded: code) {
+            Task { @MainActor [weak self] in _ = await self?.pair(with: invite) }
+        }
+        #endif
     }
 
     var selectedLink: (any MacLink)? {

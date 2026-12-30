@@ -252,8 +252,13 @@ import Testing
         #expect(failureCode(await commands.handle(.listFolder(path: home.url.path + "/Sites/sneaky"))) == .invalid)
         #expect(failureCode(await commands.handle(.createFolder(parent: home.url.path + "/.ssh", name: "x"))) == .invalid)
         #expect(failureCode(await commands.handle(.createFolder(parent: home.url.path, name: ".hidden"))) == .invalid)
+        // Nor can ~/Library, in any letter case, and the home listing leaves it out.
+        #expect(failureCode(await commands.handle(.listFolder(path: home.url.path + "/Library"))) == .invalid)
+        #expect(failureCode(await commands.handle(.listFolder(path: home.url.path + "/library/Application Support"))) == .invalid)
+        #expect(failureCode(await commands.handle(.createFolder(parent: home.url.path + "/Library", name: "x"))) == .invalid)
         // The home folder itself can still be browsed.
-        guard case .folder = await commands.handle(.listFolder(path: nil)) else { Issue.record("home not listed"); return }
+        guard case .folder(let listing) = await commands.handle(.listFolder(path: nil)) else { Issue.record("home not listed"); return }
+        #expect(!listing.entries.contains { $0.name == "Library" })
     }
 
     @Test func sharingNeedsARunningServer() async {
