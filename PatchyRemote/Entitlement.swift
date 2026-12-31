@@ -59,6 +59,12 @@ final class Entitlement {
     var isPresentingUnlock = false
     private(set) var isPurchasing = false
     private(set) var lastError: String?
+    /// Products are being asked for; the sheet shows progress instead of greyed-out buttons.
+    private(set) var isLoadingProducts = false
+    /// Asked, and the App Store returned neither product (offline, or not available yet).
+    var productsMissing: Bool {
+        !isPreview && !alwaysUnlocked && !isLoadingProducts && unlockProduct == nil && trialProduct == nil
+    }
 
     /// Demo launches and UI tests behave as bought, so screenshots and tests never meet the gate.
     private let alwaysUnlocked: Bool
@@ -105,7 +111,9 @@ final class Entitlement {
     }
 
     func loadProducts() async {
-        guard !alwaysUnlocked else { return }
+        guard !alwaysUnlocked, !isLoadingProducts else { return }
+        isLoadingProducts = true
+        defer { isLoadingProducts = false }
         do {
             let products = try await Product.products(for: [Self.trialProductID, Self.unlockProductID])
             unlockProduct = products.first { $0.id == Self.unlockProductID }

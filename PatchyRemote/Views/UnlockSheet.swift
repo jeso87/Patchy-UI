@@ -47,6 +47,17 @@ struct UnlockSheet: View {
                 }
                 .listRowBackground(RemoteTheme.sheetRow)
 
+                if entitlement.productsMissing {
+                    Section {
+                        VStack(alignment: .leading, spacing: 8) {
+                            Text("The App Store didn’t answer, so the trial and the unlock can’t be shown yet. Check that this device is online, then try again.")
+                                .foregroundStyle(RemoteTheme.secondaryText)
+                            Button("Try Again") { Task { await entitlement.loadProducts() } }
+                        }
+                    }
+                    .listRowBackground(RemoteTheme.sheetRow)
+                }
+
                 if let error = entitlement.lastError {
                     Section { Text(verbatim: error).foregroundStyle(RemoteTheme.secondaryText) }
                         .listRowBackground(RemoteTheme.sheetRow)
@@ -61,10 +72,10 @@ struct UnlockSheet: View {
                 }
             }
             .overlay {
-                if entitlement.isPurchasing { ProgressView() }
+                if entitlement.isPurchasing || entitlement.isLoadingProducts { ProgressView() }
             }
             .task {
-                if entitlement.unlockProduct == nil { await entitlement.loadProducts() }
+                if entitlement.unlockProduct == nil || entitlement.trialProduct == nil { await entitlement.loadProducts() }
             }
             .onChange(of: entitlement.canRun) { _, canRun in
                 if canRun { dismiss() }
