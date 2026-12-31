@@ -22,7 +22,12 @@ final class RemoteStore {
     }
 
     private(set) var links: [any MacLink] = []
-    let isDemo: Bool
+    /// Made-up Macs: `-PatchyRemoteDemo YES`, or the sample Mac opened from the welcome screen.
+    private(set) var isDemo: Bool
+    /// The sample Mac from "Explore with a Sample Mac": shown with a banner and a way back.
+    private(set) var isSample = false
+    /// The trial and the unlock. Pairing, changes on a Mac and Preview need `entitlement.canRun`.
+    let entitlement: Entitlement
     /// The Mac the iPad sidebar shows, and the iPhone's start when there's only one.
     var selectedMacID: UUID?
     /// Set while a command from this phone is on its way, per Mac, so its controls wait.
@@ -33,14 +38,23 @@ final class RemoteStore {
 
     init() {
         let defaults = UserDefaults.standard
-        isDemo = defaults.bool(forKey: "PatchyRemoteDemo")
+        let demoLaunch = defaults.bool(forKey: "PatchyRemoteDemo")
+        isDemo = demoLaunch
+        #if DEBUG
+        // Live UI tests pair and change things without a purchase; `-PatchyRemoteShowUnlock YES`
+        // shows the unlock sheet as a new user sees it, for App Review's screenshot.
+        let testsUnlocked = defaults.bool(forKey: "PatchyRemoteUnlocked") || defaults.string(forKey: "PatchyRemotePairCode") != nil
+        entitlement = Entitlement(alwaysUnlocked: demoLaunch || testsUnlocked, preview: defaults.bool(forKey: "PatchyRemoteShowUnlock"))
+        #else
+        entitlement = Entitlement(alwaysUnlocked: demoLaunch)
+        #endif
         if isDemo {
             var demo = DemoMacLink.demoLinks()
             if defaults.string(forKey: "PatchyRemoteDemoMacs") == "1" { demo = Array(demo.prefix(1)) }
             if defaults.string(forKey: "PatchyRemoteDemoMacs") == "0" { demo = [] }
             links = demo
         } else {
-            links = PairedMacStore.load().map { LiveMacLink(mac: $0) }
+            links = Self.pairedLinks()
         }
         selectedMacID = links.first?.mac.macID
         #if DEBUG
@@ -76,6 +90,41 @@ final class RemoteStore {
         }
     }
 
+    /// The Macs this device is paired with. UI tests can start as a fresh install with
+    /// `-PatchyRemoteIgnorePaired YES` (Debug builds only).
+    private static func pairedLinks() -> [any MacLink] {
+        #if DEBUG
+        if UserDefaults.standard.bool(forKey: "PatchyRemoteIgnorePaired") { return [] }
+        #endif
+        return PairedMacStore.load().map { LiveMacLink(mac: $0) }
+    }
+
+    // MARK: Sample Mac
+
+    /// "Explore with a Sample Mac": one made-up Mac with sites, groups, shares and logs, so the app
+    /// can be tried without a Mac. Nothing is sent anywhere and nothing is saved.
+    func startSample() {
+        guard !isDemo else { return }
+        for link in links { link.disconnect() }
+        isDemo = true
+        isSample = true
+        links = Array(DemoMacLink.demoLinks().prefix(1))
+        selectedMacID = links.first?.mac.macID
+        if isActive { for link in links { link.connect(hello: hello(deviceID: link.mac.deviceID)) } }
+    }
+
+    /// Back to the welcome screen, or to the Macs this device is paired with.
+    func endSample() {
+        guard isSample else { return }
+        for link in links { link.disconnect() }
+        isSample = false
+        isDemo = false
+        pairing = .idle
+        links = Self.pairedLinks()
+        selectedMacID = links.first?.mac.macID
+        if isActive { for link in links { link.connect(hello: hello(deviceID: link.mac.deviceID)) } }
+    }
+
     func reconnect(_ link: any MacLink) {
         link.disconnect()
         link.connect(hello: hello(deviceID: link.mac.deviceID))
@@ -83,10 +132,24 @@ final class RemoteStore {
 
     func isSending(to link: any MacLink) -> Bool { sending.contains(link.mac.macID) }
 
+    /// Whether a change may run now; if not, the unlock sheet comes up. The sample Mac is always free.
+    func mayChange() -> Bool {
+        isDemo || entitlement.allowRun()
+    }
+
+    /// Commands that only read, which work after the trial too.
+    static func onlyReads(_ command: RemoteCommand) -> Bool {
+        switch command {
+        case .hello, .getState, .readLog, .listFolder, .previewInfo, .unpairThisDevice: true
+        default: false
+        }
+    }
+
     /// Runs one command on a Mac. Failures become the alert, in the Mac's own words. Returns
     /// whether the Mac carried it out.
     @discardableResult
     func run(_ command: RemoteCommand, on link: any MacLink, failureTitle: String) async -> Bool {
+        guard Self.onlyReads(command) || mayChange() else { return false }
         let macID = link.mac.macID
         sending.insert(macID)
         defer { sending.remove(macID) }
@@ -122,6 +185,9 @@ final class RemoteStore {
     // MARK: Pairing
 
     func pair(with invite: RemotePairingInvite) async -> Bool {
+        // A real Mac replaces the sample one.
+        if isSample { endSample() }
+        guard mayChange() else { return false }
         guard invite.isOpen() else {
             pairing = .failed(String(localized: "This pairing code has expired. On your Mac, click Pair iPhone or iPad… again for a new one."))
             return false

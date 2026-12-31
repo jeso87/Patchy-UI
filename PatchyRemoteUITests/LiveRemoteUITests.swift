@@ -88,6 +88,40 @@ final class LiveRemoteUITests: XCTestCase {
         removeSite(in: app, timeout: timeout)
     }
 
+    /// What App Review sees first: the welcome screen, with a sample Mac to try everything on.
+    func testSampleMacFromTheWelcomeScreen() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-PatchyRemoteIgnorePaired", "YES", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launch()
+        let explore = app.buttons["Explore with a Sample Mac"]
+        XCTAssertTrue(explore.waitForExistence(timeout: timeout), "The welcome screen offers the sample Mac")
+        XCTAssertTrue(app.buttons["Pair with Patchy UI"].exists)
+        explore.tap()
+        XCTAssertTrue(app.staticTexts["Sample Mac"].waitForExistence(timeout: timeout), "The sample Mac says what it is")
+        let site = app.staticTexts["northwind.test"].firstMatch
+        XCTAssertTrue(site.waitForExistence(timeout: timeout), "The sample Mac lists its sites")
+        XCTAssertTrue(waitForEnabled(app.buttons["Add Site"], timeout: timeout), "The sample Mac is connected")
+        app.buttons["Leave Sample Mac"].tap()
+        XCTAssertTrue(explore.waitForExistence(timeout: timeout), "Leaving goes back to the welcome screen")
+    }
+
+    /// Without the trial or the unlock, pairing brings up the unlock sheet, and the sample Mac stays free.
+    func testPairingNeedsTheTrialOrTheUnlock() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-PatchyRemoteIgnorePaired", "YES", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launch()
+        let pair = app.buttons["Pair with Patchy UI"]
+        XCTAssertTrue(pair.waitForExistence(timeout: timeout))
+        pair.tap()
+        XCTAssertTrue(app.buttons["Restore Purchases"].waitForExistence(timeout: timeout), "Pairing asks for the trial or the unlock first")
+        XCTAssertTrue(app.staticTexts["Try everything free for 7 days"].exists)
+        app.buttons["Not Now"].tap()
+        let explore = app.buttons["Explore with a Sample Mac"]
+        XCTAssertTrue(explore.waitForExistence(timeout: timeout))
+        explore.tap()
+        XCTAssertTrue(app.staticTexts["Sample Mac"].waitForExistence(timeout: timeout), "The sample Mac needs no purchase")
+    }
+
     func testDemoPreviewOpensTheBrowser() {
         let app = launchDemo()
         let site = app.staticTexts["northwind.test"].firstMatch
@@ -384,7 +418,7 @@ final class LiveRemoteUITests: XCTestCase {
         let usePaired = ProcessInfo.processInfo.environment["PATCHY_REMOTE_USE_PAIRED"] == "1"
         let code = usePaired ? nil : try pairCode()
         let app = XCUIApplication()
-        app.launchArguments = (code.map { ["-PatchyRemotePairCode", $0] } ?? []) + ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launchArguments = (code.map { ["-PatchyRemotePairCode", $0] } ?? []) + ["-PatchyRemoteUnlocked", "YES", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         app.launch()
 
         // With more than one Mac paired the iPhone starts on the Macs list.

@@ -51,7 +51,7 @@ struct SiteView: View {
                     .listRowInsets(EdgeInsets(top: 14, leading: 16, bottom: 14, trailing: 16))
                 if state.previewPort != nil {
                     // Opens the site here, through the Mac, without sharing it.
-                    Button { previewing = true } label: {
+                    Button { if store.mayChange() { previewing = true } } label: {
                         Label("Preview", systemImage: "safari").frame(maxWidth: .infinity)
                     }
                     .buttonStyle(.remoteProminent)

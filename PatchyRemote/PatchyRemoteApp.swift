@@ -12,7 +12,11 @@ struct PatchyRemoteApp: App {
             RootView()
                 .environment(store)
                 .tint(RemoteTheme.accent)
-                .onAppear { store.setActive(scenePhase == .active) }
+                .onAppear {
+                    store.setActive(scenePhase == .active)
+                    store.entitlement.start()
+                }
+                .unlockSheet(store.entitlement)
                 .onChange(of: scenePhase) { _, phase in
                     // Background keeps the connection briefly; only a real background ends it.
                     if phase == .active { store.setActive(true) } else if phase == .background { store.setActive(false) }

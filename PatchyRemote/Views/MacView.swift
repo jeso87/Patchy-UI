@@ -83,6 +83,12 @@ struct MacView: View {
         // No List selection on iPad: a selected cell holds keyboard focus, and iPadOS rings it with a square
         // outline that overhangs the rounded card. Rows are buttons that set the selection instead.
         List {
+            if store.isSample {
+                Section {
+                    SampleBanner()
+                }
+.listRowBackground(RemoteTheme.accentSoft)
+            }
             Section {
                 ServerCard(link: link, state: state, confirmRefresh: $confirmRefresh)
                     .listRowInsets(EdgeInsets(top: 12, leading: 16, bottom: 12, trailing: 16))
@@ -208,8 +214,15 @@ struct MacView: View {
                 Button { groupPrompt = .new(sites: []) } label: { Label("New Group…", systemImage: "folder.badge.plus") }
                     .disabled(link.state == nil || link.status != .connected)
                 Divider()
-                Button { openSheet(.pair) } label: { Label("Pair Another Mac…", systemImage: "plus.viewfinder") }
-                Button(role: .destructive) { confirmForget = true } label: { Label("Forget This Mac…", systemImage: "minus.circle") }
+                if store.isSample {
+                    Button { store.endSample() } label: { Label("Leave Sample Mac", systemImage: "xmark.circle") }
+                } else {
+                    Button { store.entitlement.isPresentingUnlock = true } label: {
+                        Label(store.entitlement.state == .unlocked ? "Purchases…" : "Unlock Patchy Remote…", systemImage: "lock.open")
+                    }
+                    Button { if store.mayChange() { openSheet(.pair) } } label: { Label("Pair Another Mac…", systemImage: "plus.viewfinder") }
+                    Button(role: .destructive) { confirmForget = true } label: { Label("Forget This Mac…", systemImage: "minus.circle") }
+                }
             } label: {
                 Label("More", systemImage: "ellipsis.circle")
             }
@@ -251,6 +264,27 @@ struct SiteRow: View {
         .accessibilityLabel(Text(verbatim: site.isShared
             ? "\(site.address), \(site.statusText), \(String(localized: "Shared"))"
             : "\(site.address), \(site.statusText)"))
+    }
+}
+
+/// Shown on the sample Mac: what it is, and the way back to pairing a real one.
+struct SampleBanner: View {
+    @Environment(RemoteStore.self) private var store
+
+    var body: some View {
+        HStack(alignment: .center, spacing: 12) {
+            VStack(alignment: .leading, spacing: 3) {
+                Text("Sample Mac").font(.headline).foregroundStyle(RemoteTheme.primaryText)
+                Text("These sites are made up, and nothing you do here leaves this device.")
+                    .font(.subheadline)
+                    .foregroundStyle(RemoteTheme.primaryText.opacity(0.8))
+            }
+            Spacer(minLength: 8)
+            Button("Leave") { store.endSample() }
+                .buttonStyle(.remoteBordered)
+                .accessibilityLabel("Leave Sample Mac")
+        }
+        .padding(.vertical, 2)
     }
 }
 

@@ -1,0 +1,31 @@
+{
+  "identifier" : "6B1D5E2A-PATCHYREMOTE",
+  "nonRenewingSubscriptions" : [],
+  "products" : [
+    {
+      "displayPrice" : "0.0",
+      "familyShareable" : false,
+      "internalID" : "7DAY0001",
+      "localizations" : [
+        { "description" : "Use everything in Patchy Remote free for 7 days.", "displayName" : "7-Day Free Trial", "locale" : "en_US" }
+      ],
+      "productID" : "com.87dash.PatchyRemote.trial7",
+      "referenceName" : "7-Day Free Trial",
+      "type" : "NonConsumable"
+    },
+    {
+      "displayPrice" : "9.99",
+      "familyShareable" : false,
+      "internalID" : "UNLOCK0001",
+      "localizations" : [
+        { "description" : "Keep pairing and making changes. No subscription.", "displayName" : "Unlock Patchy Remote", "locale" : "en_US" }
+      ],
+      "productID" : "com.87dash.PatchyRemote.unlock",
+      "referenceName" : "Unlock Patchy Remote",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : { "_failTransactionsEnabled" : false, "_storeKitErrors" : [] },
+  "subscriptionGroups" : [],
+  "version" : { "major" : 4, "minor" : 0 }
+}

@@ -83,6 +83,7 @@ struct PairingView: View {
                 VStack(spacing: 12) {
                     Button {
                         codeProblem = nil
+                        guard store.mayChange() else { return }
                         scanning = true
                     } label: {
                         Label("Pair with Patchy UI", systemImage: "qrcode.viewfinder").frame(maxWidth: .infinity)
@@ -90,16 +91,37 @@ struct PairingView: View {
                     .buttonStyle(.remoteProminent)
                     Button {
                         codeProblem = nil
+                        guard store.mayChange() else { return }
                         pasted = ""
                         pasting = true
                     } label: {
                         Label("Paste Code", systemImage: "doc.on.clipboard").frame(maxWidth: .infinity)
                     }
                     .buttonStyle(.remoteBordered)
+                    if !isSheet {
+                        Button {
+                            store.startSample()
+                        } label: {
+                            Label("Explore with a Sample Mac", systemImage: "sparkles.rectangle.stack").frame(maxWidth: .infinity)
+                        }
+                        .buttonStyle(.borderless)
+                        .tint(RemoteTheme.link)
+                        .frame(minHeight: 44)
+                        Text("No Mac nearby? Try every screen with made-up sites. Nothing is sent anywhere.")
+                            .font(.footnote)
+                            .foregroundStyle(RemoteTheme.secondaryText)
+                            .multilineTextAlignment(.center)
+                            .frame(maxWidth: .infinity)
+                    }
                 }
                 .controlSize(.large)
 
-                Text("Your Mac and this device talk directly, over your Wi‑Fi or a VPN such as Tailscale. Nothing goes through the internet, and this device never sees your Mac password.")
+                if !isSheet {
+                    Text("Free for 7 days, then one payment of \(store.entitlement.unlockProduct?.displayPrice ?? "US$9.99") to keep pairing and making changes. No subscription.")
+                        .font(.footnote)
+                        .foregroundStyle(RemoteTheme.secondaryText)
+                }
+                Text("Your Mac and this device talk directly, over your Wi‑Fi or a VPN such as Tailscale. Nothing goes through our servers, and this device never sees your Mac password.")
                     .font(.footnote)
                     .foregroundStyle(RemoteTheme.secondaryText)
             }
@@ -229,7 +251,7 @@ struct ScannerSheet: View {
                             permission = AVCaptureDevice.authorizationStatus(for: .video)
                         }
                 default:
-                    unavailable(String(localized: "Patchy Remote isn’t allowed to use the camera. Turn it on in Settings › Patchy Remote, or use Paste Code."))
+                    unavailable(String(localized: "Patchy Remote isn’t allowed to use the camera. Turn it on in Settings › Patchy, or use Paste Code."))
                 }
             }
             .toolbar {

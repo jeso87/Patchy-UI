@@ -201,6 +201,29 @@ secret and a wrong relay password all fail; unpairing ends access. iOS UI tests:
 opens the browser (no network); `testLivePreviewOpensASite` opens a real site through a Debug Patchy UI
 (read-only; `PATCHY_REMOTE_PREVIEW_SITE`).
 
+## Trial and unlock
+
+Decided by Joshua (2026-12-30): Patchy Remote is free to download, with a 7-day free trial and a
+one-time unlock of US$9.99, as in Sarcio (`~/Developer/Apps/Sarcio/docs/superpowers/specs/2026-12-29-trial-and-unlock-design.md`).
+
+- **Products** (non-consumable, no Family Sharing): `com.87dash.PatchyRemote.trial7` ("7-Day Free
+  Trial", $0) and `com.87dash.PatchyRemote.unlock` ("Unlock Patchy Remote", $9.99). The trial's
+  signed purchase date starts the 7 days, so reinstalling or a second device doesn't restart it.
+- **`Entitlement`** (StoreKit 2, `PatchyRemote/Entitlement.swift`): `AccessState` is `.unlocked`,
+  `.trial(endsAt)`, `.expired` or `.notStarted`, from `Transaction.currentEntitlements` (verified,
+  not revoked), refreshed on `Transaction.updates`.
+- **The gate** (`RemoteStore.mayChange`): pairing (Pair with Patchy UI, Paste Code, Pair Another
+  Mac), every command that changes something on the Mac (`RemoteStore.run`, New Folder), and
+  Preview. Reading (state, logs, folder listings) keeps working after the trial, so paired Macs stay
+  visible read-only. A blocked action opens the unlock sheet: Start 7-Day Free Trial (when not
+  started), Unlock Patchy Remote for <price>, Restore Purchases, Not Now. The Mac screen's menu has
+  Unlock Patchy Remote… (Purchases… once bought).
+- **Free:** the sample Mac ("Explore with a Sample Mac" on the welcome screen), and `-PatchyRemoteDemo`.
+  Debug-only test hooks: `-PatchyRemoteUnlocked YES` (live UI tests), `-PatchyRemoteShowUnlock YES`
+  (the sheet as a new user sees it, for App Review's screenshot), `-PatchyRemoteIgnorePaired YES`
+  (start as a fresh install). `PatchyRemote/PatchyRemote.storekit` serves both products when run
+  from Xcode.
+
 ## Next: away from home without Tailscale
 
 Most buyers won't know Tailscale. The planned second transport is an **iCloud relay**: the private

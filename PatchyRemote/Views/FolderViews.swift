@@ -153,6 +153,7 @@ struct FolderLevelView: View {
         let name = newName.trimmingCharacters(in: .whitespaces)
         guard !name.isEmpty else { return }
         do {
+            guard store.mayChange() else { return }
             let created = try await link.createFolder(in: listing.path, named: name)
             self.listing = try await link.listFolder(listing.path)
             open(created.path)

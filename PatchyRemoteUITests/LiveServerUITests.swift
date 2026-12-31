@@ -386,7 +386,7 @@ final class LiveServerUITests: XCTestCase {
         let usePaired = ProcessInfo.processInfo.environment["PATCHY_REMOTE_USE_PAIRED"] == "1"
         let code = usePaired ? nil : try pairCode()
         let app = XCUIApplication()
-        app.launchArguments = (code.map { ["-PatchyRemotePairCode", $0] } ?? []) + ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launchArguments = (code.map { ["-PatchyRemotePairCode", $0] } ?? []) + ["-PatchyRemoteUnlocked", "YES", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         app.launch()
 
         let macs = app.navigationBars["Macs"]

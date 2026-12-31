@@ -68,7 +68,8 @@ targets:
     type: application
     platform: iOS
     sources:
-      - PatchyRemote
+      - path: PatchyRemote
+        excludes: ["*.storekit"]
     dependencies:
       - package: PatchyRemoteKit
     info:
@@ -147,6 +148,8 @@ schemes:
         PatchyRemoteUITests: [test]
     run:
       config: Debug
+      # Local purchases of the trial and the unlock, without App Store Connect.
+      storeKitConfiguration: PatchyRemote/PatchyRemote.storekit
     test:
       config: Debug
       targets: [PatchyRemoteUITests]
