@@ -22,7 +22,8 @@ final class RemoteA11yTests: XCTestCase {
 
     func testMacScreen() {
         let app = launch([])
-        let row = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'northwind.test, Secure'")).firstMatch
+        // A button on iPhone (it pushes the site), a selectable cell in the iPad sidebar.
+        let row = app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'northwind.test, Secure'")).firstMatch
         XCTAssertTrue(row.waitForExistence(timeout: 10))
         XCTAssertEqual(row.label, "northwind.test, Secure · 233 days left, Shared")
         XCTAssertTrue(app.staticTexts["Running · PHP 8.4, 12 sites"].exists || app.otherElements["Running · PHP 8.4, 12 sites"].exists

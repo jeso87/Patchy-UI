@@ -80,7 +80,9 @@ struct MacView: View {
 
     @ViewBuilder private func content(_ state: RemoteState) -> some View {
         let sections = state.sections(matching: search)
-        List(selection: selection) {
+        // No List selection on iPad: a selected cell holds keyboard focus, and iPadOS rings it with a square
+        // outline that overhangs the rounded card. Rows are buttons that set the selection instead.
+        List {
             Section {
                 ServerCard(link: link, state: state, confirmRefresh: $confirmRefresh)
                     .listRowInsets(EdgeInsets(top: 12, leading: 16, bottom: 12, trailing: 16))
@@ -93,9 +95,7 @@ struct MacView: View {
                     Label { Text(verbatim: banner) } icon: { HealthGlyph(kind: .warning, size: 14) }
                 }
             }
-.listRowBackground(selection == nil
-    ? AnyView(RemoteTheme.row)
-    : AnyView(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(RemoteTheme.row).padding(.horizontal, 10).padding(.vertical, 2)))
+.listRowBackground(RemoteTheme.row)
 
             if state.sites.isEmpty {
                 Section {
@@ -126,22 +126,33 @@ struct MacView: View {
 .listRowBackground(RemoteTheme.row)
             }
         }
+        // The iPad sidebar would default to the square sidebar style; rounded cards as on iPhone, like Settings.
+        .listStyle(.insetGrouped)
         .scrollContentBackground(.hidden)
         .background(selection == nil ? RemoteTheme.background : RemoteTheme.sidebar)
+        // In the sidebar the groups sit closer together, as in the Mac's sidebar.
+        .listSectionSpacing(selection == nil ? .default : .compact)
         .searchable(text: $search, prompt: Text("Search sites"))
         .refreshable { _ = try? await link.send(.getState) }
     }
 
     @ViewBuilder private func row(_ site: RemoteSite) -> some View {
         Group {
-            if selection != nil {
-                SiteRow(site: site).tag(site.address)
+            if let selection {
+                Button { selection.wrappedValue = site.address } label: {
+                    SiteRow(site: site).contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityAddTraits(selection.wrappedValue == site.address ? .isSelected : [])
             } else {
                 NavigationLink(value: Route.site(link.mac.macID, site.address)) { SiteRow(site: site) }
             }
         }
-        // The iPad sidebar's rows sit on the sidebar, with the Mac's soft amber for the selection.
-        .listRowBackground(selection.map { $0.wrappedValue == site.address ? RemoteTheme.accentSoft : Color.clear } ?? RemoteTheme.row)
+        // Cards in the iPad sidebar too, as in Settings: the selected row fills with the Mac's soft amber
+        // inside its card, so the search field, the server card and the groups share one width.
+        // The selected row fills its whole width with the Mac's soft amber, as in Settings; the card's
+        // rounded corners round it at the top and bottom of a group.
+        .listRowBackground(selection.map { $0.wrappedValue == site.address ? RemoteTheme.accentSoft : RemoteTheme.row } ?? RemoteTheme.row)
         .contextMenu {
             Menu {
                 MoveToGroupItems(link: link, address: site.address, prompt: $groupPrompt)
@@ -169,6 +180,8 @@ struct MacView: View {
                     .frame(width: 44, height: 44)
                     .contentShape(Rectangle())
             }
+            // The 44-point target overhangs the header instead of making it taller than its text.
+            .padding(.vertical, -10)
             .accessibilityLabel(Text(verbatim: String(localized: "Options for \(group.name)")))
             .disabled(link.status != .connected)
         }
@@ -216,11 +229,14 @@ struct SiteRow: View {
             HealthGlyph(site.health)
             VStack(alignment: .leading, spacing: 2) {
                 Text(verbatim: site.address)
+                    // Explicit, so a selected iPad sidebar row keeps dark text on the soft amber
+                    // instead of the system's white, which is meant for a strong selection colour.
+                    .foregroundStyle(RemoteTheme.primaryText)
                     .lineLimit(1)
                     .truncationMode(.middle)
                 Text(verbatim: site.statusText)
                     .font(.subheadline)
-                    .foregroundStyle(site.health == .ok ? RemoteTheme.secondaryText : (site.health == .error ? RemoteTheme.redText : Color.primary))
+                    .foregroundStyle(site.health == .ok ? RemoteTheme.secondaryText : (site.health == .error ? RemoteTheme.redText : RemoteTheme.primaryText))
                     .lineLimit(1)
             }
             Spacer(minLength: 4)

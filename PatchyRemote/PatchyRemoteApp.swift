@@ -38,6 +38,8 @@ enum RemoteTheme {
     static let grey = Color(light: 0xB3ADA6, dark: 0x5F5953)
 
     static let secondaryText = Color(light: 0x6F6A64, dark: 0xA39D96)
+    /// Primary text that stays dark (light) on a selected sidebar row, where `.primary` turns white.
+    static let primaryText = Color(light: 0x1F1B18, dark: 0xF4F1EE)
     static let bodyText = Color(light: 0x5F5A54, dark: 0xB3ADA6)
 
     static let cardBackground = Color(light: 0xF8F6F4, dark: 0x252220)
@@ -80,6 +82,10 @@ extension View {
     func themedList(sheet: Bool = false) -> some View {
         scrollContentBackground(.hidden)
             .background(sheet ? RemoteTheme.sheetBackground : RemoteTheme.background)
+            // Sheets hold the text fields. A drag puts the keyboard away, as in Settings, and the room
+            // below the last footer keeps it readable above the keyboard rather than flush against it.
+            .scrollDismissesKeyboard(.interactively)
+            .contentMargins(.bottom, sheet ? 40 : 0, for: .scrollContent)
     }
 }
 
