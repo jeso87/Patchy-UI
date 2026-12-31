@@ -218,6 +218,8 @@ struct MacView: View {
                 }
                 Button { groupPrompt = .new(sites: []) } label: { Label("New Group…", systemImage: "folder.badge.plus") }
                     .disabled(link.state == nil || link.status != .connected)
+                Button { confirmRefresh = true } label: { Label("Refresh Certificates…", systemImage: "lock.rotation") }
+                    .disabled(link.state == nil || link.status != .connected || link.state?.patchyReady == false || link.state?.busy != nil)
                 Divider()
                 if store.isSample {
                     Button { store.endSample() } label: { Label("Leave Sample Mac", systemImage: "xmark.circle") }
@@ -392,9 +394,10 @@ struct ServerCard: View {
                             .serverTile(prominent: true)
                     }
                 }
+                // Only PHP versions here; Refresh Certificates is in the ⋯ menu (it has nothing to do with PHP,
+                // and its long name wrapped mid-word in this narrow menu).
                 Menu {
-                    if state.installedPHP.count > 1 {
-                        Picker("PHP version", selection: Binding(
+                    Picker("PHP version", selection: Binding(
                             get: { state.activePHP ?? "" },
                             set: { version in
                                 guard version != state.activePHP else { return }
@@ -405,8 +408,6 @@ struct ServerCard: View {
                             }
                         }
                         .pickerStyle(.inline)
-                    }
-                    Button { confirmRefresh = true } label: { Label("Refresh Certificates…", systemImage: "lock.rotation") }
                 } label: {
                     Label(state.activePHP.map { "PHP \($0)" } ?? "PHP", systemImage: "chevron.up.chevron.down")
                         .labelStyle(StackedLabelStyle())

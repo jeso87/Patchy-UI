@@ -134,7 +134,8 @@ final class LiveServerUITests: XCTestCase {
 
     private func refreshCertificates(in app: XCUIApplication) {
         goBackToMac(app)
-        _ = openPHPMenu(in: app)
+        // In the ⋯ menu since the PHP menu lists only versions.
+        app.buttons["More"].firstMatch.tap()
         app.buttons["Refresh Certificates…"].tap()
         let confirm = app.buttons["Refresh Certificates"]
         XCTAssertTrue(confirm.waitForExistence(timeout: timeout), "Refresh asks first")

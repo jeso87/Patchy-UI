@@ -142,6 +142,30 @@ final class LiveRemoteUITests: XCTestCase {
         }
     }
 
+    /// The PHP menu lists only versions; Refresh Certificates is in the ⋯ menu (in the PHP menu its name
+    /// wrapped mid-word at the default text size).
+    func testRefreshCertificatesIsInTheMoreMenu() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-PatchyRemoteDemo", "YES", "-PatchyRemoteDemoMacs", "1",
+                               "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launch()
+        let php = app.buttons.containing(NSPredicate(format: "label BEGINSWITH 'PHP'")).firstMatch
+        XCTAssertTrue(php.waitForExistence(timeout: timeout))
+        php.tap()
+        XCTAssertTrue(app.buttons["PHP 8.3"].waitForExistence(timeout: timeout), "The PHP menu lists the versions")
+        XCTAssertFalse(app.buttons["Refresh Certificates…"].exists, "Refresh Certificates isn't in the PHP menu")
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.92)).tap()
+        app.buttons["More"].firstMatch.tap()
+        let refresh = app.buttons["Refresh Certificates…"]
+        XCTAssertTrue(refresh.waitForExistence(timeout: timeout), "It's in the ⋯ menu")
+        let shot = XCTAttachment(screenshot: app.screenshot())
+        shot.name = "more-menu"
+        shot.lifetime = .keepAlways
+        add(shot)
+        refresh.tap()
+        XCTAssertTrue(app.buttons["Refresh Certificates"].waitForExistence(timeout: timeout), "It asks first")
+    }
+
     func testDemoPreviewOpensTheBrowser() {
         let app = launchDemo()
         let site = app.staticTexts["northwind.test"].firstMatch
