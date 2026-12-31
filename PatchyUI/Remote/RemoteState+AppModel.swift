@@ -44,7 +44,9 @@ enum RemoteStateBuilder {
 
     /// Everything the phone shows, from what the Mac's window shows.
     /// `counts` are today's error and visit counts by site, which RemoteHost reads while a phone is connected.
-    static func state(of model: AppModel, macName: String = macName, counts: [String: LogCounts] = [:]) -> RemoteState {
+    /// `previewPort` is the preview proxy's, while it's listening.
+    static func state(of model: AppModel, macName: String = macName, counts: [String: LogCounts] = [:],
+                      previewPort: UInt16? = nil) -> RemoteState {
         let sections = model.groups.sections(for: model.addresses)
         let order = sections.groups.flatMap(\.sites) + sections.ungrouped
         let sites = order.compactMap { model.site($0) }.map { site(site: $0, in: model, counts: counts[$0.address]) }
@@ -73,7 +75,8 @@ enum RemoteStateBuilder {
             banner: banner(of: model),
             sites: sites,
             groups: groups,
-            offersTotalCMS: offersTotalCMS(model))
+            offersTotalCMS: offersTotalCMS(model),
+            previewPort: previewPort)
     }
 
     /// The Settings switch that adds "Install Total CMS 3" to New Site, so the phone shows it too.

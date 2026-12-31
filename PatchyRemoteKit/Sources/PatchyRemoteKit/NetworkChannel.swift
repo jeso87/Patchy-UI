@@ -164,6 +164,12 @@ final class NetworkChannel: RemoteChannel {
         return channel
     }
 
+    /// The address the connection reached, once it's up.
+    var remoteHost: NWEndpoint.Host? {
+        if case .hostPort(let host, _)? = connection.currentPath?.remoteEndpoint { return host }
+        return nil
+    }
+
     func send(_ frame: ChannelFrame) {
         transmit(frame) { _ in }
     }

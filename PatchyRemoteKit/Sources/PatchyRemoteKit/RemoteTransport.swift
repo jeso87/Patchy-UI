@@ -57,6 +57,10 @@ public final class RemoteServer {
     public private(set) var connectedDevices: Set<UUID> = []
     /// Why the listener stopped or couldn't start, in plain words.
     public private(set) var lastError: String?
+    /// The preview proxy's port while it's listening (`RemoteState.previewPort`).
+    public private(set) var previewPort: UInt16?
+    /// The in-app browser's proxy. Set the site names it may open with `setAllowedHosts`.
+    @ObservationIgnored public let preview = PreviewProxy()
 
     /// `port` nil lets the system choose; the chosen one is remembered by Patchy UI so invites stay valid.
     /// If the requested port is taken, the system chooses another; read `port` once running.
@@ -77,6 +81,8 @@ public final class RemoteServer {
     @ObservationIgnored private var retiredSecrets: Set<Data> = []
     @ObservationIgnored private var pairingAttempts: [Data: Int] = [:]
     @ObservationIgnored private var pairingInProgress = false
+    /// The device keys the preview proxy was last started with.
+    @ObservationIgnored private var previewKeys: [String: Data]?
     /// True between a key change and the new listener being ready. Connections that arrive then can
     /// hang until the phone's attempt times out and it tries again.
     @ObservationIgnored private(set) var isRestarting = false
@@ -98,6 +104,13 @@ public final class RemoteServer {
         wanted = true
         lastError = nil
         registeredKeys = desiredKeys()
+        preview.onPort = { [weak self] port in
+            MainActor.assumeIsolated {
+                guard let self, self.wanted || port == nil else { return }
+                self.previewPort = port
+            }
+        }
+        restartPreviewIfNeeded()
         // After a stop, come back on the same port so phones find the Mac where they left it.
         startListener(on: (port ?? requestedPort).flatMap(NWEndpoint.Port.init(rawValue:)) ?? .any, attempt: 0, isRestart: false)
     }
@@ -110,6 +123,9 @@ public final class RemoteServer {
         listener = nil
         isRunning = false
         isRestarting = false
+        preview.stop()
+        previewKeys = nil
+        previewPort = nil
         let open = Array(peers.values)
         peers = [:]
         for peer in open { peer.close() }
@@ -138,6 +154,7 @@ public final class RemoteServer {
         let desired = desiredKeys()
         guard desired != registeredKeys else { return }
         registeredKeys = desired
+        restartPreviewIfNeeded()
         guard let port = port.flatMap(NWEndpoint.Port.init(rawValue:)) else {
             // Still starting: start again with the new keys.
             startListener(on: requestedPort.flatMap(NWEndpoint.Port.init(rawValue:)) ?? .any, attempt: 0, isRestart: false)
@@ -168,6 +185,16 @@ public final class RemoteServer {
         }
         if let secret = currentPairingSecret() { keys[RemoteProtocol.pairingIdentity] = secret }
         return keys
+    }
+
+    /// The preview proxy holds device keys only: a pairing code must never open the Mac's sites.
+    private func restartPreviewIfNeeded() {
+        let keys = registeredKeys.filter { $0.key != RemoteProtocol.pairingIdentity }
+        guard keys != previewKeys else { return }
+        previewKeys = keys
+        preview.start(keys: keys) { [weak self] identity in
+            DispatchQueue.main.async { MainActor.assumeIsolated { self?.unknownIdentity(identity) } }
+        }
     }
 
     func currentPairingSecret() -> Data? {
@@ -388,6 +415,17 @@ public final class RemoteClient {
     public private(set) var status: Status = .idle
     /// The latest state the Mac sent.
     public private(set) var state: RemoteState?
+    /// The Mac's address as the current connection reached it; the preview proxy listens there too.
+    @ObservationIgnored public private(set) var previewHost: NWEndpoint.Host?
+
+    /// A relay for the in-app browser to the Mac's preview proxy, with this device's key; start it
+    /// for the site names to open. nil until connected to a Mac that offers Preview.
+    public func previewRelay() -> PreviewRelay? {
+        guard status == .connected, let host = previewHost, let raw = state?.previewPort,
+              let port = NWEndpoint.Port(rawValue: raw) else { return nil }
+        return PreviewRelay(macHost: host, macPort: port, deviceID: mac.deviceID, key: mac.key)
+    }
+
 
     public init(mac: RemotePairedMac) {
         self.mac = mac
@@ -481,6 +519,7 @@ public final class RemoteClient {
                                                             helloTimeout: RemoteLimits.requestTimeout, route: route)
                 guard wanted, !Task.isCancelled else { session.close(); return }
                 if case .state(let state) = result { self.state = state }
+                previewHost = session.remoteHost
                 session.onState = { [weak self] state in self?.state = state }
                 await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
                     sessionClosed = continuation
@@ -541,6 +580,7 @@ public final class RemoteClient {
                 continue
             }
             let session = ClientSession(channel: channel)
+            session.remoteHost = channel.remoteHost
             let result: RemoteResult
             do {
                 try await session.authenticate(identity: identity, key: key)

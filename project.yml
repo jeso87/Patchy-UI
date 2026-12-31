@@ -74,7 +74,7 @@ targets:
     info:
       path: PatchyRemote/Info.plist
       properties:
-        CFBundleDisplayName: Patchy Remote
+        CFBundleDisplayName: Patchy
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         UILaunchScreen: {}
@@ -85,12 +85,18 @@ targets:
         NSLocalNetworkUsageDescription: Patchy Remote finds Patchy UI on your Mac over the local network.
         NSBonjourServices: [_patchyui._tcp]
         NSCameraUsageDescription: Patchy Remote scans the pairing code that Patchy UI shows on your Mac.
+        # Preview: the in-app browser trusts the Mac's local certificate authority for the Mac's own
+        # sites only (PreviewView). ATS would re-check those against the system's roots and refuse them;
+        # this relaxes ATS for web content only, never for the app's own connections.
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoadsInWebContent: true
         ITSAppUsesNonExemptEncryption: false
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.87dash.PatchyRemote
         PRODUCT_NAME: Patchy Remote
         MARKETING_VERSION: "1.0"
+        # TestFlight builds get their number from scripts/remote-testflight.sh; this stays at 1.
         CURRENT_PROJECT_VERSION: "1"
         SWIFT_VERSION: "5.0"
         TARGETED_DEVICE_FAMILY: "1,2"

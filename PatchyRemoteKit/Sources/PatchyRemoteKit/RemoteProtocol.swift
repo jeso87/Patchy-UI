@@ -95,6 +95,8 @@ public enum RemoteCommand: Codable, Sendable, Equatable {
     case deleteGroup(id: UUID)
     /// nil moves the site out of any group.
     case moveSite(address: String, groupID: UUID?)
+    /// What the in-app browser needs to open sites through the preview proxy. Answered with `.preview`.
+    case previewInfo
 }
 
 public enum RemoteLogKind: String, Codable, Sendable { case errors, visits }
@@ -124,6 +126,19 @@ public enum RemoteResult: Codable, Sendable, Equatable {
     case failure(RemoteFailure)
     /// The answer to `readLog`.
     case log(RemoteLog)
+    /// The answer to `previewInfo`.
+    case preview(RemotePreviewInfo)
+}
+
+/// For the in-app browser (see the design, "Preview").
+public struct RemotePreviewInfo: Codable, Sendable, Equatable {
+    /// The certificate (DER) of the local CA that signs Patchy's sites (mkcert's root), so the browser
+    /// can trust those sites and nothing else. nil when the Mac can't find it; pages then fail to load.
+    public var rootCertificate: Data?
+
+    public init(rootCertificate: Data?) {
+        self.rootCertificate = rootCertificate
+    }
 }
 
 public struct RemoteLog: Codable, Sendable, Equatable {
@@ -212,13 +227,15 @@ public struct RemoteState: Codable, Sendable, Equatable {
     /// The Mac's Settings › General switch "Offer to install Total CMS 3 when adding a site".
     /// nil from a Mac that predates the field: treat as on.
     public var offersTotalCMS: Bool?
+    /// The preview proxy's port on the Mac, while it's listening. nil from a Mac without Preview.
+    public var previewPort: UInt16?
 
     public init(macName: String, appVersion: String, patchyVersion: String? = nil, patchyReady: Bool = true,
                 problem: String? = nil, serverRunning: Bool = false, serverText: String = "",
                 activePHP: String? = nil, installedPHP: [String] = [], trustEnabled: Bool = false,
                 canShare: Bool = false, sharingDomain: String? = nil, busy: String? = nil,
                 banner: String? = nil, sites: [RemoteSite] = [], groups: [RemoteGroup] = [],
-                offersTotalCMS: Bool? = nil) {
+                offersTotalCMS: Bool? = nil, previewPort: UInt16? = nil) {
         self.macName = macName
         self.appVersion = appVersion
         self.patchyVersion = patchyVersion
@@ -236,6 +253,7 @@ public struct RemoteState: Codable, Sendable, Equatable {
         self.sites = sites
         self.groups = groups
         self.offersTotalCMS = offersTotalCMS
+        self.previewPort = previewPort
     }
 }
 

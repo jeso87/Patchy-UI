@@ -537,6 +537,11 @@ final class AppModel {
 
     var environment: PatchyEnvironment? { client?.environment }
 
+    /// mkcert's root certificate, for Patchy Remote's in-app browser. Nil without Patchy.
+    func localCARootCertificate() async -> Data? {
+        await client?.localCARootCertificate()
+    }
+
     // MARK: Running commands
 
     private typealias CommandBody = @Sendable (PatchyClient, AskpassServer?, @escaping PatchyClient.Output) async -> CommandResult

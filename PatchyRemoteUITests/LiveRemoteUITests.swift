@@ -88,6 +88,39 @@ final class LiveRemoteUITests: XCTestCase {
         removeSite(in: app, timeout: timeout)
     }
 
+    func testDemoPreviewOpensTheBrowser() {
+        let app = launchDemo()
+        let site = app.staticTexts["northwind.test"].firstMatch
+        XCTAssertTrue(site.waitForExistence(timeout: timeout))
+        site.tap()
+        let preview = app.buttons["Preview"]
+        XCTAssertTrue(preview.waitForExistence(timeout: timeout), "The site screen has Preview")
+        preview.tap()
+        let page = app.webViews.staticTexts.containing(NSPredicate(format: "label CONTAINS 'made-up page'")).firstMatch
+        XCTAssertTrue(page.waitForExistence(timeout: timeout), "The browser shows the demo page")
+        XCTAssertTrue(app.buttons["Reload"].exists)
+
+        // The address bar opens a page typed into it.
+        let bar = app.textFields["Address"]
+        XCTAssertTrue(bar.exists, "The browser has an address bar")
+        XCTAssertEqual(bar.value as? String, "northwind.test")
+        bar.tap()
+        bar.clearAndType("/contact\n")
+        let contact = app.webViews.staticTexts["Page /contact"]
+        XCTAssertTrue(contact.waitForExistence(timeout: timeout), "Typing a path opens that page")
+        XCTAssertEqual(bar.value as? String, "northwind.test/contact")
+        let shot = XCTAttachment(screenshot: app.screenshot())
+        shot.name = "preview-address-bar"
+        shot.lifetime = .keepAlways
+        add(shot)
+        // Not an address: the bar keeps the text and nothing loads.
+        bar.tap()
+        bar.clearAndType("two words\n")
+        XCTAssertTrue(contact.exists, "The page stays when the address can't be opened")
+        app.buttons["Done"].tap()
+        XCTAssertTrue(preview.waitForExistence(timeout: timeout), "Done goes back to the site")
+    }
+
     // MARK: Live (a Debug Patchy UI on this Mac)
 
     func testLivePairsAndShowsTheMac() throws {
@@ -97,6 +130,41 @@ final class LiveRemoteUITests: XCTestCase {
         XCTAssertTrue(app.navigationBars[address].waitForExistence(timeout: liveTimeout), "The site screen opens")
         XCTAssertTrue(app.buttons["Copy Address"].waitForExistence(timeout: liveTimeout))
         print("STEP read-only: opened \(address)")
+    }
+
+    /// Read-only: opens a site's home page in the in-app browser, through the Mac's preview proxy.
+    /// `PATCHY_REMOTE_PREVIEW_SITE` picks the site (default: the first one listed).
+    func testLivePreviewOpensASite() throws {
+        let app = try launchLive()
+        let wanted = ProcessInfo.processInfo.environment["PATCHY_REMOTE_PREVIEW_SITE"]
+        let address = try XCTUnwrap(wanted ?? firstSiteAddress(in: app))
+        search(app, for: address)
+        let row = app.staticTexts[address].firstMatch
+        XCTAssertTrue(row.waitForExistence(timeout: liveTimeout), "\(address) is on the Mac")
+        row.tap()
+        let preview = app.buttons["Preview"]
+        XCTAssertTrue(preview.waitForExistence(timeout: liveTimeout), "The Mac offers Preview")
+        XCTAssertTrue(waitForEnabled(preview, timeout: liveTimeout))
+        preview.tap()
+        let problem = app.staticTexts["Can’t open this site"]
+        let deadline = Date().addingTimeInterval(liveTimeout)
+        var loaded = false
+        while Date() < deadline {
+            if problem.exists {
+                let text = app.staticTexts.allElementsBoundByIndex.map(\.label).joined(separator: " | ")
+                XCTFail("Preview failed: \(text)")
+                break
+            }
+            if app.webViews.firstMatch.exists, app.webViews.firstMatch.staticTexts.count > 0 { loaded = true; break }
+            Thread.sleep(forTimeInterval: 0.5)
+        }
+        let shot = XCTAttachment(screenshot: app.screenshot())
+        shot.name = "preview-\(address)"
+        shot.lifetime = .keepAlways
+        add(shot)
+        XCTAssertTrue(loaded, "\(address) loaded in the in-app browser")
+        print("STEP preview: \(address) loaded: \(loaded); title: \(app.navigationBars.firstMatch.identifier)")
+        app.buttons["Done"].tap()
     }
 
     func testLiveThrowawaySite() throws {
@@ -452,4 +520,14 @@ final class LiveRemoteUITests: XCTestCase {
 
 private extension XCUIElement {
     var isHittableSafe: Bool { exists && isHittable }
+}
+
+extension XCUIElement {
+    /// Replaces a text field's contents.
+    func clearAndType(_ text: String) {
+        if let current = value as? String, !current.isEmpty {
+            typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: current.count + 4))
+        }
+        typeText(text)
+    }
 }

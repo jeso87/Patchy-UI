@@ -1,9 +1,12 @@
 import Foundation
+import Network
 
 /// The phone's end of one authenticated connection, on any `RemoteChannel`: answers the server's
 /// challenge, matches responses to requests by id, times requests out, and passes `.state` on.
 @MainActor
 final class ClientSession {
+    /// The Mac's address as this connection reached it (after Bonjour resolved it), for the preview proxy.
+    var remoteHost: NWEndpoint.Host?
     let channel: RemoteChannel
     var onState: ((RemoteState) -> Void)?
     /// Called once when the channel closes.

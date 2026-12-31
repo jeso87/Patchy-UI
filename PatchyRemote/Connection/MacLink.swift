@@ -13,6 +13,9 @@ protocol MacLink: AnyObject {
     func connect(hello: RemoteHello)
     func disconnect()
     func send(_ command: RemoteCommand) async throws -> RemoteResult
+    /// A relay for the in-app browser to this Mac; nil when it can't preview (not connected, or a
+    /// Mac without Preview). The demo Mac has none and shows made-up pages.
+    func previewRelay() -> PreviewRelay?
 }
 
 extension MacLink {
@@ -45,6 +48,13 @@ extension MacLink {
         return log
     }
 
+    func previewInfo() async throws -> RemotePreviewInfo {
+        guard case .preview(let info) = try await perform(.previewInfo) else {
+            throw RemoteFailure(code: .failed, message: String(localized: "Your Mac sent an answer Patchy Remote didn’t expect. Try again."))
+        }
+        return info
+    }
+
     /// The name the screens use: the one the Mac reports, else the one saved when pairing.
     var displayName: String { state?.macName ?? mac.macName }
 }
@@ -65,4 +75,5 @@ final class LiveMacLink: MacLink {
     func connect(hello: RemoteHello) { client.connect(hello: hello) }
     func disconnect() { client.disconnect() }
     func send(_ command: RemoteCommand) async throws -> RemoteResult { try await client.send(command) }
+    func previewRelay() -> PreviewRelay? { client.previewRelay() }
 }

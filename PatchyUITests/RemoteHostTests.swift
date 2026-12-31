@@ -166,6 +166,20 @@ import Testing
 
     // MARK: Commands
 
+    @Test func theStateCarriesThePreviewPort() async {
+        let model = model()
+        #expect(RemoteStateBuilder.state(of: model, macName: "Mac").previewPort == nil)
+        let commands = RemoteCommands(model: model, macName: "Mac", previewPort: 50123)
+        guard case .state(let state) = await commands.handle(.getState) else { Issue.record("no state"); return }
+        #expect(state.previewPort == 50123)
+    }
+
+    @Test func previewInfoAnswersWithoutPatchy() async {
+        // A test model has no Patchy client, so there's no certificate to send; it still answers.
+        let commands = RemoteCommands(model: model(), macName: "Mac")
+        #expect(await commands.handle(.previewInfo) == .preview(RemotePreviewInfo(rootCertificate: nil)))
+    }
+
     @Test func aBusyMacSaysSo() async {
         let model = model()
         model.busy = Busy(steps: ["Working"])

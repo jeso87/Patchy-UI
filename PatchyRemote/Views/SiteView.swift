@@ -9,6 +9,8 @@ struct SiteView: View {
     @Environment(\.dismiss) private var dismiss
     let link: any MacLink
     let address: String
+    /// The in-app browser is open.
+    @State private var previewing = false
     @State private var confirmRemove = false
     @State private var copied: String?
     @State private var groupPrompt: GroupPrompt?
@@ -32,6 +34,9 @@ struct SiteView: View {
         }
         .navigationTitle(Text(verbatim: address))
         .navigationBarTitleDisplayMode(.inline)
+        .fullScreenCover(isPresented: $previewing) {
+            PreviewView(link: link, address: address)
+        }
     }
 
     private var waiting: Bool {
@@ -44,6 +49,17 @@ struct SiteView: View {
             Section {
                 header(site)
                     .listRowInsets(EdgeInsets(top: 14, leading: 16, bottom: 14, trailing: 16))
+                if state.previewPort != nil {
+                    // Opens the site here, through the Mac, without sharing it.
+                    Button { previewing = true } label: {
+                        Label("Preview", systemImage: "safari").frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.remoteProminent)
+                    .controlSize(.large)
+                    .disabled(!state.serverRunning || link.status != .connected)
+                    .listRowInsets(EdgeInsets(top: 4, leading: 16, bottom: 6, trailing: 16))
+                    .listRowSeparator(.hidden)
+                }
                 HStack(spacing: 10) {
                     Button { copy(site.address.hasPrefix("http") ? site.address : "https://\(site.address)", key: "address") } label: {
                         Label(copied == "address" ? "Copied" : "Copy Address", systemImage: "doc.on.doc").frame(maxWidth: .infinity)

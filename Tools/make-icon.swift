@@ -5,13 +5,19 @@ func hex(_ v: UInt32) -> NSColor {
     NSColor(srgbRed: CGFloat((v >> 16) & 0xFF) / 255, green: CGFloat((v >> 8) & 0xFF) / 255, blue: CGFloat(v & 0xFF) / 255, alpha: 1)
 }
 
-func render(_ px: Int) -> Data {
+// `ios`: the iPhone/iPad icon. iOS masks the corners itself and App Store Connect refuses an icon
+// with an alpha channel, so the plate fills the square and the rack is scaled up from the macOS grid.
+func render(_ px: Int, ios: Bool = false) -> Data {
     let rep = NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: px, pixelsHigh: px, bitsPerSample: 8, samplesPerPixel: 4,
                                hasAlpha: true, isPlanar: false, colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0)!
     NSGraphicsContext.saveGraphicsState()
     NSGraphicsContext.current = NSGraphicsContext(bitmapImageRep: rep)
-    let s = CGFloat(px) / 1024
-    func r(_ x: CGFloat, _ y: CGFloat, _ w: CGFloat, _ h: CGFloat) -> NSRect { NSRect(x: x * s, y: y * s, width: w * s, height: h * s) }
+    // On iOS the 824pt plate becomes the whole canvas: grid point p maps to (p - 100) * 1024/824.
+    let s = CGFloat(px) / (ios ? 824 : 1024), o: CGFloat = ios ? 100 : 0
+    func r(_ x: CGFloat, _ y: CGFloat, _ w: CGFloat, _ h: CGFloat) -> NSRect { NSRect(x: (x - o) * s, y: (y - o) * s, width: w * s, height: h * s) }
+    if ios {
+        NSGradient(starting: hex(0x4C433C), ending: hex(0x2B2622))!.draw(in: NSRect(x: 0, y: 0, width: px, height: px), angle: -90)
+    } else {
 
     // macOS icon grid: an 824pt rounded square centred in 1024, with a soft drop shadow.
     let plate = NSBezierPath(roundedRect: r(100, 100, 824, 824), xRadius: 185 * s, yRadius: 185 * s)
@@ -31,6 +37,7 @@ func render(_ px: Int) -> Data {
     rim.lineWidth = 6 * s
     NSColor(white: 1, alpha: 0.22).setStroke()
     rim.stroke()
+    }
 
     // The rack fills the whole plate: three units, top to bottom (y is bottom-up)
     let unitX: CGFloat = 215, unitW: CGFloat = 594, unitH: CGFloat = 156, gap: CGFloat = 62
@@ -58,10 +65,19 @@ func render(_ px: Int) -> Data {
         }
     }
     NSGraphicsContext.restoreGraphicsState()
-    return rep.representation(using: .png, properties: [:])!
+    guard ios else { return rep.representation(using: .png, properties: [:])! }
+    // Redraw into a context with no alpha channel (every pixel is already opaque).
+    let ctx = CGContext(data: nil, width: px, height: px, bitsPerComponent: 8, bytesPerRow: 0,
+                        space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue)!
+    ctx.draw(rep.cgImage!, in: CGRect(x: 0, y: 0, width: px, height: px))
+    return NSBitmapImageRep(cgImage: ctx.makeImage()!).representation(using: .png, properties: [:])!
 }
 
 let out = URL(fileURLWithPath: CommandLine.arguments[1])
+if CommandLine.arguments.contains("--ios") {
+    try render(1024, ios: true).write(to: out.appendingPathComponent("icon_1024.png"))
+    exit(0)
+}
 for px in [16, 32, 64, 128, 256, 512, 1024] {
     try render(px).write(to: out.appendingPathComponent("icon_\(px).png"))
 }

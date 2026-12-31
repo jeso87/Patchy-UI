@@ -38,6 +38,8 @@ final class DemoMacLink: MacLink {
         }
     }
 
+    func previewRelay() -> PreviewRelay? { nil }
+
     func disconnect() {
         if let state { initialState = state }
         status = .idle
@@ -58,6 +60,9 @@ final class DemoMacLink: MacLink {
         switch command {
         case .hello, .getState:
             return .state(state)
+        case .previewInfo:
+            // The demo browser shows a made-up page, so there's no certificate to trust.
+            return .preview(RemotePreviewInfo(rootCertificate: nil))
         case .unpairThisDevice:
             try? await Task.sleep(for: .milliseconds(300))
             return .ok
@@ -302,7 +307,7 @@ extension DemoMacLink {
         let studio = RemoteState(macName: "Studio Mac", appVersion: "1.5.1.5", patchyVersion: "1.5.1",
                                  serverRunning: true, serverText: "Running · PHP 8.4", activePHP: "8.4",
                                  installedPHP: ["8.2", "8.3", "8.4"], trustEnabled: true, canShare: true,
-                                 sharingDomain: "example.com", sites: sites, groups: groups)
+                                 sharingDomain: "example.com", sites: sites, groups: groups, previewPort: 1)
         let laptop = RemoteState(macName: "MacBook Air", appVersion: "1.5.1.5", patchyVersion: "1.5.1",
                                  serverRunning: false, serverText: "Stopped", activePHP: "8.3", installedPHP: ["8.3"],
                                  sites: [site("portfolio.test", "Sites/portfolio", www: true, days: 300)])

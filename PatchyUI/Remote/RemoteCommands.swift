@@ -15,6 +15,8 @@ struct RemoteCommands {
     var home: URL = RemoteFiles.home
     /// Today's log counts by site, as RemoteHost last read them.
     var counts: [String: LogCounts] = [:]
+    /// The preview proxy's port, for the state.
+    var previewPort: UInt16?
 
     func handle(_ command: RemoteCommand) async -> RemoteResult {
         switch command {
@@ -60,6 +62,8 @@ struct RemoteCommands {
             return await updateComposer(address)
         case .setUpFasterImages:
             return await setUpFasterImages()
+        case .previewInfo:
+            return .preview(RemotePreviewInfo(rootCertificate: await model.localCARootCertificate()))
         case .unpairThisDevice:
             // RemoteHost handles this: it needs the device's identity.
             return .failure(RemoteFailure(code: .invalid, message: ""))
@@ -68,7 +72,7 @@ struct RemoteCommands {
         }
     }
 
-    var state: RemoteState { RemoteStateBuilder.state(of: model, macName: macName, counts: counts) }
+    var state: RemoteState { RemoteStateBuilder.state(of: model, macName: macName, counts: counts, previewPort: previewPort) }
 
     // MARK: Changes that run Patchy
 

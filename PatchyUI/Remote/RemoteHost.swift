@@ -152,6 +152,7 @@ final class RemoteHost: RemoteServerDelegate {
         server.delegate = self
         self.server = server
         server.start()
+        updatePreviewHosts()
         // The port is fixed once chosen, so invites and away-from-home addresses keep working.
         portWatch?.cancel()
         portWatch = Task { [weak self, weak server] in
@@ -323,7 +324,7 @@ final class RemoteHost: RemoteServerDelegate {
             }
             return .ok
         }
-        let result = await RemoteCommands(model: model, macName: macName, counts: logCounts).handle(command)
+        let result = await RemoteCommands(model: model, macName: macName, counts: logCounts, previewPort: server.previewPort).handle(command)
         stateChanged()
         return result
     }
@@ -386,7 +387,7 @@ final class RemoteHost: RemoteServerDelegate {
         guard !observing else { return }
         observing = true
         _ = withObservationTracking {
-            RemoteStateBuilder.state(of: model, macName: macName, counts: logCounts)
+            currentState()
         } onChange: { [weak self] in
             Task { @MainActor in
                 self?.observing = false
@@ -398,14 +399,25 @@ final class RemoteHost: RemoteServerDelegate {
     private func stateChanged() {
         guard server != nil else { return }
         observeState()
+        updatePreviewHosts()
         coalescer.schedule { [weak self] in self?.broadcastNow() }
+    }
+
+    /// The state as phones see it; reading it also tracks the preview proxy's port.
+    private func currentState() -> RemoteState {
+        RemoteStateBuilder.state(of: model, macName: macName, counts: logCounts, previewPort: server?.previewPort)
+    }
+
+    /// The in-app browser may open each site's address and the names it also answers at.
+    private func updatePreviewHosts() {
+        server?.preview.setAllowedHosts(Set(model.sites.flatMap { [$0.address] + $0.aliases }))
     }
 
     private func broadcastNow() {
         guard let server else { return }
         observeState()
         guard !connected.isEmpty else { return }
-        let state = RemoteStateBuilder.state(of: model, macName: macName, counts: logCounts)
+        let state = currentState()
         guard state != lastSent else { return }
         lastSent = state
         server.broadcast(state)

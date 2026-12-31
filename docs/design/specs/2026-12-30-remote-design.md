@@ -146,6 +146,61 @@ parameters with defaults is fine.
 - `-PatchyRemoteDemo YES` runs against an in-app fake Mac (made-up sites, like the Mac's demo mode),
   for layout checks and screenshots without a Mac. English only in v1.
 
+## Preview: open a site on the phone without a tunnel
+
+A Preview button on each site opens it in an in-app browser at its real address
+(`https://northwind.test`), on the home network or over Tailscale, without sharing it to the internet.
+Safari and other apps still can't open `.test` addresses; this is for checking your own work on a real
+phone or iPad. Showing a client still means sharing a link.
+
+**Mac: a preview proxy beside the Remote listener** (`PreviewProxy` in PatchyRemoteKit, run by
+`RemoteServer`).
+- A second `NWListener`, TLS 1.2 PSK with the same suites as Remote but no WebSocket: it speaks HTTP
+  `CONNECT`. The system picks its port; `RemoteState.previewPort` tells the phone (nil from an older
+  Mac, which hides Preview).
+- Keys: every paired device's key, **never the invite secret**, so knowing a pairing code doesn't give
+  web access. The proxy restarts with the Remote listener whenever the key set changes, and drops its
+  open tunnels then, so an unpaired device loses access at once. Network.framework doesn't say which
+  key a tunnel used, so access means holding the current key of some paired device (no per-device
+  rights exist).
+- `CONNECT host:port` is allowed only when `host` is one of Patchy's sites (or its `www.` name, when
+  the site answers there) and `port` is 443 or 80. The tunnel always goes to 127.0.0.1, never to the
+  name, so it can't reach anything else on the Mac or the network. Everything else gets `403`,
+  malformed requests `400`. At most 32 open tunnels and an 8 KB request head; a tunnel that hasn't sent
+  its request within 10 s is closed.
+- Apache picks the site from the TLS SNI the phone sends, exactly as for the Mac's own browser.
+
+**Certificates.** Patchy's sites are signed by mkcert's local CA, which the phone doesn't trust. The
+Mac sends that CA's certificate (`mkcert -CAROOT`, `rootCA.pem`, the public certificate only) in answer
+to `previewInfo`. The in-app browser evaluates each server trust for a site address with that
+certificate as its only anchor (`SecTrustSetAnchorCertificatesOnly`); every other host keeps the
+system's normal trust. Nothing is installed in iOS Settings.
+
+**Phone: a relay, then `PreviewView`.** WebKit loads pages in its own networking process, and that
+process doesn't carry a pre-shared key over to a proxy's TLS (tried first: every page failed with
+-1200). So `PreviewRelay` (PatchyRemoteKit) listens on the phone's 127.0.0.1 and speaks plain HTTP
+CONNECT to the browser, with a proxy password made for that browser session (other apps can reach
+loopback too; anything without it gets `407`). For each tunnel it opens TLS PSK to the Mac's proxy with
+this device's identity and key, forwards only the request line, and copies bytes both ways. The Mac's
+address is the one the current Remote connection reached (Bonjour resolved, or the Tailscale address).
+`PreviewView` is a `WKWebView` with a non-persistent data store whose `proxyConfigurations` point at
+the relay, with `matchDomains` set to the site names, so fonts, CDNs and other outside services go
+straight to the internet. An address bar under the title shows the page (a lock for the Mac's sites)
+and takes a path (`/contact`, `index.php`), another address (`blog.test/news`) or a full http(s) URL
+(`PreviewAddress`); anything else is refused in place. Back, forward, reload, Share (the page's URL),
+Done. A refused or unreachable site gets a plain error with Try Again.
+
+**App Transport Security.** After the app's own trust decision, ATS checks web content against the
+system's roots again and refuses mkcert's certificates. The app sets `NSAllowsArbitraryLoadsInWebContent`
+(web views only; the app's own connections keep ATS), and `PreviewView` keeps its own rule: a site name
+is trusted only with mkcert's root as its anchor, every other host gets the system's normal checks.
+
+**Tests.** PatchyRemoteKit (macOS): a `URLSession` configured like the browser reaches a stand-in for
+Apache through the relay and the proxy; a host that isn't a site is refused; a wrong key, the invite
+secret and a wrong relay password all fail; unpairing ends access. iOS UI tests: the demo Mac's Preview
+opens the browser (no network); `testLivePreviewOpensASite` opens a real site through a Debug Patchy UI
+(read-only; `PATCHY_REMOTE_PREVIEW_SITE`).
+
 ## Next: away from home without Tailscale
 
 Most buyers won't know Tailscale. The planned second transport is an **iCloud relay**: the private

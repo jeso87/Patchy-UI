@@ -115,6 +115,27 @@ public struct PatchyClient: Sendable {
                                 environment: environment.processEnvironment(), onOutput: onOutput)
     }
 
+    /// The certificate (DER) of mkcert's local CA, which signs Patchy's site certificates, for Patchy
+    /// Remote's in-app browser. Asks mkcert where it keeps the CA (`mkcert -CAROOT`) and reads only the
+    /// public `rootCA.pem`, never the key. Nil when mkcert or the file isn't there.
+    public func localCARootCertificate() async -> Data? {
+        let result = await ProcessRunner.run(environment.brewPrefix.appending(path: "bin/mkcert"), ["-CAROOT"],
+                                             environment: environment.processEnvironment())
+        guard result.succeeded else { return nil }
+        let folder = result.output.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !folder.isEmpty, let pem = try? String(contentsOf: URL(fileURLWithPath: folder).appending(path: "rootCA.pem"), encoding: .utf8)
+        else { return nil }
+        return Self.certificateDER(fromPEM: pem)
+    }
+
+    /// The first certificate in a PEM file, as DER.
+    public static func certificateDER(fromPEM pem: String) -> Data? {
+        guard let begin = pem.range(of: "-----BEGIN CERTIFICATE-----"),
+              let end = pem.range(of: "-----END CERTIFICATE-----", range: begin.upperBound..<pem.endIndex) else { return nil }
+        let base64 = pem[begin.upperBound..<end.lowerBound].filter { !$0.isWhitespace }
+        return Data(base64Encoded: String(base64))
+    }
+
     /// Asks a PHP version whether it can use libvips. Nil when that PHP couldn't answer.
     public func imageProcessing(php: String) async -> ImageProcessing? {
         let result = await ProcessRunner.run(environment.phpBinary(version: php), ImageProcessing.probeArguments(),
