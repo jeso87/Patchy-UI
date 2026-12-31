@@ -44,7 +44,9 @@ final class RemoteStore {
         // Live UI tests pair and change things without a purchase; `-PatchyRemoteShowUnlock YES`
         // shows the unlock sheet as a new user sees it, for App Review's screenshot.
         let testsUnlocked = defaults.bool(forKey: "PatchyRemoteUnlocked") || defaults.string(forKey: "PatchyRemotePairCode") != nil
-        entitlement = Entitlement(alwaysUnlocked: demoLaunch || testsUnlocked, preview: defaults.bool(forKey: "PatchyRemoteShowUnlock"))
+        let trialDays = defaults.object(forKey: "PatchyRemoteTrialDays") == nil ? nil : defaults.integer(forKey: "PatchyRemoteTrialDays")
+        entitlement = Entitlement(alwaysUnlocked: demoLaunch || testsUnlocked, preview: defaults.bool(forKey: "PatchyRemoteShowUnlock"),
+                                  trialDaysLeft: trialDays)
         #else
         entitlement = Entitlement(alwaysUnlocked: demoLaunch)
         #endif

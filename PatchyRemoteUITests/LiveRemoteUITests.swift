@@ -122,6 +122,26 @@ final class LiveRemoteUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Sample Mac"].waitForExistence(timeout: timeout), "The sample Mac needs no purchase")
     }
 
+    /// During the trial the Mac screen says how long is left and offers the unlock; after it, that it ended.
+    func testTrialBannerOffersTheUnlock() {
+        for (days, title) in [("5", "Free trial · 5 days left"), ("0", "Your free trial has ended")] {
+            let app = XCUIApplication()
+            app.launchArguments = ["-PatchyRemoteDemo", "YES", "-PatchyRemoteDemoMacs", "1", "-PatchyRemoteTrialDays", days,
+                                   "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+            app.launch()
+            XCTAssertTrue(app.staticTexts[title].waitForExistence(timeout: timeout), "The Mac screen shows \(title)")
+            if days == "5" {
+                let shot = XCTAttachment(screenshot: app.screenshot())
+                shot.name = "trial-banner"
+                shot.lifetime = .keepAlways
+                add(shot)
+            }
+            app.buttons["Unlock Patchy Remote"].tap()
+            XCTAssertTrue(app.buttons["Restore Purchases"].waitForExistence(timeout: timeout), "Unlock opens the unlock sheet")
+            app.terminate()
+        }
+    }
+
     func testDemoPreviewOpensTheBrowser() {
         let app = launchDemo()
         let site = app.staticTexts["northwind.test"].firstMatch

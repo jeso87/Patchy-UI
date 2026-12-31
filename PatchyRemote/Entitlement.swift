@@ -76,10 +76,14 @@ final class Entitlement {
     @ObservationIgnored private var updates: Task<Void, Never>?
     @ObservationIgnored private var expiry: Task<Void, Never>?
 
-    init(alwaysUnlocked: Bool = false, preview: Bool = false) {
-        self.alwaysUnlocked = alwaysUnlocked || preview
+    /// `trialDaysLeft` shows the trial with that many days to go (0: ended), with no App Store behind
+    /// it: for checking the trial banner (`-PatchyRemoteTrialDays N`, Debug builds only).
+    init(alwaysUnlocked: Bool = false, preview: Bool = false, trialDaysLeft: Int? = nil) {
+        self.alwaysUnlocked = alwaysUnlocked || preview || trialDaysLeft != nil
         self.isPreview = preview
-        if preview {
+        if let days = trialDaysLeft {
+            state = days > 0 ? .trial(endsAt: .now.addingTimeInterval(Double(days) * 86_400 - 60)) : .expired
+        } else if preview {
             state = .notStarted
             isPresentingUnlock = true
         } else if alwaysUnlocked {

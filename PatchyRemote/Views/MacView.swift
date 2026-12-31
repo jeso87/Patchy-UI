@@ -88,6 +88,11 @@ struct MacView: View {
                     SampleBanner()
                 }
 .listRowBackground(RemoteTheme.accentSoft)
+            } else if TrialBanner.shows(store.entitlement.state) {
+                Section {
+                    TrialBanner()
+                }
+.listRowBackground(RemoteTheme.accentSoft)
             }
             Section {
                 ServerCard(link: link, state: state, confirmRefresh: $confirmRefresh)
@@ -285,6 +290,53 @@ struct SampleBanner: View {
                 .accessibilityLabel("Leave Sample Mac")
         }
         .padding(.vertical, 2)
+    }
+}
+
+/// During the trial and after it: how long is left (or that it ended), with the way to unlock.
+/// Without it, buying during the trial would only be reachable from the ⋯ menu.
+struct TrialBanner: View {
+    @Environment(RemoteStore.self) private var store
+
+    static func shows(_ state: AccessState) -> Bool {
+        switch state {
+        case .trial, .expired: true
+        case .notStarted, .unlocked: false
+        }
+    }
+
+    var body: some View {
+        let state = store.entitlement.state
+        HStack(alignment: .center, spacing: 12) {
+            VStack(alignment: .leading, spacing: 3) {
+                Text(title(state)).font(.headline).foregroundStyle(RemoteTheme.primaryText)
+                Text(detail(state))
+                    .font(.subheadline)
+                    .foregroundStyle(RemoteTheme.primaryText.opacity(0.8))
+            }
+            Spacer(minLength: 8)
+            Button("Unlock") { store.entitlement.isPresentingUnlock = true }
+                .buttonStyle(.remoteProminent)
+                .accessibilityLabel("Unlock Patchy Remote")
+        }
+        .padding(.vertical, 2)
+    }
+
+    private func title(_ state: AccessState) -> String {
+        if let days = state.daysLeft(now: .now) {
+            return days == 1 ? String(localized: "Free trial · 1 day left") : String(localized: "Free trial · \(days) days left")
+        }
+        return String(localized: "Your free trial has ended")
+    }
+
+    private func detail(_ state: AccessState) -> String {
+        let price = store.entitlement.unlockProduct?.displayPrice
+        if case .expired = state {
+            return price.map { String(localized: "Unlock once for \($0) to pair and make changes again.") }
+                ?? String(localized: "Unlock once to pair and make changes again.")
+        }
+        return price.map { String(localized: "Unlock once for \($0) to keep everything. No subscription.") }
+            ?? String(localized: "Unlock once to keep everything. No subscription.")
     }
 }
 
