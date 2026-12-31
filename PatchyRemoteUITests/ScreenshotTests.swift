@@ -21,9 +21,10 @@ final class ScreenshotTests: XCTestCase {
         return app
     }
 
-    private func shot(_ app: XCUIApplication, _ name: String) {
+    private func shot(_ app: XCUIApplication, _ name: String, screen: Bool = false) {
         sleep(1)
-        let attachment = XCTAttachment(screenshot: app.screenshot())
+        // An app screenshot taken in landscape comes out garbled; the screen's is right.
+        let attachment = XCTAttachment(screenshot: screen ? XCUIScreen.main.screenshot() : app.screenshot())
         attachment.name = name
         attachment.lifetime = .keepAlways
         add(attachment)
@@ -31,8 +32,21 @@ final class ScreenshotTests: XCTestCase {
 
     func test1MacScreen() {
         let app = launch()
+        // iPad mini in portrait starts with the sidebar hidden.
+        let showSidebar = app.buttons["Show Sidebar"]
+        if showSidebar.waitForExistence(timeout: 5) { showSidebar.tap() }
         XCTAssertTrue(app.staticTexts["northwind.test"].firstMatch.waitForExistence(timeout: timeout))
         shot(app, "1-mac")
+    }
+
+    /// iPad only: landscape, with the sidebar and a site side by side.
+    func test1bMacLandscape() throws {
+        guard UIDevice.current.userInterfaceIdiom == .pad else { throw XCTSkip("iPad only.") }
+        XCUIDevice.shared.orientation = .landscapeLeft
+        defer { XCUIDevice.shared.orientation = .portrait }
+        let app = launch(["-PatchyRemoteDemoSite", "northwind.test"])
+        XCTAssertTrue(app.buttons["Preview"].waitForExistence(timeout: timeout))
+        shot(app, "1b-mac-landscape", screen: true)
     }
 
     func test2SharedSite() {
