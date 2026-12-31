@@ -94,6 +94,18 @@ real address without sharing them.
 > CA signs. The app trusts that one certificate, which the paired Mac sends, for those site names only
 > (SecTrust with it as the only anchor), and gives every other host the system's normal evaluation.
 > The exception applies to web content only; the app's own connections keep full ATS.
+>
+> No VPN functionality: the app doesn't use NetworkExtension, creates no VPN or tunnel configuration,
+> and doesn't route the device's traffic. Users may reach their Mac through a VPN they already run
+> (such as Tailscale), but the app doesn't provide or configure one. Preview uses WebKit's
+> per-web-view proxy setting (WKWebsiteDataStore.proxyConfigurations), pointing at a listener on the
+> phone's loopback address that forwards only the user's local site names (such as site.test) to their
+> paired Mac; it applies only inside that web view. The app collects no user information and shares
+> nothing with us or any third party.
+
+The no-VPN paragraph was added on 2026-12-31 after App Review's automated analysis flagged "VPN
+functionality" in 1.0 (build 6), most likely from Preview's proxy configuration and the description's
+mention of Tailscale. The same answer was sent as a reply in the submission's messages.
 
 **Contact:** Joshua's name, phone and email (filled in by Joshua).
 
