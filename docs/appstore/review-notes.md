@@ -79,7 +79,9 @@ real address without sharing them.
 > Patchy Remote, and Restore Purchases. After the trial the app stays usable read-only (sites, status,
 > logs); pairing, changes and Preview wait for the unlock. The sample Mac is always free.
 >
-> **With a real Mac (optional):** install Patchy UI on a Mac, open Settings › Remote, turn on Allow
+> **With a real Mac (optional):** download Patchy UI with Patchy Remote support (a notarized Mac
+> app, unzip and open it) from https://drop.87dash.com/cGyBW . Patchy UI needs Patchy
+> (`brew install joeworkman/patchy/patchy`) to run sites. In Patchy UI open Settings › Remote, turn on Allow
 > Patchy Remote, click Pair iPhone or iPad…, then on the device tap Pair with Patchy UI, scan the code,
 > and click Pair on the Mac.
 >
@@ -97,8 +99,9 @@ real address without sharing them.
 
 ## Before submitting
 
-1. Release a public Patchy UI with Settings › Remote (merge `remote`; `scripts/release.sh`). A reviewer
-   who follows the link must get a Mac app that can pair.
+1. Reviewers get the Remote-capable Mac app from https://drop.87dash.com/cGyBW (Patchy UI 1.5.1.5
+   Remote preview, notarized). Keep that link working until review is done; the public release with
+   Settings › Remote (merge `remote`; `scripts/release.sh`) should follow before Patchy Remote ships.
 2. Create both in-app purchases above and attach them to version 1.0.
 3. Upload the build (`scripts/remote-testflight.sh`), pick it for version 1.0, add screenshots, and
    submit.
