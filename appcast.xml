@@ -3,6 +3,20 @@
     <channel>
         <title>Patchy UI</title>
         <item>
+            <title>1.5.2</title>
+            <pubDate>Fri, 01 Jan 2027 00:40:18 -0500</pubDate>
+            <sparkle:version>18</sparkle:version>
+            <sparkle:shortVersionString>1.5.2</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[### Ready for Patchy 1.5.2
+
+Patchy 1.5.2 fixes `patchy pecl`, which could say your PHP extensions were installed after Homebrew moved PHP to a new version when nothing had been built. Nothing changes in Patchy UI, which now expects Patchy 1.5.2 so it won't warn you about a version mismatch.
+
+Made for **Patchy 1.5.2**. Update Patchy first, in Terminal: `brew upgrade joeworkman/patchy/patchy`
+]]></description>
+            <enclosure url="https://github.com/jeso87/Patchy-UI/releases/download/v1.5.2/PatchyUI-1.5.2.dmg" length="3179942" type="application/octet-stream" sparkle:edSignature="Ub7a9I5raSKgMTSD/x+8kiWmQIPOLiNqoSt26LAeVNmcKYND/d0e51Bzrf0wDKQPFkp8jGUb2KjQdsHz11wRDg=="/>
+        </item>
+        <item>
             <title>1.5.1.5</title>
             <pubDate>Wed, 30 Dec 2026 13:51:51 -0500</pubDate>
             <sparkle:version>17</sparkle:version>
@@ -32,21 +46,6 @@ Still made for **Patchy 1.5.1**.
 Still made for **Patchy 1.5.1**.
 ]]></description>
             <enclosure url="https://github.com/jeso87/Patchy-UI/releases/download/v1.5.1.4/PatchyUI-1.5.1.4.dmg" length="3177828" type="application/octet-stream" sparkle:edSignature="nOipltrBF/iCKABCf9Smz3XB23wSZzsHfo20uOzyp8oxDNuGqdnpHvkzlTYnhN0vtBa+HYHnVwv9odlskHMQCw=="/>
-        </item>
-        <item>
-            <title>1.5.1.3</title>
-            <pubDate>Sun, 15 Nov 2026 15:22:54 -0500</pubDate>
-            <sparkle:version>15</sparkle:version>
-            <sparkle:shortVersionString>1.5.1.3</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <description sparkle:format="markdown"><![CDATA[### Fixes
-
-- **Try Again shares the way you chose.** If a share failed, Try Again could make a different kind of link: with your own domain connected, a failed public trycloudflare.com link came back as the site's address on your domain. It now retries with the same choice.
-- **Firewall apps.** When a share can't get a link, the message now says that a firewall app such as Little Snitch may need to allow cloudflared to connect.
-
-Still made for **Patchy 1.5.1**.
-]]></description>
-            <enclosure url="https://github.com/jeso87/Patchy-UI/releases/download/v1.5.1.3/PatchyUI-1.5.1.3.dmg" length="3037845" type="application/octet-stream" sparkle:edSignature="8XreF5Oseg5n8jb66AU55K7A1q3Mq4guCcZwz2K8eojBbcc65KuNAn9aBxwv4f+vurJtWcoPXD+rahJZ6tccCw=="/>
         </item>
     </channel>
 </rss>
